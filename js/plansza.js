@@ -38,13 +38,12 @@
     if (task.goal.kind === 'reach') { const X = B + task.goal.x * T, Y = B + task.goal.y * T; for (let i = 0; i < 4; i++) { const f = (t / 2400 + i / 4) % 1; c.globalAlpha = .65 * (1 - f); elp(c, X + 9 + i * 5 + Math.sin(t / 400 + i * 2) * 2, Y + 14 - f * 22, 2 + Math.round(f * 3), 2 + Math.round(f * 2), '#ffffff'); c.globalAlpha = 1; } }
     task.board.items.forEach((p, i) => { if (S.brak.has(i)) return; rzecz(c, B + p.x * T, B + p.y * T, p.kind, Math.round(Math.sin(t / 420 + p.x * 1.3 + p.y))); });
     /* Kapi */
-    const { x, y } = S, px = B + x * T, py = B + y * T; let k = 0, stan = S.stan;
-    if (stan === 'idzie') k = Math.floor(t / S.takt) % 4; else if (stan === 'zbiera') k = Math.min(3, Math.floor(S.f * 4)); else if (stan === 'smutny') k = Math.floor(t / 500) % 2; else if (stan === 'radosc') k = Math.floor(t / 140) % 4; else if (stan === 'stoi' && S.dir === 'S' && t % 3200 < 140) stan = 'mruga';
-    elp(c, px + 16, py + 27, 11, 3, 'rgba(20,40,30,.32)'); c.drawImage(PC.duszek(stan === 'smutny' || stan === 'radosc' ? 'S' : S.dir, stan, k), Math.round((px + S.dx) * SK) / SK, Math.round((py - 2 + S.dy) * SK) / SK);
+    const { x, y } = S, px = B + x * T, py = B + y * T, stan = S.stan;
+    const wys = -S.dy, cien = Math.max(7, Math.round(12 - wys * .5)); elp(c, px + S.dx + 16, py + 27, cien, 3, 'rgba(20,40,30,.32)'); PC.rysujKapi(c, px + S.dx, py - 2 + S.dy, T, { kier: stan === 'smutny' || stan === 'radosc' ? 'S' : S.dir, stan, t, faza: S.faza, f: S.f, sx: S.sx, sy: S.sy });
     if (stan === 'smutny') { const a = px + 16 + Math.sin(t / 300) * 9, b = py - 5; kw(c, a, b, 3, 3, '#5b4a86'); kw(c, px + 16 - Math.sin(t / 300) * 9, b - 3, 2, 2, '#8d7cc0'); }
     S.iskry = S.iskry.filter(q => t - q.t < q.zyc); S.iskry.forEach(q => { const f = (t - q.t) / q.zyc, a = q.x + q.vx * f, b = q.y + q.vy * f + 26 * f * f * q.g; c.globalAlpha = 1 - f * f; if (q.serce) { kw(c, a, b, 2, 2, q.k); kw(c, a + 3, b, 2, 2, q.k); kw(c, a, b + 1, 5, 2, q.k); kw(c, a + 1, b + 3, 3, 1, q.k); kw(c, a + 2, b + 4, 1, 1, q.k); } else kw(c, a, b, q.w, q.w, q.k); c.globalAlpha = 1; });
   }
-  const nowy = task => ({ task, tlo: tlo(task), x: task.start.x, y: task.start.y, dir: task.start.dir, stan: 'stoi', dx: 0, dy: 0, f: 0, takt: 90, brak: new Set(), slady: [], iskry: [] });
+  const nowy = task => ({ task, tlo: tlo(task), x: task.start.x, y: task.start.y, dir: task.start.dir, stan: 'stoi', dx: 0, dy: 0, f: 0, faza: 0, sx: 1, sy: 1, brak: new Set(), slady: [], iskry: [] });
 
   PC.plansza = (el, task) => {
     el.width = el.height = W * SK; const c = el.getContext('2d'); let S = nowy(task), akcja = null, zywa = true, t = 0;
@@ -61,13 +60,14 @@
     return {
       reset: () => { koniecAkcji(); S = { ...nowy(task), tlo: S.tlo }; },
       zamknij: () => { zywa = false; koniecAkcji(); },
-      nastroj: n => { S.stan = n; S.dx = S.dy = 0; if (n === 'radosc' && !spokojnie()) iskry(B + S.x * T + 16, B + S.y * T + 8, 16); },
+      nastroj: n => { S.stan = n; S.dx = S.dy = 0; S.sx = S.sy = 1; if (n === 'radosc' && !spokojnie()) iskry(B + S.x * T + 16, B + S.y * T + 8, 16); },
       stan: () => ({ x: S.x, y: S.y, dir: S.dir, stan: S.stan, brak: S.brak.size }),
-      zdarzenie: async (e, v) => {
-        if (e.t === 'move') { const x0 = S.x, y0 = S.y; S.slady.push([x0, y0, S.dir]); if (S.slady.length > 160) S.slady.shift(); S.stan = 'idzie'; S.takt = 100 / v; await graj(420 / v, f => { S.x = x0 + (e.x - x0) * f; S.y = y0 + (e.y - y0) * f; }); S.stan = 'stoi'; }
-        else if (e.t === 'turn') { await graj(130 / v, f => { S.dy = -Math.sin(f * Math.PI) * 5; }); S.dir = e.dir; await graj(130 / v, f => { S.dy = -Math.sin(f * Math.PI) * 2; }); S.dy = 0; }
-        else if (e.t === 'take') { S.stan = 'zbiera'; let wzial = false; await graj(560 / v, f => { S.f = f; if (f > .55 && !wzial) { wzial = true; if (e.i >= 0) { S.brak.add(e.i); iskry(B + S.x * T + 16, B + S.y * T + 18, 10); } } }); S.stan = 'stoi'; }
-        else if (e.t === 'bump') { const [a, b] = PC.RUCH[S.dir]; S.stan = 'idzie'; S.takt = 100 / v; let raz = false; await graj(420 / v, f => { const q = Math.sin(f * Math.PI) * 11; S.dx = a * q; S.dy = b * q; if (f > .5 && !raz) { raz = true; iskry(B + (S.x + a * .5) * T + 16, B + (S.y + b * .5) * T + 14, 8, { k: ['#fff', '#f3b52f'] }); } }); S.dx = S.dy = 0; }
+      /* o.pierwszy i o.ostatni: rozpęd i hamowanie tylko na końcach marszu, między polami krok się nie urywa */
+      zdarzenie: async (e, v, o = {}) => {
+        if (e.t === 'move') { const x0 = S.x, y0 = S.y; S.slady.push([x0, y0, S.dir]); if (S.slady.length > 160) S.slady.shift(); S.stan = 'idzie'; const f0 = S.faza, a = o.pierwszy !== false, z = o.ostatni !== false, r = a && z ? q => q * q * (3 - 2 * q) : a ? q => q * q * (2 - q) : z ? q => q + q * q - q * q * q : q => q; await graj((a || z ? 620 : 500) / v, f => { const d = r(f); S.x = x0 + (e.x - x0) * d; S.y = y0 + (e.y - y0) * d; S.faza = f0 + d * 2.4; }); if (z) { S.stan = 'stoi'; S.faza = 0; } }
+        else if (e.t === 'turn') { /* przysiad, obrót w lekkim podskoku, ugięcie przy lądowaniu */ let raz = false; await graj(380 / v, f => { if (f < .22) { const u = Math.sin(f / .22 * Math.PI / 2); S.sy = 1 - .1 * u; S.sx = 1 + .07 * u; } else if (f < .72) { const u = (f - .22) / .5; if (u >= .5 && !raz) { raz = true; S.dir = e.dir; } S.dy = -4 * u * (1 - u) * 7; S.sx = 1 - .28 * Math.sin(u * Math.PI); S.sy = 1 + .06 * Math.sin(u * Math.PI); } else { const u = Math.sin((f - .72) / .28 * Math.PI); S.dy = 0; S.sy = 1 - .09 * u; S.sx = 1 + .07 * u; } }); S.dir = e.dir; S.dy = 0; S.sx = S.sy = 1; }
+        else if (e.t === 'take') { S.stan = 'zbiera'; let wzial = false; await graj(720 / v, f => { S.f = f; if (f > .55 && !wzial) { wzial = true; if (e.i >= 0) { S.brak.add(e.i); iskry(B + S.x * T + 16, B + S.y * T + 18, 10); } } }); S.stan = 'stoi'; }
+        else if (e.t === 'bump') { const [a, b] = PC.RUCH[S.dir]; S.stan = 'idzie'; const f0 = S.faza; let raz = false; await graj(620 / v, f => { /* rozbieg, zderzenie ze spłaszczeniem i odbicie, które wygasa */ const q = f < .4 ? 11 * (f / .4) ** 2 : 11 * (1 - (f - .4) / .6) ** 2 * Math.cos((f - .4) / .6 * 5), u = Math.max(0, 1 - Math.abs(f - .44) / .14); if (f < .4) S.faza = f0 + f * 2.4; else S.stan = 'stoi'; S.dx = a * q; S.dy = b * q; S.sx = 1 + (a ? -.2 : .14) * u; S.sy = 1 + (a ? .1 : -.16) * u; if (f > .4 && !raz) { raz = true; iskry(B + (S.x + a * .5) * T + 16, B + (S.y + b * .5) * T + 14, 8, { k: ['#fff', '#f3b52f'] }); } }); S.dx = S.dy = 0; S.sx = S.sy = 1; S.stan = 'stoi'; }
         else if (e.t === 'loop') await graj(200 / v, () => { });
       }
     };

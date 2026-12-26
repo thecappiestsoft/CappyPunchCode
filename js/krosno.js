@@ -32,18 +32,18 @@
       for (let x = 0; x < nx; x++) { const gX = bok + x * s, w = gotowe < ny && akcja && M[gotowe][x] ? Math.sin(Math.min(1, p * 1.15) * Math.PI) : 0; c.fillStyle = mix(l.warp, '#0d0a18', .45 - .45 * w); c.fillRect(gX + s * .32, gora - 30, s * .36, H - gora + 12); c.fillStyle = 'rgba(255,255,255,' + (.1 + .3 * w) + ')'; c.fillRect(gX + s * .38, gora - 30, s * .1, H - gora + 12); }
       if (gotowe) c.drawImage(got, 0, 0, nx * s, gotowe * s, bok, gora, nx * s, gotowe * s);
       if (akcja && gotowe < ny) {
-        const q = Math.min(1, p / .85), a = wPrawo ? 0 : 1 - q, n = q * nx; c.save(); c.beginPath(); c.rect(bok + a * nx * s, y, n * s, s); c.clip(); for (let x = 0; x < nx; x++) c.drawImage(K[M[gotowe][x]], bok + x * s, y); c.restore();
+        const q0 = Math.min(1, p / .85), q = q0 * q0 * (3 - 2 * q0), a = wPrawo ? 0 : 1 - q, n = q * nx; c.save(); c.beginPath(); c.rect(bok + a * nx * s, y, n * s, s); c.clip(); for (let x = 0; x < nx; x++) c.drawImage(K[M[gotowe][x]], bok + x * s, y); c.restore();
         const cx = bok + (wPrawo ? q : 1 - q) * nx * s; kx = cx; c.save(); c.translate(cx, y + s / 2); if (!wPrawo) c.scale(-1, 1); c.fillStyle = 'rgba(8,5,20,.4)'; c.beginPath(); c.ellipse(0, 7, 34, 9, 0, 0, 7); c.fill(); c.fillStyle = '#8a5830'; c.beginPath(); c.moveTo(40, 0); c.quadraticCurveTo(18, -13, -14, -12); c.quadraticCurveTo(-34, -8, -38, 0); c.quadraticCurveTo(-34, 8, -14, 12); c.quadraticCurveTo(18, 13, 40, 0); c.fill(); c.strokeStyle = '#2b1a14'; c.lineWidth = 2.5; c.stroke(); c.fillStyle = '#2b1a14'; c.fillRect(-20, -6, 34, 12); c.fillStyle = l.weft; for (let i = 0; i < 7; i++) c.fillRect(-18 + i * 4.4, -5, 3.4, 10); c.restore();
       }
       /* górna belka z nicielnicami, a na niej Kapi biegnie za czółenkiem */
       c.fillStyle = '#5f3a1e'; c.fillRect(6, gora - 38, W - 12, 18); c.fillStyle = '#a86e3c'; c.fillRect(6, gora - 38, W - 12, 5); c.fillStyle = '#3d2412'; for (let x = 0; x < nx; x++) c.fillRect(bok + x * s + s * .42, gora - 28, s * .16, 8);
       c.fillStyle = '#5f3a1e'; c.fillRect(4, gora - 38, 12, H - gora + 32); c.fillRect(W - 16, gora - 38, 12, H - gora + 32); c.fillStyle = '#a86e3c'; c.fillRect(4, gora - 38, 4, H - gora + 32); c.fillRect(W - 16, gora - 38, 4, H - gora + 32);
-      c.imageSmoothingEnabled = false; const bieg = akcja && nastroj === 'stoi', kier = nastroj !== 'stoi' ? 'S' : bieg ? (wPrawo ? 'E' : 'W') : 'S', st = nastroj !== 'stoi' ? nastroj : bieg ? 'idzie' : t % 3200 < 140 ? 'mruga' : 'stoi', kl = st === 'radosc' ? Math.floor(t / 140) % 4 : st === 'idzie' ? Math.floor(t / 90) % 4 : st === 'smutny' ? Math.floor(t / 500) % 2 : 0; if (!kx) kx = bok; c.drawImage(PC.duszek(kier, st, kl), Math.max(4, Math.min(W - 60, kx - 28)), gora - 38 - 52, 56, 56); c.imageSmoothingEnabled = true;
+      c.imageSmoothingEnabled = false; const bieg = akcja && nastroj === 'stoi', kier = nastroj !== 'stoi' ? 'S' : bieg ? (wPrawo ? 'E' : 'W') : 'S', st = nastroj !== 'stoi' ? nastroj : bieg && p < .85 ? 'idzie' : 'stoi'; if (!kx) kx = bok; PC.rysujKapi(c, Math.max(4, Math.min(W - 60, kx - 28)), gora - 38 - 52, 56, { kier, stan: st, t, faza: t / 260 }); c.imageSmoothingEnabled = true;
     };
     const koniec = () => { const a = akcja; akcja = null; if (a) a.z(); };
     const klatka = n => { if (!zywe) return; t = n; if (!el.isConnected) { zywe = false; return koniec(); } if (akcja) { akcja.t0 = akcja.t0 || t; akcja.f = Math.min(1, (t - akcja.t0) / akcja.ms); if (akcja.f >= 1) { tkanina1(gotowe); gotowe++; koniec(); } } rysuj(); requestAnimationFrame(klatka); };
     const tkanina1 = y => { for (let x = 0; x < nx; x++) gc.drawImage(K[M[y][x]], x * s, y * s); };
     requestAnimationFrame(klatka);
-    return { ny, gotowe: () => gotowe, rzad: v => gotowe >= ny ? Promise.resolve() : new Promise(z => { akcja = { ms: spokojnie() ? 1 : 520 / v, f: 0, z }; }), reset: () => { koniec(); gotowe = 0; kx = 0; nastroj = 'stoi'; }, zamknij: () => { zywe = false; koniec(); }, nastroj: n => { nastroj = n; } };
+    return { ny, gotowe: () => gotowe, rzad: v => gotowe >= ny ? Promise.resolve() : new Promise(z => { akcja = { ms: spokojnie() ? 1 : 780 / v, f: 0, z }; }), reset: () => { koniec(); gotowe = 0; kx = 0; nastroj = 'stoi'; }, zamknij: () => { zywe = false; koniec(); }, nastroj: n => { nastroj = n; } };
   };
 })(window);
