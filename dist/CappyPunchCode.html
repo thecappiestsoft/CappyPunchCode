@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CappyPunchCode – program na karcie z papieru</title>
+<meta name="description" content="Drukowane karty perforowane czytane kamerą: Kapi wykonuje program, a krosno tka wzór. Bez kont, działa offline. © 2026 CappySoft.pl">
+<meta name="theme-color" content="#1c2654"><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgcng9IjI4IiBmaWxsPSIjMWMyNjU0Ii8+PHBhdGggZD0iTTIwIDc2aDEwMHY0NGE4IDggMCAwMS04IDhIMTZhOCA4IDAgMDEtOC04Vjg4eiIgZmlsbD0iI2YzZTdjOSIvPjxyZWN0IHg9IjE0IiB5PSI5MiIgd2lkdGg9IjgiIGhlaWdodD0iNyIgcng9IjEuNTAwIiBmaWxsPSIjMjMxYTJlIi8+PHJlY3QgeD0iMjciIHk9IjkyIiB3aWR0aD0iOCIgaGVpZ2h0PSI3IiByeD0iMS41MDAiIGZpbGw9IiNkY2M4OTYiLz48cmVjdCB4PSI0MCIgeT0iOTIiIHdpZHRoPSI4IiBoZWlnaHQ9IjciIHJ4PSIxLjUwMCIgZmlsbD0iIzIzMWEyZSIvPjxyZWN0IHg9IjUzIiB5PSI5MiIgd2lkdGg9IjgiIGhlaWdodD0iNyIgcng9IjEuNTAwIiBmaWxsPSIjZGNjODk2Ii8+PHJlY3QgeD0iNjYiIHk9IjkyIiB3aWR0aD0iOCIgaGVpZ2h0PSI3IiByeD0iMS41MDAiIGZpbGw9IiNkY2M4OTYiLz48cmVjdCB4PSI3OSIgeT0iOTIiIHdpZHRoPSI4IiBoZWlnaHQ9IjciIHJ4PSIxLjUwMCIgZmlsbD0iIzIzMWEyZSIvPjxyZWN0IHg9IjkyIiB5PSI5MiIgd2lkdGg9IjgiIGhlaWdodD0iNyIgcng9IjEuNTAwIiBmaWxsPSIjMjMxYTJlIi8+PHJlY3QgeD0iMTA1IiB5PSI5MiIgd2lkdGg9IjgiIGhlaWdodD0iNyIgcng9IjEuNTAwIiBmaWxsPSIjZGNjODk2Ii8+PHJlY3QgeD0iMTQiIHk9IjEwMyIgd2lkdGg9IjgiIGhlaWdodD0iNyIgcng9IjEuNTAwIiBmaWxsPSIjZGNjODk2Ii8+PHJlY3QgeD0iMjciIHk9IjEwMyIgd2lkdGg9IjgiIGhlaWdodD0iNyIgcng9IjEuNTAwIiBmaWxsPSIjMjMxYTJlIi8+PHJlY3QgeD0iNDAiIHk9IjEwMyIgd2lkdGg9IjgiIGhlaWdodD0iNyIgcng9IjEuNTAwIiBmaWxsPSIjZGNjODk2Ii8+PHJlY3QgeD0iNTMiIHk9IjEwMyIgd2lkdGg9IjgiIGhlaWdodD0iNyIgcng9IjEuNTAwIiBmaWxsPSIjMjMxYTJlIi8+PHJlY3QgeD0iNjYiIHk9IjEwMyIgd2lkdGg9IjgiIGhlaWdodD0iNyIgcng9IjEuNTAwIiBmaWxsPSIjMjMxYTJlIi8+PHJlY3QgeD0iNzkiIHk9IjEwMyIgd2lkdGg9IjgiIGhlaWdodD0iNyIgcng9IjEuNTAwIiBmaWxsPSIjZGNjODk2Ii8+PHJlY3QgeD0iOTIiIHk9IjEwMyIgd2lkdGg9IjgiIGhlaWdodD0iNyIgcng9IjEuNTAwIiBmaWxsPSIjMjMxYTJlIi8+PHJlY3QgeD0iMTA1IiB5PSIxMDMiIHdpZHRoPSI4IiBoZWlnaHQ9IjciIHJ4PSIxLjUwMCIgZmlsbD0iIzIzMWEyZSIvPjxyZWN0IHg9IjE0IiB5PSIxMTQiIHdpZHRoPSI4IiBoZWlnaHQ9IjciIHJ4PSIxLjUwMCIgZmlsbD0iI2RjYzg5NiIvPjxyZWN0IHg9IjI3IiB5PSIxMTQiIHdpZHRoPSI4IiBoZWlnaHQ9IjciIHJ4PSIxLjUwMCIgZmlsbD0iI2RjYzg5NiIvPjxyZWN0IHg9IjQwIiB5PSIxMTQiIHdpZHRoPSI4IiBoZWlnaHQ9IjciIHJ4PSIxLjUwMCIgZmlsbD0iIzIzMWEyZSIvPjxyZWN0IHg9IjUzIiB5PSIxMTQiIHdpZHRoPSI4IiBoZWlnaHQ9IjciIHJ4PSIxLjUwMCIgZmlsbD0iIzIzMWEyZSIvPjxyZWN0IHg9IjY2IiB5PSIxMTQiIHdpZHRoPSI4IiBoZWlnaHQ9IjciIHJ4PSIxLjUwMCIgZmlsbD0iIzIzMWEyZSIvPjxyZWN0IHg9Ijc5IiB5PSIxMTQiIHdpZHRoPSI4IiBoZWlnaHQ9IjciIHJ4PSIxLjUwMCIgZmlsbD0iIzIzMWEyZSIvPjxyZWN0IHg9IjkyIiB5PSIxMTQiIHdpZHRoPSI4IiBoZWlnaHQ9IjciIHJ4PSIxLjUwMCIgZmlsbD0iI2RjYzg5NiIvPjxyZWN0IHg9IjEwNSIgeT0iMTE0IiB3aWR0aD0iOCIgaGVpZ2h0PSI3IiByeD0iMS41MDAiIGZpbGw9IiNkY2M4OTYiLz48ZyBzaGFwZS1yZW5kZXJpbmc9ImNyaXNwRWRnZXMiPjxyZWN0IHg9IjY5LjUwIiB5PSItMi4wMCIgd2lkdGg9IjIuNzciIGhlaWdodD0iMi43NyIgZmlsbD0iIzJiMWExNCIvPjxyZWN0IHg9IjY2Ljc1IiB5PSIwLjc1IiB3aWR0aD0iMi43NyIgaGVpZ2h0PSIyLjc3IiBmaWxsPSIjMmIxYTE0Ii8+PHJlY3QgeD0iNjkuNTAiIHk9IjAuNzUiIHdpZHRoPSIyLjc3IiBoZWlnaHQ9IjIuNzciIGZpbGw9IiM0ZjllM2MiLz48cmVjdCB4PSI3Mi4yNSIgeT0iMC43NSIgd2lkdGg9IjIuNzciIGhlaWdodD0iMi43NyIgZmlsbD0iIzJiMWExNCIvPjxyZWN0IHg9IjYxLjI1IiB5PSIzLjUwIiB3aWR0aD0iNS41MiIgaGVpZ2h0PSIyLjc3IiBmaWxsPSIjMmIxYTE0Ii8+PHJlY3QgeD0iNjYuNzUiIHk9IjMuNTAiIHdpZHRoPSI1LjUyIiBoZWlnaHQ9IjIuNzciIGZpbGw9IiM0ZjllM2MiLz48cmVjdCB4PSI3Mi4yNSIgeT0iMy41MCIgd2lkdGg9IjIuNzciIGhlaWdodD0iMi43NyIgZmlsbD0iIzJiMWExNCIvPjxyZWN0IHg9IjU4LjUwIiB5PSI2LjI1IiB3aWR0aD0iMi43NyIgaGVpZ2h0PSIyLjc3IiBmaWxsPSIjMmIxYTE0Ii8+PHJlY3QgeD0iNjEuMjUiIHk9IjYuMjUiIHdpZHRoPSI4LjI3IiBoZWlnaHQ9IjIuNzciIGZpbGw9IiNmZjhmMWYiLz48cmVjdCB4PSI2OS41MCIgeT0iNi4yNSIgd2lkdGg9IjIuNzciIGhlaWdodD0iMi43NyIgZmlsbD0iIzJiMWExNCIvPjxyZWN0IHg9IjU1Ljc1IiB5PSI5LjAwIiB3aWR0aD0iMi43NyIgaGVpZ2h0PSIyLjc3IiBmaWxsPSIjMmIxYTE0Ii8+PHJlY3QgeD0iNTguNTAiIHk9IjkuMDAiIHdpZHRoPSIyLjc3IiBoZWlnaHQ9IjIuNzciIGZpbGw9IiNmZjhmMWYiLz48cmVjdCB4PSI2MS4yNSIgeT0iOS4wMCIgd2lkdGg9IjUuNTIiIGhlaWdodD0iMi43NyIgZmlsbD0iI2ZmYzk3OCIvPjxyZWN0IHg9IjY2Ljc1IiB5PSI5LjAwIiB3aWR0aD0iNS41MiIgaGVpZ2h0PSIyLjc3IiBmaWxsPSIjZmY4ZjFmIi8+PHJlY3QgeD0iNzIuMjUiIHk9IjkuMDAiIHdpZHRoPSIyLjc3IiBoZWlnaHQ9IjIuNzciIGZpbGw9IiMyYjFhMTQiLz48cmVjdCB4PSIzNi41MCIgeT0iMTEuNzUiIHdpZHRoPSIxMS4wMiIgaGVpZ2h0PSIyLjc3IiBmaWxsPSIjMmIxYTE0Ii8+PHJlY3QgeD0iNTUuNzUiIHk9IjExLjc1IiB3aWR0aD0iMi43NyIgaGVpZ2h0PSIyLjc3IiBmaWxsPSIjMmIxYTE0Ii8+PHJlY3QgeD0iNTguNTAiIHk9IjExLjc1IiB3aWR0aD0iMTMuNzciIGhlaWdodD0iMi43NyIgZmlsbD0iI2ZmOGYxZiIvPjxyZWN0IHg9IjcyLjI1IiB5PSIxMS43NSIgd2lkdGg9IjIuNzciIGhlaWdodD0iMi43NyIgZmlsbD0iIzJiMWExNCIvPjxyZWN0IHg9IjgwLjUwIiB5PSIxMS43NSIgd2lkdGg9IjExLjAyIiBoZWlnaHQ9IjIuNzciIGZpbGw9IiMyYjFhMTQiLz48cmVjdCB4PSIzMy43NSIgeT0iMTQuNTAiIHdpZHRoPSIyLjc3IiBoZWlnaHQ9IjIuNzciIGZpbGw9IiMyYjFhMTQiLz48cmVjdCB4PSIzNi41MCIgeT0iMTQuNTAiIHdpZHRoPSIxMS4wMiIgaGVpZ2h0PSIyLjc3IiBmaWxsPSIjOGE1ODMwIi8+PHJlY3QgeD0iNDcuNTAiIHk9IjE0LjUwIiB3aWR0aD0iMi43NyIgaGVpZ2h0PSIyLjc3IiBmaWxsPSIjMmIxYTE0Ii8+PHJlY3QgeD0iNTUuNzUiIHk9IjE0LjUwIiB3aWR0aD0iMi43NyIgaGVpZ2h0PSIyLjc3IiBmaWxsPSIjMmIxYTE0Ii8+PHJlY3QgeD0iNTguNTAiIHk9IjE0LjUwIiB3aWR0aD0iMTMuNzciIGhlaWdodD0iMi43NyIgZmlsbD0iI2ZmOGYxZiIvPjxyZWN0IHg9IjcyLjI1IiB5PSIxNC41MCIgd2lkdGg9IjIuNzciIGhlaWdodD0iMi43NyIgZmlsbD0iIzJiMWExNCIvPjxyZWN0IHg9Ijc3Ljc1IiB5PSIxNC41MCIgd2lkdGg9IjIuNzciIGhlaWdodD0iMi43NyIgZmlsbD0iIzJiMWExNCIvPjxyZWN0IHg9IjgwLjUwIiB5PSIxNC41MCIgd2lkdGg9IjExLjAyIiBoZWlnaHQ9IjIuNzciIGZpbGw9IiM4YTU4MzAiLz48cmVjdCB4PSI5MS41MCIgeT0iMTQuNTAiIHdpZHRoPSIyLjc3IiBoZWlnaHQ9IjIuNzciIGZpbGw9IiMyYjFhMTQiLz48cmVjdCB4PSIzMy43NSIgeT0iMTcuMjUiIHdpZHRoPSIyLjc3IiBoZWlnaHQ9IjIuNzciIGZpbGw9IiMyYjFhMTQiLz48cmVjdCB4PSIzNi41MCIgeT0iMTcuMjUiIHdpZHRoPSIyLjc3IiBoZWlnaHQ9IjIuNzciIGZpbGw9IiM4YTU4MzAiLz48cmVjdCB4PSIzOS4yNSIgeT0iMTcuMjUiIHdpZHRoPSI1LjUyIiBoZWlnaHQ9IjIuNzciIGZpbGw9IiNlM2JkODYiLz48cmVjdCB4PSI0NC43NSIgeT0iMTcuMjUiIHdpZHRoPSIyLjc3IiBoZWlnaHQ9IjIuNzciIGZpbGw9IiM4YTU4MzAiLz48cmVjdCB4PSI0Ny41MCIgeT0iMTcuMjUiIHdpZHRoPSIxMy43NyIgaGVpZ2h0PSIyLjc3IiBmaWxsPSIjMmIxYTE0Ii8+PHJlY3QgeD0iNjEuMjUiIHk9IjE3LjI1IiB3aWR0aD0iOC4yNyIgaGVpZ2h0PSIyLjc3IiBmaWxsPSIjZmY4ZjFmIi8+PHJlY3QgeD0iNjkuNTAiIHk9IjE3LjI1IiB3aWR0aD0iMTEuMDIiIGhlaWdodD0iMi43NyIgZmlsbD0iIzJiMWExNCIvPjxyZWN0IHg9IjgwLjUwIiB5PSIxNy4yNSIgd2lkdGg9IjIuNzciIGhlaWdodD0iMi43NyIgZmlsbD0iIzhhNTgzMCIvPjxyZWN0IHg9IjgzLjI1IiB5PSIxNy4yNSIgd2lkdGg9IjUuNTIiIGhlaWdodD0iMi43NyIgZmlsbD0iI2UzYmQ4NiIvPjxyZWN0IHg9Ijg4Ljc1IiB5PSIxNy4yNSIgd2lkdGg9IjIuNzciIGhlaWdodD0iMi43NyIgZmlsbD0iIzhhNTgzMCIvPjxyZWN0IHg9IjkxLjUwIiB5PSIxNy4yNSIgd2lkdGg9IjIuNzciIGhlaWdodD0iMi43NyIgZmlsbD0iIzJiMWExNCIvPjxyZWN0IHg9IjMzLjc1IiB5PSIyMC4wMCIgd2lkdGg9IjIuNzciIGhlaWdodD0iMi43NyIgZmlsbD0iIzJiMWExNCIvPjxyZWN0IHg9IjM2LjUwIiB5PSIyMC4wMCIgd2lkdGg9IjIuNzciIGhlaWdodD0iMi43NyIgZmlsbD0iIzhhNTgzMCIvPjxyZWN0IHg9IjM5LjI1IiB5PSIyMC4wMCIgd2lkdGg9IjUuNTIiIGhlaWdodD0iMi43NyIgZmlsbD0iI2UzYmQ4NiIvPjxyZWN0IHg9IjQ0Ljc1IiB5PSIyMC4wMCIgd2lkdGg9IjIuNzciIGhlaWdodD0iMi43NyIgZmlsbD0iIzhhNTgzMCIvPjxyZWN0IHg9IjQ3LjUwIiB5PSIyMC4wMCIgd2lkdGg9IjMzLjAyIiBoZWlnaHQ9IjIuNzciIGZpbGw9IiNjZjlhNWYiLz48cmVjdCB4PSI4MC41MCIgeT0iMjAuMDAiIHdpZHRoPSIyLjc3IiBoZWlnaHQ9IjIuNzciIGZpbGw9IiM4YTU4MzAiLz48cmVjdCB4PSI4My4yNSIgeT0iMjAuMDAiIHdpZHRoPSI1LjUyIiBoZWlnaHQ9IjIuNzciIGZpbGw9IiNlM2JkODYiLz48cmVjdCB4PSI4OC43NSIgeT0iMjAuMDAiIHdpZHRoPSIyLjc3IiBoZWlnaHQ9IjIuNzciIGZpbGw9IiM4YTU4MzAiLz48cmVjdCB4PSI5MS41MCIgeT0iMjAuMDAiIHdpZHRoPSIyLjc3IiBoZWlnaHQ9IjIuNzciIGZpbGw9IiMyYjFhMTQiLz48cmVjdCB4PSIzMy43NSIgeT0iMjIuNzUiIHdpZHRoPSIyLjc3IiBoZWlnaHQ9IjIuNzciIGZpbGw9IiMyYjFhMTQiLz48cmVjdCB4PSIzNi41MCIgeT0iMjIuNzUiIHdpZHRoPSIxMS4wMiIgaGVpZ2h0PSIyLjc3IiBmaWxsPSIjOGE1ODMwIi8+PHJlY3QgeD0iNDcuNTAiIHk9IjIyLjc1IiB3aWR0aD0iMzMuMDIiIGhlaWdodD0iMi43NyIgZmlsbD0iI2NmOWE1ZiIvPjxyZWN0IHg9IjgwLjUwIiB5PSIyMi43NSIgd2lkdGg9IjExLjAyIiBoZWlnaHQ9IjIuNzciIGZpbGw9IiM4YTU4MzAiLz48cmVjdCB4PSI5MS41MCIgeT0iMjIuNzUiIHdpZHRoPSIyLjc3IiBoZWlnaHQ9IjIuNzciIGZpbGw9IiMyYjFhMTQiLz48cmVjdCB4PSIzNi41MCIgeT0iMjUuNTAiIHdpZHRoPSIyLjc3IiBoZWlnaHQ9IjIuNzciIGZpbGw9IiMyYjFhMTQiLz48cmVjdCB4PSIzOS4yNSIgeT0iMjUuNTAiIHdpZHRoPSI0OS41MiIgaGVpZ2h0PSIyLjc3IiBmaWxsPSIjYjA3NjNmIi8+PHJlY3QgeD0iODguNzUiIHk9IjI1LjUwIiB3aWR0aD0iMi43NyIgaGVpZ2h0PSIyLjc3IiBmaWxsPSIjMmIxYTE0Ii8+PHJlY3QgeD0iMzYuNTAiIHk9IjI4LjI1IiB3aWR0aD0iMi43NyIgaGVpZ2h0PSIyLjc3IiBmaWxsPSIjMmIxYTE0Ii8+PHJlY3QgeD0iMzkuMjUiIHk9IjI4LjI1IiB3aWR0aD0iNS41MiIgaGVpZ2h0PSIyLjc3IiBmaWxsPSIjYjA3NjNmIi8+PHJlY3QgeD0iNDQuNzUiIHk9IjI4LjI1IiB3aWR0aD0iMi43NyIgaGVpZ2h0PSIyLjc3IiBmaWxsPSIjZmZmZmZmIi8+PHJlY3QgeD0iNDcuNTAiIHk9IjI4LjI1IiB3aWR0aD0iMi43NyIgaGVpZ2h0PSIyLjc3IiBmaWxsPSIjMWIxMjIwIi8+PHJlY3QgeD0iNTAuMjUiIHk9IjI4LjI1IiB3aWR0aD0iMjcuNTIiIGhlaWdodD0iMi43NyIgZmlsbD0iI2IwNzYzZiIvPjxyZWN0IHg9Ijc3Ljc1IiB5PSIyOC4yNSIgd2lkdGg9IjIuNzciIGhlaWdodD0iMi43NyIgZmlsbD0iI2ZmZmZmZiIvPjxyZWN0IHg9IjgwLjUwIiB5PSIyOC4yNSIgd2lkdGg9IjIuNzciIGhlaWdodD0iMi43NyIgZmlsbD0iIzFiMTIyMCIvPjxyZWN0IHg9IjgzLjI1IiB5PSIyOC4yNSIgd2lkdGg9IjUuNTIiIGhlaWdodD0iMi43NyIgZmlsbD0iI2IwNzYzZiIvPjxyZWN0IHg9Ijg4Ljc1IiB5PSIyOC4yNSIgd2lkdGg9IjIuNzciIGhlaWdodD0iMi43NyIgZmlsbD0iIzJiMWExNCIvPjxyZWN0IHg9IjM2LjUwIiB5PSIzMS4wMCIgd2lkdGg9IjIuNzciIGhlaWdodD0iMi43NyIgZmlsbD0iIzJiMWExNCIvPjxyZWN0IHg9IjM5LjI1IiB5PSIzMS4wMCIgd2lkdGg9IjUuNTIiIGhlaWdodD0iMi43NyIgZmlsbD0iI2IwNzYzZiIvPjxyZWN0IHg9IjQ0Ljc1IiB5PSIzMS4wMCIgd2lkdGg9IjUuNTIiIGhlaWdodD0iMi43NyIgZmlsbD0iIzFiMTIyMCIvPjxyZWN0IHg9IjUwLjI1IiB5PSIzMS4wMCIgd2lkdGg9IjIuNzciIGhlaWdodD0iMi43NyIgZmlsbD0iI2IwNzYzZiIvPjxyZWN0IHg9IjUzLjAwIiB5PSIzMS4wMCIgd2lkdGg9IjIyLjAyIiBoZWlnaHQ9IjIuNzciIGZpbGw9IiNlM2JkODYiLz48cmVjdCB4PSI3NS4wMCIgeT0iMzEuMDAiIHdpZHRoPSIyLjc3IiBoZWlnaHQ9IjIuNzciIGZpbGw9IiNiMDc2M2YiLz48cmVjdCB4PSI3Ny43NSIgeT0iMzEuMDAiIHdpZHRoPSI1LjUyIiBoZWlnaHQ9IjIuNzciIGZpbGw9IiMxYjEyMjAiLz48cmVjdCB4PSI4My4yNSIgeT0iMzEuMDAiIHdpZHRoPSI1LjUyIiBoZWlnaHQ9IjIuNzciIGZpbGw9IiNiMDc2M2YiLz48cmVjdCB4PSI4OC43NSIgeT0iMzEuMDAiIHdpZHRoPSIyLjc3IiBoZWlnaHQ9IjIuNzciIGZpbGw9IiMyYjFhMTQiLz48cmVjdCB4PSIzNi41MCIgeT0iMzMuNzUiIHdpZHRoPSIyLjc3IiBoZWlnaHQ9IjIuNzciIGZpbGw9IiMyYjFhMTQiLz48cmVjdCB4PSIzOS4yNSIgeT0iMzMuNzUiIHdpZHRoPSI1LjUyIiBoZWlnaHQ9IjIuNzciIGZpbGw9IiNiMDc2M2YiLz48cmVjdCB4PSI0NC43NSIgeT0iMzMuNzUiIHdpZHRoPSI1LjUyIiBoZWlnaHQ9IjIuNzciIGZpbGw9IiMxYjEyMjAiLz48cmVjdCB4PSI1MC4yNSIgeT0iMzMuNzUiIHdpZHRoPSI1LjUyIiBoZWlnaHQ9IjIuNzciIGZpbGw9IiNlM2JkODYiLz48cmVjdCB4PSI1NS43NSIgeT0iMzMuNzUiIHdpZHRoPSI1LjUyIiBoZWlnaHQ9IjIuNzciIGZpbGw9IiMyYjFhMTQiLz48cmVjdCB4PSI2MS4yNSIgeT0iMzMuNzUiIHdpZHRoPSI1LjUyIiBoZWlnaHQ9IjIuNzciIGZpbGw9IiNlM2JkODYiLz48cmVjdCB4PSI2Ni43NSIgeT0iMzMuNzUiIHdpZHRoPSI1LjUyIiBoZWlnaHQ9IjIuNzciIGZpbGw9IiMyYjFhMTQiLz48cmVjdCB4PSI3Mi4yNSIgeT0iMzMuNzUiIHdpZHRoPSI1LjUyIiBoZWlnaHQ9IjIuNzciIGZpbGw9IiNlM2JkODYiLz48cmVjdCB4PSI3Ny43NSIgeT0iMzMuNzUiIHdpZHRoPSI1LjUyIiBoZWlnaHQ9IjIuNzciIGZpbGw9IiMxYjEyMjAiLz48cmVjdCB4PSI4My4yNSIgeT0iMzMuNzUiIHdpZHRoPSI1LjUyIiBoZWlnaHQ9IjIuNzciIGZpbGw9IiNiMDc2M2YiLz48cmVjdCB4PSI4OC43NSIgeT0iMzMuNzUiIHdpZHRoPSIyLjc3IiBoZWlnaHQ9IjIuNzciIGZpbGw9IiMyYjFhMTQiLz48cmVjdCB4PSIzNi41MCIgeT0iMzYuNTAiIHdpZHRoPSIyLjc3IiBoZWlnaHQ9IjIuNzciIGZpbGw9IiMyYjFhMTQiLz48cmVjdCB4PSIzOS4yNSIgeT0iMzYuNTAiIHdpZHRoPSIxMS4wMiIgaGVpZ2h0PSIyLjc3IiBmaWxsPSIjYjA3NjNmIi8+PHJlY3QgeD0iNTAuMjUiIHk9IjM2LjUwIiB3aWR0aD0iMjcuNTIiIGhlaWdodD0iMi43NyIgZmlsbD0iI2UzYmQ4NiIvPjxyZWN0IHg9Ijc3Ljc1IiB5PSIzNi41MCIgd2lkdGg9IjExLjAyIiBoZWlnaHQ9IjIuNzciIGZpbGw9IiNiMDc2M2YiLz48cmVjdCB4PSI4OC43NSIgeT0iMzYuNTAiIHdpZHRoPSIyLjc3IiBoZWlnaHQ9IjIuNzciIGZpbGw9IiMyYjFhMTQiLz48cmVjdCB4PSIzNi41MCIgeT0iMzkuMjUiIHdpZHRoPSIyLjc3IiBoZWlnaHQ9IjIuNzciIGZpbGw9IiMyYjFhMTQiLz48cmVjdCB4PSIzOS4yNSIgeT0iMzkuMjUiIHdpZHRoPSIxMS4wMiIgaGVpZ2h0PSIyLjc3IiBmaWxsPSIjYjA3NjNmIi8+PHJlY3QgeD0iNTAuMjUiIHk9IjM5LjI1IiB3aWR0aD0iMjcuNTIiIGhlaWdodD0iMi43NyIgZmlsbD0iI2UzYmQ4NiIvPjxyZWN0IHg9Ijc3Ljc1IiB5PSIzOS4yNSIgd2lkdGg9IjExLjAyIiBoZWlnaHQ9IjIuNzciIGZpbGw9IiNiMDc2M2YiLz48cmVjdCB4PSI4OC43NSIgeT0iMzkuMjUiIHdpZHRoPSIyLjc3IiBoZWlnaHQ9IjIuNzciIGZpbGw9IiMyYjFhMTQiLz48cmVjdCB4PSIzNi41MCIgeT0iNDIuMDAiIHdpZHRoPSIyLjc3IiBoZWlnaHQ9IjIuNzciIGZpbGw9IiMyYjFhMTQiLz48cmVjdCB4PSIzOS4yNSIgeT0iNDIuMDAiIHdpZHRoPSI1LjUyIiBoZWlnaHQ9IjIuNzciIGZpbGw9IiNiMDc2M2YiLz48cmVjdCB4PSI0NC43NSIgeT0iNDIuMDAiIHdpZHRoPSIyLjc3IiBoZWlnaHQ9IjIuNzciIGZpbGw9IiNlMDgwNmEiLz48cmVjdCB4PSI0Ny41MCIgeT0iNDIuMDAiIHdpZHRoPSIyLjc3IiBoZWlnaHQ9IjIuNzciIGZpbGw9IiNiMDc2M2YiLz48cmVjdCB4PSI1MC4yNSIgeT0iNDIuMDAiIHdpZHRoPSI1LjUyIiBoZWlnaHQ9IjIuNzciIGZpbGw9IiNlM2JkODYiLz48cmVjdCB4PSI1NS43NSIgeT0iNDIuMDAiIHdpZHRoPSIyLjc3IiBoZWlnaHQ9IjIuNzciIGZpbGw9IiMyYjFhMTQiLz48cmVjdCB4PSI1OC41MCIgeT0iNDIuMDAiIHdpZHRoPSIxMS4wMiIgaGVpZ2h0PSIyLjc3IiBmaWxsPSIjZTNiZDg2Ii8+PHJlY3QgeD0iNjkuNTAiIHk9IjQyLjAwIiB3aWR0aD0iMi43NyIgaGVpZ2h0PSIyLjc3IiBmaWxsPSIjMmIxYTE0Ii8+PHJlY3QgeD0iNzIuMjUiIHk9IjQyLjAwIiB3aWR0aD0iNS41MiIgaGVpZ2h0PSIyLjc3IiBmaWxsPSIjZTNiZDg2Ii8+PHJlY3QgeD0iNzcuNzUiIHk9IjQyLjAwIiB3aWR0aD0iMi43NyIgaGVpZ2h0PSIyLjc3IiBmaWxsPSIjYjA3NjNmIi8+PHJlY3QgeD0iODAuNTAiIHk9IjQyLjAwIiB3aWR0aD0iMi43NyIgaGVpZ2h0PSIyLjc3IiBmaWxsPSIjZTA4MDZhIi8+PHJlY3QgeD0iODMuMjUiIHk9IjQyLjAwIiB3aWR0aD0iNS41MiIgaGVpZ2h0PSIyLjc3IiBmaWxsPSIjYjA3NjNmIi8+PHJlY3QgeD0iODguNzUiIHk9IjQyLjAwIiB3aWR0aD0iMi43NyIgaGVpZ2h0PSIyLjc3IiBmaWxsPSIjMmIxYTE0Ii8+PHJlY3QgeD0iMzYuNTAiIHk9IjQ0Ljc1IiB3aWR0aD0iMi43NyIgaGVpZ2h0PSIyLjc3IiBmaWxsPSIjMmIxYTE0Ii8+PHJlY3QgeD0iMzkuMjUiIHk9IjQ0Ljc1IiB3aWR0aD0iMTEuMDIiIGhlaWdodD0iMi43NyIgZmlsbD0iI2IwNzYzZiIvPjxyZWN0IHg9IjUwLjI1IiB5PSI0NC43NSIgd2lkdGg9IjguMjciIGhlaWdodD0iMi43NyIgZmlsbD0iI2UzYmQ4NiIvPjxyZWN0IHg9IjU4LjUwIiB5PSI0NC43NSIgd2lkdGg9IjExLjAyIiBoZWlnaHQ9IjIuNzciIGZpbGw9IiMyYjFhMTQiLz48cmVjdCB4PSI2OS41MCIgeT0iNDQuNzUiIHdpZHRoPSI4LjI3IiBoZWlnaHQ9IjIuNzciIGZpbGw9IiNlM2JkODYiLz48cmVjdCB4PSI3Ny43NSIgeT0iNDQuNzUiIHdpZHRoPSIxMS4wMiIgaGVpZ2h0PSIyLjc3IiBmaWxsPSIjYjA3NjNmIi8+PHJlY3QgeD0iODguNzUiIHk9IjQ0Ljc1IiB3aWR0aD0iMi43NyIgaGVpZ2h0PSIyLjc3IiBmaWxsPSIjMmIxYTE0Ii8+PHJlY3QgeD0iMzYuNTAiIHk9IjQ3LjUwIiB3aWR0aD0iMi43NyIgaGVpZ2h0PSIyLjc3IiBmaWxsPSIjMmIxYTE0Ii8+PHJlY3QgeD0iMzkuMjUiIHk9IjQ3LjUwIiB3aWR0aD0iMTEuMDIiIGhlaWdodD0iMi43NyIgZmlsbD0iI2IwNzYzZiIvPjxyZWN0IHg9IjUwLjI1IiB5PSI0Ny41MCIgd2lkdGg9IjI3LjUyIiBoZWlnaHQ9IjIuNzciIGZpbGw9IiNlM2JkODYiLz48cmVjdCB4PSI3Ny43NSIgeT0iNDcuNTAiIHdpZHRoPSIxMS4wMiIgaGVpZ2h0PSIyLjc3IiBmaWxsPSIjYjA3NjNmIi8+PHJlY3QgeD0iODguNzUiIHk9IjQ3LjUwIiB3aWR0aD0iMi43NyIgaGVpZ2h0PSIyLjc3IiBmaWxsPSIjMmIxYTE0Ii8+PHJlY3QgeD0iMzkuMjUiIHk9IjUwLjI1IiB3aWR0aD0iMi43NyIgaGVpZ2h0PSIyLjc3IiBmaWxsPSIjMmIxYTE0Ii8+PHJlY3QgeD0iNDIuMDAiIHk9IjUwLjI1IiB3aWR0aD0iOC4yNyIgaGVpZ2h0PSIyLjc3IiBmaWxsPSIjYjA3NjNmIi8+PHJlY3QgeD0iNTAuMjUiIHk9IjUwLjI1IiB3aWR0aD0iMjcuNTIiIGhlaWdodD0iMi43NyIgZmlsbD0iI2UzYmQ4NiIvPjxyZWN0IHg9Ijc3Ljc1IiB5PSI1MC4yNSIgd2lkdGg9IjExLjAyIiBoZWlnaHQ9IjIuNzciIGZpbGw9IiNiMDc2M2YiLz48cmVjdCB4PSI4OC43NSIgeT0iNTAuMjUiIHdpZHRoPSIyLjc3IiBoZWlnaHQ9IjIuNzciIGZpbGw9IiMyYjFhMTQiLz48cmVjdCB4PSIzOS4yNSIgeT0iNTMuMDAiIHdpZHRoPSIyLjc3IiBoZWlnaHQ9IjIuNzciIGZpbGw9IiMyYjFhMTQiLz48cmVjdCB4PSI0Mi4wMCIgeT0iNTMuMDAiIHdpZHRoPSIxMS4wMiIgaGVpZ2h0PSIyLjc3IiBmaWxsPSIjYjA3NjNmIi8+PHJlY3QgeD0iNTMuMDAiIHk9IjUzLjAwIiB3aWR0aD0iMjQuNzciIGhlaWdodD0iMi43NyIgZmlsbD0iI2UzYmQ4NiIvPjxyZWN0IHg9Ijc3Ljc1IiB5PSI1My4wMCIgd2lkdGg9IjExLjAyIiBoZWlnaHQ9IjIuNzciIGZpbGw9IiNiMDc2M2YiLz48cmVjdCB4PSI4OC43NSIgeT0iNTMuMDAiIHdpZHRoPSIyLjc3IiBoZWlnaHQ9IjIuNzciIGZpbGw9IiMyYjFhMTQiLz48cmVjdCB4PSIzNi41MCIgeT0iNTUuNzUiIHdpZHRoPSIyLjc3IiBoZWlnaHQ9IjIuNzciIGZpbGw9IiMyYjFhMTQiLz48cmVjdCB4PSIzOS4yNSIgeT0iNTUuNzUiIHdpZHRoPSIxMS4wMiIgaGVpZ2h0PSIyLjc3IiBmaWxsPSIjYjA3NjNmIi8+PHJlY3QgeD0iNTAuMjUiIHk9IjU1Ljc1IiB3aWR0aD0iMzAuMjciIGhlaWdodD0iMi43NyIgZmlsbD0iI2UzYmQ4NiIvPjxyZWN0IHg9IjgwLjUwIiB5PSI1NS43NSIgd2lkdGg9IjExLjAyIiBoZWlnaHQ9IjIuNzciIGZpbGw9IiNiMDc2M2YiLz48cmVjdCB4PSI5MS41MCIgeT0iNTUuNzUiIHdpZHRoPSIyLjc3IiBoZWlnaHQ9IjIuNzciIGZpbGw9IiMyYjFhMTQiLz48cmVjdCB4PSIzOS4yNSIgeT0iNTguNTAiIHdpZHRoPSIyLjc3IiBoZWlnaHQ9IjIuNzciIGZpbGw9IiMyYjFhMTQiLz48cmVjdCB4PSI0Mi4wMCIgeT0iNTguNTAiIHdpZHRoPSI4LjI3IiBoZWlnaHQ9IjIuNzciIGZpbGw9IiNiMDc2M2YiLz48cmVjdCB4PSI1MC4yNSIgeT0iNTguNTAiIHdpZHRoPSIzMC4yNyIgaGVpZ2h0PSIyLjc3IiBmaWxsPSIjZTNiZDg2Ii8+PHJlY3QgeD0iODAuNTAiIHk9IjU4LjUwIiB3aWR0aD0iOC4yNyIgaGVpZ2h0PSIyLjc3IiBmaWxsPSIjYjA3NjNmIi8+PHJlY3QgeD0iODguNzUiIHk9IjU4LjUwIiB3aWR0aD0iMi43NyIgaGVpZ2h0PSIyLjc3IiBmaWxsPSIjMmIxYTE0Ii8+PHJlY3QgeD0iMzkuMjUiIHk9IjYxLjI1IiB3aWR0aD0iMi43NyIgaGVpZ2h0PSIyLjc3IiBmaWxsPSIjMmIxYTE0Ii8+PHJlY3QgeD0iNDIuMDAiIHk9IjYxLjI1IiB3aWR0aD0iOC4yNyIgaGVpZ2h0PSIyLjc3IiBmaWxsPSIjYjA3NjNmIi8+PHJlY3QgeD0iNTAuMjUiIHk9IjYxLjI1IiB3aWR0aD0iMzAuMjciIGhlaWdodD0iMi43NyIgZmlsbD0iI2UzYmQ4NiIvPjxyZWN0IHg9IjgwLjUwIiB5PSI2MS4yNSIgd2lkdGg9IjguMjciIGhlaWdodD0iMi43NyIgZmlsbD0iI2IwNzYzZiIvPjxyZWN0IHg9Ijg4Ljc1IiB5PSI2MS4yNSIgd2lkdGg9IjIuNzciIGhlaWdodD0iMi43NyIgZmlsbD0iIzJiMWExNCIvPjxyZWN0IHg9IjM5LjI1IiB5PSI2NC4wMCIgd2lkdGg9IjIuNzciIGhlaWdodD0iMi43NyIgZmlsbD0iIzJiMWExNCIvPjxyZWN0IHg9IjQyLjAwIiB5PSI2NC4wMCIgd2lkdGg9IjExLjAyIiBoZWlnaHQ9IjIuNzciIGZpbGw9IiNiMDc2M2YiLz48cmVjdCB4PSI1My4wMCIgeT0iNjQuMDAiIHdpZHRoPSIyNC43NyIgaGVpZ2h0PSIyLjc3IiBmaWxsPSIjZTNiZDg2Ii8+PHJlY3QgeD0iNzcuNzUiIHk9IjY0LjAwIiB3aWR0aD0iMTEuMDIiIGhlaWdodD0iMi43NyIgZmlsbD0iI2IwNzYzZiIvPjxyZWN0IHg9Ijg4Ljc1IiB5PSI2NC4wMCIgd2lkdGg9IjIuNzciIGhlaWdodD0iMi43NyIgZmlsbD0iIzJiMWExNCIvPjxyZWN0IHg9IjQyLjAwIiB5PSI2Ni43NSIgd2lkdGg9IjIuNzciIGhlaWdodD0iMi43NyIgZmlsbD0iIzJiMWExNCIvPjxyZWN0IHg9IjQ0Ljc1IiB5PSI2Ni43NSIgd2lkdGg9IjExLjAyIiBoZWlnaHQ9IjIuNzciIGZpbGw9IiM4YTU4MzAiLz48cmVjdCB4PSI1NS43NSIgeT0iNjYuNzUiIHdpZHRoPSIxNi41MiIgaGVpZ2h0PSIyLjc3IiBmaWxsPSIjZTNiZDg2Ii8+PHJlY3QgeD0iNzIuMjUiIHk9IjY2Ljc1IiB3aWR0aD0iMTEuMDIiIGhlaWdodD0iMi43NyIgZmlsbD0iIzhhNTgzMCIvPjxyZWN0IHg9IjgzLjI1IiB5PSI2Ni43NSIgd2lkdGg9IjIuNzciIGhlaWdodD0iMi43NyIgZmlsbD0iI2IwNzYzZiIvPjxyZWN0IHg9Ijg2LjAwIiB5PSI2Ni43NSIgd2lkdGg9IjIuNzciIGhlaWdodD0iMi43NyIgZmlsbD0iIzJiMWExNCIvPjxyZWN0IHg9IjQyLjAwIiB5PSI2OS41MCIgd2lkdGg9IjIuNzciIGhlaWdodD0iMi43NyIgZmlsbD0iIzJiMWExNCIvPjxyZWN0IHg9IjQ0Ljc1IiB5PSI2OS41MCIgd2lkdGg9IjExLjAyIiBoZWlnaHQ9IjIuNzciIGZpbGw9IiM4YTU4MzAiLz48cmVjdCB4PSI1NS43NSIgeT0iNjkuNTAiIHdpZHRoPSIyLjc3IiBoZWlnaHQ9IjIuNzciIGZpbGw9IiNiMDc2M2YiLz48cmVjdCB4PSI1OC41MCIgeT0iNjkuNTAiIHdpZHRoPSIxMy43NyIgaGVpZ2h0PSIyLjc3IiBmaWxsPSIjZTNiZDg2Ii8+PHJlY3QgeD0iNzIuMjUiIHk9IjY5LjUwIiB3aWR0aD0iMTEuMDIiIGhlaWdodD0iMi43NyIgZmlsbD0iIzhhNTgzMCIvPjxyZWN0IHg9IjgzLjI1IiB5PSI2OS41MCIgd2lkdGg9IjIuNzciIGhlaWdodD0iMi43NyIgZmlsbD0iIzJiMWExNCIvPjxyZWN0IHg9IjQyLjAwIiB5PSI3Mi4yNSIgd2lkdGg9IjIuNzciIGhlaWdodD0iMi43NyIgZmlsbD0iIzJiMWExNCIvPjxyZWN0IHg9IjQ0Ljc1IiB5PSI3Mi4yNSIgd2lkdGg9IjExLjAyIiBoZWlnaHQ9IjIuNzciIGZpbGw9IiM4YTU4MzAiLz48cmVjdCB4PSI1NS43NSIgeT0iNzIuMjUiIHdpZHRoPSIxNi41MiIgaGVpZ2h0PSIyLjc3IiBmaWxsPSIjYjA3NjNmIi8+PHJlY3QgeD0iNzIuMjUiIHk9IjcyLjI1IiB3aWR0aD0iMTEuMDIiIGhlaWdodD0iMi43NyIgZmlsbD0iIzhhNTgzMCIvPjxyZWN0IHg9IjgzLjI1IiB5PSI3Mi4yNSIgd2lkdGg9IjIuNzciIGhlaWdodD0iMi43NyIgZmlsbD0iIzJiMWExNCIvPjxyZWN0IHg9IjQyLjAwIiB5PSI3NS4wMCIgd2lkdGg9IjIuNzciIGhlaWdodD0iMi43NyIgZmlsbD0iIzJiMWExNCIvPjxyZWN0IHg9IjQ0Ljc1IiB5PSI3NS4wMCIgd2lkdGg9IjExLjAyIiBoZWlnaHQ9IjIuNzciIGZpbGw9IiM4YTU4MzAiLz48cmVjdCB4PSI1NS43NSIgeT0iNzUuMDAiIHdpZHRoPSIxNi41MiIgaGVpZ2h0PSIyLjc3IiBmaWxsPSIjMmIxYTE0Ii8+PHJlY3QgeD0iNzIuMjUiIHk9Ijc1LjAwIiB3aWR0aD0iMTEuMDIiIGhlaWdodD0iMi43NyIgZmlsbD0iIzhhNTgzMCIvPjxyZWN0IHg9IjgzLjI1IiB5PSI3NS4wMCIgd2lkdGg9IjIuNzciIGhlaWdodD0iMi43NyIgZmlsbD0iIzJiMWExNCIvPjxyZWN0IHg9IjQ0Ljc1IiB5PSI3Ny43NSIgd2lkdGg9IjExLjAyIiBoZWlnaHQ9IjIuNzciIGZpbGw9IiMyYjFhMTQiLz48cmVjdCB4PSI3Mi4yNSIgeT0iNzcuNzUiIHdpZHRoPSIxMS4wMiIgaGVpZ2h0PSIyLjc3IiBmaWxsPSIjMmIxYTE0Ii8+PC9nPjwvc3ZnPgo=" type="image/svg+xml"><style>
+/* CappyPunchCode – barwniki tkackie: indygo, marzanna i rezeda na lnianej karcie z obciętym rogiem. */
+:root{--indygo:#1c2654;--indygo2:#28356f;--noc:#121939;--len:#f3e7c9;--len2:#e4d3a6;--tusz:#231a2e;--tusz2:#57496a;--marz:#b5321f;--rez:#f3b52f;--ziel:#1f6b45;--biel:#fffaf0;--nap:#fdf4dd;--sr:"Rockwell","Roboto Slab","Sitka Heading","Bookman Old Style",Georgia,serif;--rog:22px;font-size:18px}
+@media(min-width:1000px){:root{font-size:20px}}@media(min-width:1200px){:root{font-size:24px}}@media(min-width:1800px){:root{font-size:28px}}
+*{box-sizing:border-box}[hidden]{display:none!important}html{background:var(--indygo);overflow-x:hidden;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--nap);font:400 1rem/1.4 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;min-height:100dvh;background:var(--indygo) repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 2px,transparent 2px 6px)}
+#app{min-height:100dvh;display:flex;flex-direction:column}
+h1,h2,h3,.logo span,.kafel strong,.rok{font-variant-numeric:lining-nums;font-family:var(--sr);font-weight:700;line-height:1.12;text-wrap:balance}h1{font-size:1.65rem;margin:0 0 .7rem}h1:focus{outline:none}h2{font-size:1.2rem;margin:1.3rem 0 .6rem}h3{font-size:1.05rem;margin:0 0 .2rem}p{margin:0 0 .6rem}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer;border:0;border-radius:8px;background:var(--len);color:var(--tusz);padding:.45rem .85rem;font-weight:600;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;box-shadow:0 3px 0 #b7a472;transition:transform .12s,box-shadow .12s,background .15s;touch-action:manipulation}
+button:hover:not(:disabled){background:#fff6de}button:active:not(:disabled){transform:translateY(3px);box-shadow:0 0 0 #b7a472}button.gl{background:var(--rez);box-shadow:0 3px 0 #a87410}button.gl:hover:not(:disabled){background:#ffc84d}button:disabled{cursor:not-allowed;background:#c9c2b2;color:#4b4455;box-shadow:none}
+:focus-visible{outline:3px solid var(--rez);outline-offset:3px}.ik{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.skok{position:absolute;left:-999px;top:0;background:var(--rez);color:var(--tusz);padding:.5rem 1rem;z-index:9}.skok:focus{left:0}
+header{display:flex;align-items:center;gap:.5rem 1rem;padding:.4rem 1.2rem;background:var(--noc);flex-wrap:wrap}header button{background:none;color:var(--nap);box-shadow:none;padding:.3rem .6rem}header button:hover:not(:disabled){background:var(--indygo2)}.logo{padding:0 .5rem 0 0;gap:.3rem}.logo svg{width:2.1rem;height:2.1rem;shape-rendering:crispEdges}.logo span{font-size:1.05rem}
+nav{display:flex;gap:.2rem;margin:0 auto 0 .5rem;font-size:.84rem}nav [aria-current]{background:var(--len);color:var(--tusz)}nav [aria-current]:hover{background:var(--len)!important}.narz{display:flex;gap:.1rem;font-size:.84rem}
+main{flex:1;width:100%;max-width:1780px;margin:0 auto;padding:1rem 1.2rem 1.2rem}footer{padding:.35rem 1.2rem;font-size:.75rem;color:#c6cdec;text-align:center}footer a{color:var(--rez)}
+.rzad{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center}
+/* karta z obciętym rogiem */
+.kafel,.panel,.zad,.pliki,.hist{background:var(--len);color:var(--tusz);clip-path:polygon(var(--rog) 0,100% 0,100% 100%,0 100%,0 var(--rog));border-radius:0 10px 10px 10px}
+.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:1.5rem;align-items:center;margin:.2rem 0 1.1rem}.hero h1{font-size:clamp(1.9rem,3.7vw,3.2rem);margin-bottom:.8rem}.hero p{max-width:31em}#tasma{width:100%;display:block;image-rendering:pixelated}
+.kafle{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}.kafel{display:grid;justify-items:start;text-align:left;padding:.85rem 1.2rem 1rem;gap:.15rem .7rem;font-weight:400;box-shadow:none;grid-template-columns:auto 1fr;align-content:start;transition:transform .2s cubic-bezier(.2,1.6,.4,1)}.kafel:hover{transform:translateY(-5px)}.kafel:focus-visible{outline-offset:-6px;outline-color:var(--marz)}.kafel .dziurki{grid-column:1/-1;margin:0 0 .45rem 1.1rem}.kafel strong{font-size:1.35rem;align-self:center}.kafel .ik{font-size:1.4rem;color:var(--marz)}.kafel>span:last-child{grid-column:1/-1}
+.dziurki{display:flex;gap:.42rem}.dziurki i{width:.42rem;height:.8rem;border-radius:2px;border:1.5px solid #cbb680}.dziurki .d{background:var(--indygo);border-color:var(--indygo)}.kafel:hover .d{animation:mig .5s steps(2) 2}@keyframes mig{50%{background:var(--marz);border-color:var(--marz)}}
+.zadania{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,21rem),1fr));gap:1rem}.zad{display:grid;grid-template-columns:7.2rem 1fr;gap:.9rem;padding:.9rem;align-items:start}.zad canvas{width:100%;aspect-ratio:1;border-radius:6px}.zad>div{min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;height:100%}.zad p{font-size:.88rem}.zad .rzad{margin-top:auto;font-size:.84rem;gap:.4rem}.zad .rzad button{padding:.3rem .6rem}.zrobione{color:var(--ziel);font-weight:700;display:flex;gap:.3rem;align-items:center}
+.pliki{margin-top:1.4rem;padding:.2rem 1.3rem 1.2rem}.kartoteka{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0;font-size:.85rem}
+.dwa{display:grid;grid-template-columns:minmax(0,1fr) minmax(18rem,25rem);gap:1.3rem;align-items:start}.panel{padding:1.2rem 1.2rem 1rem;display:flex;flex-direction:column;gap:.6rem}.panel h2{margin:0;font-size:1.1rem;display:flex;gap:.4rem;align-items:center}.panel p{margin:0}.panel label{font-weight:600}.uwaga{font-size:.82rem;color:var(--tusz2)}select,input[type=number]{background:#fff;color:var(--tusz);border:2px solid var(--tusz2);border-radius:7px;padding:.35rem .5rem;min-height:44px;width:100%}input[type=number]{width:5.5rem}.ptak{display:flex;gap:.55rem;align-items:baseline;font-weight:400!important;padding:.18rem 0;cursor:pointer}input[type=checkbox],input[type=radio]{accent-color:var(--marz);width:1rem;height:1rem;flex:none;transform:translateY(.12em)}input[type=range]{accent-color:var(--marz);width:100%;min-height:32px}fieldset{border:0;padding:0;margin:0}legend{font-weight:600;padding:0}.para{display:flex;align-items:center;justify-content:space-between}.duzy{font-size:1.15rem;padding:.6rem 1rem}
+.druk{grid-template-columns:minmax(18rem,27rem) minmax(0,1fr)}.podglad{display:flex;justify-content:center}.podglad svg{width:min(100%,36rem);height:auto;box-shadow:0 14px 34px rgba(5,8,30,.5)}#druk{display:none}
+.kadr{position:relative;background:var(--noc);border-radius:10px;overflow:hidden;aspect-ratio:4/3;max-height:calc(100dvh - 8.4rem);margin:0 auto;width:100%}.kadr video,.kadr canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.lustro video,.lustro canvas{transform:scaleX(-1)}.wsk{position:absolute;left:50%;bottom:.8rem;transform:translateX(-50%);margin:0;background:var(--noc);color:#fff;padding:.4rem 1.1rem;border-radius:99px;font-weight:700;width:max-content;max-width:94%;text-align:center}.wsk:empty{display:none}.wsk[data-w=mam]{background:var(--rez);color:var(--tusz)}.mam::after{content:"";position:absolute;inset:0;background:#fff;animation:blysk .5s forwards;pointer-events:none}@keyframes blysk{to{opacity:0}}
+.brak{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;padding:1.5rem;gap:.6rem;z-index:1;background:var(--noc)}.brak svg{width:8rem;shape-rendering:crispEdges}.brak p{max-width:26em}
+/* siatka karty: pole ma proporcje 17 × 13 jak na papierze */
+.karta{--c:min(calc((100dvh - 9.6rem)/17*17/13),3.6rem);--h:calc(var(--c)*13/17);background:var(--len);color:var(--tusz);clip-path:polygon(var(--rog) 0,100% 0,100% 100%,0 100%,0 var(--rog));border-radius:0 10px 10px 10px;padding:.35rem .5rem .6rem .3rem;width:max-content;max-width:100%;position:relative}
+.kglowa,.w{display:grid;grid-template-columns:1.9rem repeat(8,var(--c)) minmax(0,8.6rem);align-items:center;height:var(--h)}.loom .kglowa,.loom .w{grid-template-columns:1.9rem repeat(8,var(--c)) 1rem}.kglowa b{text-align:center;font-size:.8rem;color:var(--tusz2)}.nr{text-align:right;padding-right:.45rem;font-size:.8rem;font-variant-numeric:tabular-nums}.pole{all:unset;display:grid;place-items:center;height:var(--h);width:var(--c);position:relative;box-sizing:border-box}button.pole{cursor:pointer}.pole i{height:76%;aspect-ratio:1;border-radius:50%;border:2px solid #a08b5c;background:#fffaf0;transition:background .15s,transform .15s}.pole.p i{background:var(--tusz);border-color:var(--tusz)}button.pole:hover i{transform:scale(1.14);border-color:var(--marz)}button.pole:focus-visible{outline:3px solid var(--marz);outline-offset:-3px;border-radius:6px}
+.kapi .pole:nth-of-type(3)::after,.kapi .pole:nth-of-type(7)::after{content:"";position:absolute;right:-1px;top:0;bottom:0;border-right:2px dotted #c3ae78}.w{border-radius:6px;transition:background .15s}.w.pusty .nr{opacity:.7}.opis{white-space:nowrap;font-weight:700;padding-left:.5rem;font-size:.88rem;display:flex;gap:.3rem;align-items:center;overflow:hidden}.opis em{font-style:normal}.g1{padding-left:1.1rem}.g2{padding-left:1.7rem}.g3{padding-left:2.2rem}
+.w.zly{background:#f6c9b8;box-shadow:inset 5px 0 0 var(--marz)}.w.zly .opis{color:#8c1f10}.w.akt{background:var(--rez);box-shadow:0 0 0 3px var(--rez)}.w.upadek{background:#f0a48e;box-shadow:0 0 0 3px var(--marz);animation:trz .35s}@keyframes trz{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.niep i{animation:puls 1s infinite alternate}@keyframes puls{from{box-shadow:0 0 0 2px var(--rez)}to{box-shadow:0 0 0 6px var(--marz)}}
+.zdj{position:absolute;left:calc(.3rem + 1.9rem);top:calc(.35rem + var(--h));width:calc(var(--c)*8);height:calc(var(--h)*16)}.foto .pole i{height:88%;background:none;border:3px solid rgba(28,38,84,.35)}.foto .pole.p i{background:rgba(243,181,47,.28);border:4px solid var(--rez);box-shadow:0 0 0 2px var(--tusz)}.foto .pole::after{display:none}.foto .w.zly .pole{background:rgba(214,60,34,.28)}
+#mk{display:flex;justify-content:center}.spr{grid-template-columns:minmax(0,1.4fr) minmax(18rem,1fr)}.zle{color:var(--marz)}.dobrze{color:var(--ziel)}.bledy{margin:0;padding-left:1.1rem}.info{background:#fff3cf;border-left:5px solid var(--rez);padding:.4rem .6rem;font-size:.9rem}
+/* wykonanie: karta po lewej, plansza po prawej, wszystko na jednym ekranie rzutnika */
+.panel button:not(.gl),.zad button:not(.gl),.pliki button,.wynik button:not(.gl){background:#fffdf6;box-shadow:0 0 0 2px #cbb680,0 4px 0 1px #b7a472}.panel button:not(.gl):active,.wynik button:not(.gl):active{box-shadow:0 0 0 2px #cbb680}.panel button:disabled{background:#d5ccb5!important}
+.e-start{display:flex;flex-direction:column;justify-content:space-evenly}.e-wykonanie{padding-top:.5rem;padding-bottom:0}.e-wykonanie h1{font-size:1.25rem;margin-bottom:.5rem}.e-wykonanie h1 small{font:400 .95rem "Segoe UI",system-ui,sans-serif;color:#d3d9f3;margin-left:.6rem}.wyk{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:1.2rem;align-items:start}.wyk .karta{--c:min(calc((100dvh - 8.6rem)/17*17/13),3.4rem)}.prawa{display:flex;flex-direction:column;gap:.6rem;align-items:center;min-width:0}.scena{display:flex;gap:1rem;justify-content:center;align-items:flex-end;width:100%}.kapi #pl{width:min(100%,calc(100dvh - 11.9rem));aspect-ratio:1;border-radius:10px}.loom #pl{height:calc(100dvh - 11.9rem);max-width:calc(100% - 7rem);object-fit:contain;border-radius:10px;background:#141b3d}
+.koniec.kapi #pl{width:min(100%,calc(100dvh - 14.6rem))}.koniec.loom #pl{height:calc(100dvh - 14.6rem)}.koniec .ster{display:none}#pl{transition:width .3s,height .3s}
+.sploty{display:grid;gap:.5rem}figure{margin:0;text-align:center;font-size:.8rem}.sploty canvas{width:auto;height:calc((100dvh - 18.5rem)/2);min-height:90px;border-radius:3px}.ster{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;font-size:.85rem}.ster button{padding:.35rem .6rem}.tempo{display:inline-flex;align-items:center;gap:.25rem}.tempo output{min-width:2.8rem;text-align:center;font-weight:700}#kom{min-height:1.5rem;width:100%;text-align:center}.licz{font-size:1rem;margin:0}.licz b{color:var(--rez);font-size:1.15em}
+.wynik{background:var(--len);color:var(--tusz);border-radius:10px;padding:.5rem .9rem .75rem;border-left:9px solid var(--ziel);text-align:left;animation:wjazd .35s cubic-bezier(.2,1.4,.4,1)}.wynik.nie{border-color:var(--marz)}@keyframes wjazd{from{transform:translateY(24px);opacity:0}}.wynik h2{margin:0;display:flex;gap:.4rem;align-items:center;font-size:1.15rem;color:var(--ziel)}.wynik.nie h2{color:var(--marz)}.wynik p{margin:.1rem 0 .45rem;font-size:.9rem}.wynik .rzad{font-size:.88rem;gap:.45rem}.wynik button{padding:.25rem .7rem}
+.hist{display:grid;grid-template-columns:1fr 1.15fr;gap:2rem;align-items:center;padding:1rem 1.6rem}.hist p{margin-bottom:.45rem}.hobraz{background:var(--indygo);border-radius:10px;padding:.8rem;overflow:hidden}.hobraz svg{width:100%;display:block;max-height:58dvh}.rok{font-size:2.2rem;color:var(--marz);margin:0}.hnav{display:flex;justify-content:center;align-items:center;gap:1.2rem;margin-top:1rem}.hi-a{animation:kr 14s linear infinite}.hi-b{animation:kr 11s linear infinite reverse}@keyframes kr{to{transform:rotate(360deg)}}.hi-karty{animation:tas 5s linear infinite}@keyframes tas{to{transform:translateY(-42px)}}
+#dymek{position:fixed;left:50%;bottom:1.2rem;transform:translate(-50%,160%);background:var(--biel);color:var(--tusz);padding:.7rem 1.2rem;border-radius:10px;border-left:8px solid var(--ziel);box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .3s,visibility .3s;z-index:20;width:max-content;max-width:92vw;visibility:hidden}#dymek.widac{transform:translate(-50%,0);visibility:visible}#dymek.zle{color:var(--tusz);border-color:var(--marz)}
+/* wysoki kontrast */
+.kontrast{--indygo:#000;--indygo2:#333;--noc:#000;--len:#fff;--len2:#fff;--tusz:#000;--tusz2:#000;--marz:#a80000;--rez:#ffe000;--ziel:#004d1f;--nap:#fff;background:#000}.kontrast header{border-bottom:2px solid #fff}.kontrast .pole i{border-color:#000}.kontrast footer,.kontrast h1 small{color:#fff}.kontrast button{box-shadow:none;outline:2px solid #000}.kontrast button:focus-visible{outline:4px solid var(--rez)}.kontrast .panel button:focus-visible,.kontrast .zad button:focus-visible,.kontrast .kafel:focus-visible{outline-color:#a80000}
+.panel :focus-visible,.zad :focus-visible,.wynik :focus-visible,.pliki :focus-visible{outline-color:var(--marz)}
+@media(max-width:999px){.hero{grid-template-columns:1fr;gap:.6rem}.kafle{grid-template-columns:1fr}.dwa,.druk,.spr{grid-template-columns:minmax(0,1fr)}.wyk{grid-template-columns:minmax(0,1fr)}.prawa{order:-1}.lewa{display:flex;justify-content:center}.karta,.wyk .karta{--c:min(calc((100vw - 11rem)/8),3.4rem)}.loom.karta,.wyk .loom.karta{--c:min(calc((100vw - 6.5rem)/8),3.4rem)}.hist{grid-template-columns:1fr;padding:1.1rem;gap:1rem}.kapi #pl,.koniec.kapi #pl{width:min(100%,60dvh)}.loom #pl,.koniec.loom #pl{height:auto;max-height:60dvh;max-width:70%}.sploty canvas{height:auto;width:4.4rem}header{padding:.3rem .5rem}nav{order:3;width:100%;margin:0;justify-content:space-between;gap:0}nav button{flex:1;flex-direction:column;gap:.1rem;padding:.25rem .1rem;font-size:.72rem}.narz{margin-left:auto}main{padding:.8rem .8rem 1rem}#kom{min-height:3rem}}
+@media(max-width:600px){:root{font-size:17px}.kglowa,.w{grid-template-columns:1.5rem repeat(8,var(--c)) minmax(0,6.6rem)}.karta,.wyk .karta{--c:calc((100vw - 10.6rem)/8)}.karta.edyt{--c:calc((100vw - 4rem)/8)}.opis{font-size:.72rem;padding-left:.35rem}.opis .ik{display:none}.w{height:calc(var(--h)*1.15)}.pole{height:100%}.zdj{left:calc(.3rem + 1.5rem);height:calc(var(--h)*16*1.15)}.kglowa{height:var(--h)}.zad{grid-template-columns:5.6rem 1fr}.ster button{padding:.4rem .6rem}.ster{gap:.35rem}.hero h1{font-size:1.8rem}.rok{font-size:2rem}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.niep i{box-shadow:0 0 0 4px var(--marz)}}
+@page{size:A4 portrait;margin:0}
+@media print{html,body{background:#fff!important;margin:0;min-height:0;overflow:visible}#app,#dymek,noscript{display:none!important}#druk{display:block}.kartka{width:210mm;height:297mm;overflow:hidden;break-after:page;break-inside:avoid}.kartka:last-child{break-after:auto}.kartka svg{display:block;width:210mm;height:297mm}}
+</style></head>
+<body data-g="PC"><div id="app"></div><div id="druk" aria-hidden="true"></div><noscript>CappyPunchCode potrzebuje JavaScriptu.</noscript>
+<script>
+/* CappyPunchCode – karta, język Kapi (parser i maszyna wirtualna), krosno i sprawdzanie celu.
+   Bez ekranu, działa też w Node. Wymiary karty w milimetrach, punkt (0, 0) to lewy górny róg kartki A4. */
+(function (g) {
+  'use strict';
+  const PC = g.PC = g.PC || {};
+
+  /* --- układ karty A4 --- */
+  const K = PC.KARTA = {
+    w: 210, h: 297, margines: 12, naglowek: 45,
+    znak: 14, dziurka: 5,                               /* znacznik narożny i biały środek lewego górnego */
+    rogi: [[19, 64], [191, 64], [191, 278], [19, 278]], /* środki znaczników, od lewego górnego zgodnie z zegarem */
+    kol: 8, wier: 16, dx: 17, dy: 13, x0: 37, y0: 71, r: 5,
+    id: { n: 6, bok: 6, x: 33, y: 60.5, dx: 8.5 }
+  };
+  PC.srodek = (w, k) => [K.x0 + (k + .5) * K.dx, K.y0 + (w + .5) * K.dy];
+  PC.srodekId = i => [K.id.x + i * K.id.dx, K.id.y];
+  /* pasek ID: kwadrat 0 = tryb, kwadraty 1–5 = numer zadania, od najmłodszego bitu */
+  PC.bityId = (mode, no) => [mode === 'loom' ? 1 : 0, ...[0, 1, 2, 3, 4].map(i => no >> i & 1)];
+  PC.zId = b => ({ mode: b[0] ? 'loom' : 'kapi', taskNo: b.slice(1).reduce((s, x, i) => s + (x << i), 0) });
+
+  const bit = PC.bit = (wiersz, k) => wiersz >> (7 - k) & 1;
+  PC.jedynki = b => { let n = 0; for (; b; b >>= 1) n += b & 1; return n; };
+  PC.pustaKarta = (mode = 'kapi', taskNo = 0) => ({ mode, taskNo, rows: Array(16).fill(0), confidence: Array.from({ length: 16 }, () => Array(8).fill(1)), source: 'manual' });
+  PC.uzyte = rows => rows.filter(Boolean).length;
+
+  /* --- język --- */
+  const OPS = PC.OPS = ['NOP', 'FWD', 'LEFT', 'RIGHT', 'TAKE', 'LOOP', 'END', 'STOP'];
+  PC.MAX_KROKOW = 500; PC.MAX_PETLI = 4;
+  PC.koduj = (op, arg = 0) => { const b = OPS.indexOf(op) << 5 | (arg & 15) << 1; return b | PC.jedynki(b) & 1; };
+  /* 'FWD 3; LEFT; TAKE' -> 16 wierszy karty */
+  PC.zTekstu = s => { const r = s.split(';').map(x => x.trim()).filter(Boolean).map(x => { const [o, a] = x.split(/\s+/); if (!OPS.includes(o)) throw new Error('nieznana instrukcja ' + o); return PC.koduj(o, +a || 0); }); if (r.length > 16) throw new Error('za długi program'); while (r.length < 16) r.push(0); return r; };
+  PC.dekoduj = b => ({ op: OPS[b >> 5], arg: b >> 1 & 15 });
+
+  PC.parser = rows => {
+    const instrs = [], errors = [], stos = [], para = {};
+    rows.forEach((b, row) => {
+      const { op, arg } = PC.dekoduj(b); instrs.push({ row, op, arg });
+      if (PC.jedynki(b) & 1) errors.push({ row, code: 'PARITY' });
+      if (op === 'LOOP') { stos.push(row); if (stos.length > PC.MAX_PETLI) errors.push({ row, code: 'LOOP_TOO_DEEP' }); }
+      if (op === 'END') { if (!stos.length) errors.push({ row, code: 'END_WITHOUT_LOOP' }); else { const s = stos.pop(); para[s] = row; para[row] = s; } }
+    });
+    stos.forEach(row => errors.push({ row, code: 'LOOP_UNCLOSED' }));
+    errors.sort((a, b) => a.row - b.row);
+    return { instrs, errors, para };
+  };
+
+  /* --- maszyna wirtualna --- */
+  const DIRS = PC.DIRS = ['N', 'E', 'S', 'W'], RUCH = PC.RUCH = { N: [0, -1], E: [1, 0], S: [0, 1], W: [-1, 0] };
+  PC.sciana = (board, x, y) => x < 0 || y < 0 || x >= board.size || y >= board.size || board.walls.some(w => w[0] === x && w[1] === y);
+  PC.maszyna = (program, task) => {
+    const board = task.board, zebrane = new Set(), I = program.instrs;
+    const s = { pc: 0, x: task.start.x, y: task.start.y, dir: task.start.dir, loopStack: [], steps: 0, collected: 0, status: 'running' };
+    if (program.errors.length) throw new Error('program z błędem nie startuje');
+    const pomin = () => { while (s.pc < I.length && I[s.pc].op === 'NOP') s.pc++; if (s.pc >= I.length && s.status === 'running') s.status = 'done'; };
+    const stan = () => ({ ...s, loopStack: s.loopStack.map(p => ({ ...p })) });
+    pomin();
+    return {
+      stan, zebrane,
+      /* jedna instrukcja; zwraca wiersz i zdarzenia do animacji */
+      krok() {
+        const ev = []; if (s.status !== 'running') return { row: -1, ev, stan: stan() };
+        if (s.steps >= PC.MAX_KROKOW) { s.status = 'tooManySteps'; return { row: s.pc, ev, stan: stan() }; }
+        const { op, arg, row } = I[s.pc]; s.steps++; let dalej = s.pc + 1;
+        if (op === 'FWD') {
+          for (let n = arg || 1; n > 0; n--) {
+            const [dx, dy] = RUCH[s.dir], x = s.x + dx, y = s.y + dy;
+            if (PC.sciana(board, x, y)) { ev.push({ t: 'bump', x, y }); s.status = 'hitWall'; break; }
+            s.x = x; s.y = y; ev.push({ t: 'move', x, y });
+          }
+        } else if (op === 'LEFT' || op === 'RIGHT') {
+          const z = op === 'LEFT' ? 3 : 1;
+          for (let n = arg || 1; n > 0; n--) { s.dir = DIRS[(DIRS.indexOf(s.dir) + z) % 4]; ev.push({ t: 'turn', dir: s.dir }); }
+        } else if (op === 'TAKE') {
+          const i = board.items.findIndex((p, j) => p.x === s.x && p.y === s.y && !zebrane.has(j));
+          if (i >= 0) { zebrane.add(i); s.collected++; } ev.push({ t: 'take', i });
+        } else if (op === 'LOOP') {
+          if (arg) s.loopStack.push({ start: s.pc, left: arg }); else dalej = program.para[s.pc] + 1;
+          ev.push({ t: 'loop', left: arg });
+        } else if (op === 'END') {
+          const p = s.loopStack[s.loopStack.length - 1]; if (--p.left > 0) dalej = p.start + 1; else s.loopStack.pop();
+          ev.push({ t: 'loop', left: p.left });
+        } else if (op === 'STOP') s.status = 'stopped';
+        if (s.status === 'running') { s.pc = dalej; pomin(); }
+        return { row, ev, stan: stan() };
+      }
+    };
+  };
+  PC.uruchom = (rows, task) => { const p = PC.parser(rows); if (p.errors.length) return { errors: p.errors }; const m = PC.maszyna(p, task); while (m.stan().status === 'running') m.krok(); return { errors: [], stan: m.stan(), ok: PC.cel(task, m.stan()) }; };
+
+  /* cel: „reach” liczy się na koniec programu, nie po drodze */
+  PC.cel = (task, st) => {
+    if (st.status !== 'done' && st.status !== 'stopped') return false;
+    return task.goal.kind === 'reach' ? st.x === task.goal.x && st.y === task.goal.y : st.collected === task.board.items.length;
+  };
+
+  /* --- krosno --- */
+  PC.powiel = (rows, rx, ry) => { const m = []; for (let y = 0; y < 16 * ry; y++) { const w = []; for (let x = 0; x < 8 * rx; x++) w.push(bit(rows[y % 16], x % 8)); m.push(w); } return m; };
+  PC.roznice = (rows, wzor) => { const o = []; rows.forEach((b, w) => { for (let k = 0; k < 8; k++) if (bit(b, k) !== bit(wzor[w], k)) o.push([w, k]); }); return o; };
+
+  /* --- pliki .cappypunch.json --- */
+  const calk = (x, a, b) => Number.isInteger(x) && x >= a && x <= b, tryb = m => m === 'kapi' || m === 'loom', kolor = c => typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c);
+  const napis = (x, d) => typeof x === 'string' && x.trim() ? x.trim().slice(0, 80) : d;
+  PC.czytajKarte = c => {
+    if (!c || !tryb(c.mode) || !calk(c.taskNo, 0, 31) || !Array.isArray(c.rows) || c.rows.length !== 16 || !c.rows.every(r => calk(r, 0, 255))) return null;
+    const conf = Array.isArray(c.confidence) && c.confidence.length === 16 && c.confidence.every(w => Array.isArray(w) && w.length === 8 && w.every(v => typeof v === 'number' && v >= 0 && v <= 1));
+    return { mode: c.mode, taskNo: c.taskNo, rows: c.rows.slice(), confidence: conf ? c.confidence.map(w => w.slice()) : PC.pustaKarta().confidence, source: ['camera', 'photo', 'manual'].includes(c.source) ? c.source : 'manual' };
+  };
+  PC.czytajZadanie = z => {
+    if (!z || !tryb(z.mode) || typeof z.id !== 'string' || !/^[\w-]{1,40}$/.test(z.id) || !z.title || !z.goal) return null;
+    const pl = napis(z.title.pl, napis(z.title.en, z.id)), o = { id: z.id, mode: z.mode, no: calk(z.no, 1, 31) ? z.no : 0, title: { pl, en: napis(z.title.en, pl) } }, pole = p => p && calk(p.x, 0, 7) && calk(p.y, 0, 7);
+    if (calk(z.maxRows, 1, 16)) o.maxRows = z.maxRows;
+    if (z.mode === 'loom') {
+      if (z.goal.kind !== 'pattern' || !Array.isArray(z.goal.rows) || z.goal.rows.length !== 16 || !z.goal.rows.every(r => calk(r, 0, 255))) return null;
+      const l = z.loom || {}; o.goal = { kind: 'pattern', rows: z.goal.rows.slice() };
+      o.loom = { repeatX: calk(l.repeatX, 1, 6) ? l.repeatX : 3, repeatY: calk(l.repeatY, 1, 4) ? l.repeatY : 2, warp: kolor(l.warp) ? l.warp : '#f4ead2', weft: kolor(l.weft) ? l.weft : '#c8412b' }; return o;
+    }
+    const b = z.board, s = z.start; if (!b || b.size !== 8 || !Array.isArray(b.walls) || !Array.isArray(b.items) || b.items.length > 64 || !pole(s) || !DIRS.includes(s.dir)) return null;
+    if (!b.walls.every(w => Array.isArray(w) && calk(w[0], 0, 7) && calk(w[1], 0, 7)) || !b.items.every(p => pole(p) && ['carrot', 'melon'].includes(p.kind))) return null;
+    o.board = { size: 8, walls: b.walls.map(w => [w[0], w[1]]), items: b.items.map(p => ({ x: p.x, y: p.y, kind: p.kind })) }; o.start = { x: s.x, y: s.y, dir: s.dir };
+    if (PC.sciana(o.board, s.x, s.y)) return null;
+    if (z.goal.kind === 'reach' && pole(z.goal)) o.goal = { kind: 'reach', x: z.goal.x, y: z.goal.y }; else if (z.goal.kind === 'collectAll' && b.items.length) o.goal = { kind: 'collectAll' }; else return null;
+    return o;
+  };
+  PC.czytajPlik = tekst => {
+    let d; try { d = JSON.parse(tekst); } catch (e) { return { blad: 'json' }; }
+    if (!d || d.version !== 1 || !Array.isArray(d.cards) || !Array.isArray(d.tasks)) return { blad: 'format' };
+    const cards = d.cards.slice(0, 500).map(PC.czytajKarte), tasks = d.tasks.slice(0, 62).map(PC.czytajZadanie);
+    return { cards: cards.filter(Boolean), tasks: tasks.filter(Boolean), pominiete: [...cards, ...tasks].filter(x => !x).length };
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = PC;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script><script>
+/* CappyPunchCode – 12 zadań startowych. „wzor” to program wzorcowy, „blad” to ten sam program z jedną pomyłką (karta do debugowania). */
+(function (g) {
+  'use strict';
+  const PC = g.PC = g.PC || {}, it = (kind, l) => l.map(([x, y]) => ({ x, y, kind })), ciag = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+  const kapi = (no, pl, en, opis, d) => ({ id: 'kapi-' + no, no, mode: 'kapi', title: { pl, en }, opis, ...d, wzor: PC.zTekstu(d.wzor), blad: PC.zTekstu(d.blad) });
+  const w = s => s.trim().split(/\s+/).map(x => parseInt(x, 2)), obr = (b, n) => { n = (n % 8 + 8) % 8; return (b >> n | b << 8 - n) & 255; };
+  const loom = (no, pl, en, opis, rows, loom, blad) => { const z = rows.slice(); z[blad[0]] ^= 128 >> blad[1]; return { id: 'krosno-' + no, no, mode: 'loom', title: { pl, en }, opis, goal: { kind: 'pattern', rows }, loom, wzor: rows.slice(), blad: z }; };
+  const serce = w('00000000 01100110 11111111 11111111 01111110 00111100 00011000 00000000');
+  PC.ZADANIA = [
+    kapi(1, 'Do ciepłego źródła', 'To the hot spring', 'Doprowadź Kapi do źródła.|Take Kapi to the spring.', {
+      board: { size: 8, walls: [[2, 2], [3, 2], [5, 6], [6, 6], [0, 7]], items: [] }, start: { x: 1, y: 4, dir: 'E' }, goal: { kind: 'reach', x: 6, y: 4 }, maxRows: 1, wzor: 'FWD 5', blad: 'FWD 4' }),
+    kapi(2, 'Za rogiem', 'Around the corner', 'Źródło jest za zakrętem.|The spring is around the corner.', {
+      board: { size: 8, walls: [[2, 2], [3, 2], [2, 3], [3, 3], [2, 4], [3, 4], [6, 6], [7, 6]], items: [] }, start: { x: 1, y: 6, dir: 'E' }, goal: { kind: 'reach', x: 5, y: 2 }, maxRows: 3, wzor: 'FWD 4; LEFT; FWD 4', blad: 'FWD 4; RIGHT; FWD 4' }),
+    kapi(3, 'Dwie marchewki', 'Two carrots', 'Zbierz obie marchewki.|Collect both carrots.', {
+      board: { size: 8, walls: [[2, 3], [2, 4], [6, 1], [6, 2], [1, 6]], items: it('carrot', [[4, 1], [4, 5]]) }, start: { x: 1, y: 1, dir: 'E' }, goal: { kind: 'collectAll' }, maxRows: 5, wzor: 'FWD 3; TAKE; RIGHT; FWD 4; TAKE', blad: 'FWD 3; TAKE; RIGHT; FWD 3; TAKE' }),
+    kapi(4, 'Przez żywopłot', 'Through the hedge', 'Znajdź drogę do źródła.|Find a way to the spring.', {
+      board: { size: 8, walls: [[0, 3], [1, 3], [2, 3], [2, 2], [2, 1], [2, 0], [1, 5], [2, 5], [3, 5], [4, 5], [4, 4], [4, 3], [4, 2], [4, 1], [6, 2], [7, 2]], items: [] }, start: { x: 0, y: 7, dir: 'N' }, goal: { kind: 'reach', x: 7, y: 0 }, maxRows: 7,
+      wzor: 'FWD 3; RIGHT; FWD 3; LEFT; FWD 4; RIGHT; FWD 4', blad: 'FWD 3; RIGHT; FWD 2; LEFT; FWD 4; RIGHT; FWD 4' }),
+    kapi(5, 'Melony w kwadracie', 'Square of melons', 'Zbierz melony z rogów. Pomoże pętla.|Collect the corner melons. A loop helps.', {
+      board: { size: 8, walls: [[3, 3], [4, 3], [3, 4], [4, 4], [0, 0], [7, 7]], items: it('melon', [[5, 2], [5, 5], [2, 5], [2, 2]]) }, start: { x: 2, y: 2, dir: 'E' }, goal: { kind: 'collectAll' }, maxRows: 5, wzor: 'LOOP 4; FWD 3; TAKE; RIGHT; END', blad: 'LOOP 3; FWD 3; TAKE; RIGHT; END' }),
+    kapi(6, 'Schody', 'Stairs', 'Wejdź po schodach i zbierz marchewki.|Climb the stairs and collect the carrots.', {
+      board: { size: 8, walls: [[0, 5], [1, 4], [2, 3], [3, 2], [4, 1], [3, 7], [4, 6], [5, 5], [6, 4], [7, 3]], items: it('carrot', ciag(6, i => [i + 1, 6 - i])) }, start: { x: 0, y: 7, dir: 'E' }, goal: { kind: 'collectAll' }, maxRows: 7, wzor: 'LOOP 6; FWD; LEFT; FWD; TAKE; RIGHT; END', blad: 'LOOP 6; FWD; LEFT; FWD; TAKE; LEFT; END' }),
+    kapi(7, 'Dookoła stawu', 'Around the pond', 'Obejdź staw. Pętla może być w pętli.|Walk around the pond. A loop can hold a loop.', {
+      board: { size: 8, walls: ciag(16, i => [2 + i % 4, 2 + (i >> 2)]), items: it('carrot', [...ciag(5, i => [1, 5 - i]), ...ciag(5, i => [2 + i, 1]), ...ciag(5, i => [6, 2 + i]), ...ciag(5, i => [5 - i, 6])]) }, start: { x: 1, y: 6, dir: 'N' }, goal: { kind: 'collectAll' }, maxRows: 7, wzor: 'LOOP 4; LOOP 5; FWD; TAKE; END; RIGHT; END', blad: 'LOOP 4; LOOP 4; FWD; TAKE; END; RIGHT; END' }),
+    kapi(8, 'Wielkie zbiory', 'The big harvest', 'Zbierz melony z trzech grządek.|Collect the melons from three beds.', {
+      board: { size: 8, walls: [...ciag(4, i => [1 + i, 2]), ...ciag(4, i => [1 + i, 4]), [7, 0], [7, 7]], items: it('melon', ciag(15, i => [1 + i % 5, 1 + 2 * Math.floor(i / 5)])) }, start: { x: 0, y: 1, dir: 'E' }, goal: { kind: 'collectAll' }, maxRows: 11,
+      wzor: 'LOOP 3; LOOP 5; FWD; TAKE; END; LEFT 2; FWD 5; LEFT; FWD 2; LEFT; END', blad: 'LOOP 3; LOOP 5; FWD; TAKE; END; LEFT 2; FWD 5; LEFT; FWD 1; LEFT; END' }),
+    loom(1, 'Płótno', 'Plain weave', 'Nici na przemian: raz góra, raz dół.|Threads take turns: over, under.', ciag(16, i => i % 2 ? 0b01010101 : 0b10101010), { repeatX: 3, repeatY: 2, warp: '#f4ead2', weft: '#2f5fa8' }, [6, 3]),
+    loom(2, 'Skos', 'Twill', 'Wzór przesuwa się o jedną nić, jak w dżinsie.|The pattern shifts by one thread, as in denim.', ciag(16, i => obr(0b11001100, i)), { repeatX: 3, repeatY: 2, warp: '#28407f', weft: '#efe6d3' }, [5, 2]),
+    loom(3, 'Zygzak', 'Zigzag', 'Skos zawraca w połowie karty.|The twill turns back halfway down the card.', ciag(16, i => obr(0b11100000, i < 8 ? i : 16 - i)), { repeatX: 3, repeatY: 2, warp: '#f2b632', weft: '#6b2d5c' }, [9, 4]),
+    loom(4, 'Serca', 'Hearts', 'Dwa serca, drugie przesunięte o pół wzoru.|Two hearts, the second shifted by half.', [...serce, ...serce.map(b => obr(b, 4))], { repeatX: 3, repeatY: 2, warp: '#cf3f2c', weft: '#f6ecd6' }, [3, 4])
+  ];
+  PC.przeklam = rows => { const o = rows.slice(), i = Math.min(2, PC.uzyte(rows) - 1); o[i] ^= 2; return o; }; /* jedno pole za dużo albo za mało: wykryje je parzystość */
+  if (typeof module !== 'undefined' && module.exports) module.exports = PC;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script><script>
+/* CappyPunchCode – odczyt karty z obrazu: znaczniki, homografia, próbkowanie pól. Bez ekranu, działa też w Node.
+   Homografia, próbkowanie dwuliniowe i suma narastająca pochodzą z CappyScanCheck (MIT, CappySoft.pl); znaczniki i pasek ID są inne. */
+(function (g) {
+  'use strict';
+  const PC = g.PC = g.PC || {}, K = PC.KARTA, O = PC.ODCZYT = {};
+
+  O.szary = d => { const n = d.length / 4, o = new Uint8Array(n); for (let i = 0, j = 0; i < n; i++, j += 4) o[i] = (d[j] * 77 + d[j + 1] * 150 + d[j + 2] * 29) >> 8; return o; };
+
+  /* suma narastająca i lekkie wygładzenie 3 × 3 */
+  const suma = (G, W, H) => { const I = new Float64Array((W + 1) * (H + 1)); for (let y = 0; y < H; y++) { let s = 0; for (let x = 0; x < W; x++) { s += G[y * W + x]; I[(y + 1) * (W + 1) + x + 1] = I[y * (W + 1) + x + 1] + s; } } return I; };
+  const okno = (I, W, H, x, y, r) => { const a = Math.max(0, y - r), b = Math.min(H, y + r + 1), c = Math.max(0, x - r), d = Math.min(W, x + r + 1), w = W + 1; return (I[b * w + d] - I[a * w + d] - I[b * w + c] + I[a * w + c]) / ((b - a) * (d - c)); };
+  const progowanie = (I, W, H, r, prog) => { const B = new Uint8Array(W * H); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const m = okno(I, W, H, x, y, r); if (okno(I, W, H, x, y, 1) < Math.min(m - prog, m * .86)) B[y * W + x] = 1; } return B; };
+
+  /* spójne ciemne obszary z momentami: pozwalają ocenić „kwadratowość” niezależnie od obrotu */
+  const obszary = (B, W, H) => {
+    const st = new Int32Array(W * H), w = [];
+    for (let i = 0; i < B.length; i++) {
+      if (B[i] !== 1) continue;
+      let n = 0, sp = 0, sx = 0, sy = 0, xx = 0, yy = 0, xy = 0; st[sp++] = i; B[i] = 2;
+      while (sp) {
+        const p = st[--sp], x = p % W, y = (p - x) / W; n++; sx += x; sy += y; xx += x * x; yy += y * y; xy += x * y;
+        if (x > 0 && B[p - 1] === 1) { B[p - 1] = 2; st[sp++] = p - 1; } if (x < W - 1 && B[p + 1] === 1) { B[p + 1] = 2; st[sp++] = p + 1; }
+        if (y > 0 && B[p - W] === 1) { B[p - W] = 2; st[sp++] = p - W; } if (y < H - 1 && B[p + W] === 1) { B[p + W] = 2; st[sp++] = p + W; }
+      }
+      const x = sx / n, y = sy / n; w.push({ n, x, y, vx: xx / n - x * x, vy: yy / n - y * y, c: xy / n - x * y });
+    }
+    return w;
+  };
+  /* kandydat: pełna, zwarta plama. Dla kwadratu n / (6·(vx + vy)) = 1 przy każdym obrocie, dla kwadratu z dziurką 0,77 */
+  const kandydaci = (B, W, H) => obszary(B, W, H).filter(p => {
+    if (p.n < W * H * .0004 || p.n > W * H * .03) return false;
+    const s = p.vx + p.vy, d = Math.sqrt((p.vx - p.vy) ** 2 + 4 * p.c * p.c), zw = p.n / (6 * s);
+    return zw > .6 && zw < 1.2 && (s + d) / Math.max(.1, s - d) < 4;
+  }).sort((a, b) => b.n - a.n).slice(0, 18);
+
+  /* przekształcenie płaszczyzny z czterech par punktów (DLT, eliminacja Gaussa) */
+  O.homo = (P, Q) => {
+    const A = []; P.forEach(([x, y], i) => { const [u, v] = Q[i]; A.push([x, y, 1, 0, 0, 0, -u * x, -u * y, u], [0, 0, 0, x, y, 1, -v * x, -v * y, v]); });
+    for (let i = 0; i < 8; i++) {
+      let m = i; for (let j = i + 1; j < 8; j++) if (Math.abs(A[j][i]) > Math.abs(A[m][i])) m = j;
+      [A[i], A[m]] = [A[m], A[i]]; if (Math.abs(A[i][i]) < 1e-12) return null;
+      for (let j = 0; j < 8; j++) if (j !== i) { const f = A[j][i] / A[i][i]; if (f) for (let k = i; k < 9; k++) A[j][k] -= f * A[i][k]; }
+    }
+    const h = A.map((r, i) => r[8] / r[i]);
+    return (x, y) => { const w = h[6] * x + h[7] * y + 1; return [(h[0] * x + h[1] * y + h[2]) / w, (h[3] * x + h[4] * y + h[5]) / w]; };
+  };
+  const px = (G, W, H, x, y) => { x = Math.min(W - 1.01, Math.max(0, x)); y = Math.min(H - 1.01, Math.max(0, y)); const a = x | 0, b = y | 0, u = x - a, v = y - b, i = b * W + a; return (G[i] * (1 - u) + G[i + 1] * u) * (1 - v) + (G[i + W] * (1 - u) + G[i + W + 1] * u) * v; };
+  const med = a => { a.sort((x, y) => x - y); const n = a.length; return n & 1 ? a[n >> 1] : (a[n / 2 - 1] + a[n / 2]) / 2; };
+  const kolo = (r, n) => { const o = [[0, 0]]; for (let i = 1; i <= n; i++) for (let j = 0; j < i * 6; j++) { const a = j * Math.PI / (i * 3); o.push([Math.cos(a) * r * i / n, Math.sin(a) * r * i / n]); } return o; };
+  const POLE = kolo(3.5, 3), KWADRAT = kolo(2.4, 2), KIER = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]];
+
+  /* sprawdza przypuszczenie „te cztery plamy to rogi karty”: obwódka znacznika ciemna, dookoła papier, środek jasny tylko w lewym górnym */
+  const zgodnosc = (G, W, H, f) => {
+    let gorszy = 1; const sr = [];
+    for (const [x, y] of K.rogi) {
+      const cz = KIER.map(([i, j]) => px(G, W, H, ...f(x + i * 4.7, y + j * 4.7))), bi = KIER.map(([i, j]) => px(G, W, H, ...f(x + i * 9.2, y + j * 9.2)));
+      const c = med(cz.slice()), b = med(bi.slice()); if (b - c < 22) return null;
+      const p = (b + c) / 2; if (cz.filter(v => v > p).length > 1 || bi.filter(v => v < p).length > 2) return null;
+      gorszy = Math.min(gorszy, (b - c) / b); sr.push((px(G, W, H, ...f(x, y)) - c) / (b - c));
+    }
+    if (sr[0] < .3 || Math.max(sr[1], sr[2], sr[3]) > sr[0] - .2) return null;
+    return gorszy;
+  };
+  /* dokładny środek znacznika z położenia czterech krawędzi: cień przechodzący przez róg przesuwa środek plamy, a krawędzi nie */
+  const doprecyzuj = (G, W, H, f) => {
+    let blad = 0; /* o ile mm krawędzie odbiegają od wymiarów znacznika: prawdziwe rogi mają wynik bliski 0 */
+    const brzeg = (x, y, i, j) => med([-4, 0, 4].map(b => { let naj = -1, s = 7, p = null; for (let t = 4.6; t <= 9.4; t += .3) { const v = px(G, W, H, ...f(x + i * t + j * b, y + j * t + i * b)); if (p != null && v - p > naj) { naj = v - p; s = t - .15; } p = v; } blad += Math.abs(s - 7) / 48; return s; }));
+    const h = O.homo(K.rogi, K.rogi.map(([x, y]) => f(x + (brzeg(x, y, 1, 0) - brzeg(x, y, -1, 0)) / 2, y + (brzeg(x, y, 0, 1) - brzeg(x, y, 0, -1)) / 2)));
+    return { f: h || f, blad };
+  };
+  const MAX_BLAD = .52;
+  const czworka = (Z, G, W, H) => {
+    const n = Z.length, kom = [];
+    for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) for (let c = b + 1; c < n; c++) for (let d = c + 1; d < n; d++) {
+      const q = [Z[a], Z[b], Z[c], Z[d]]; if (q[0].n > 5 * q[3].n) continue; /* Z jest posortowane malejąco */
+      const sx = (q[0].x + q[1].x + q[2].x + q[3].x) / 4, sy = (q[0].y + q[1].y + q[2].y + q[3].y) / 4;
+      q.sort((u, v) => Math.atan2(u.y - sy, u.x - sx) - Math.atan2(v.y - sy, v.x - sx));
+      let ok = true, pole = 0; for (let i = 0; i < 4 && ok; i++) { const A = q[i], B = q[(i + 1) % 4], C = q[(i + 2) % 4]; if ((B.x - A.x) * (C.y - B.y) - (B.y - A.y) * (C.x - B.x) <= 0) ok = false; pole += A.x * B.y - B.x * A.y; }
+      /* pole znacznika do pola czworokąta: na karcie 196 / (172 · 214) = 0,0053 */
+      if (!ok) continue; const st = (q[0].n + q[1].n + q[2].n + q[3].n) / 4 / (pole / 2); if (st > .0025 && st < .011) kom.push([pole, q]);
+    }
+    kom.sort((a, b) => b[0] - a[0]);
+    let naj = null; for (const [pole, q] of kom.slice(0, 400)) for (let o = 0; o < 4; o++) {
+      const r = [0, 1, 2, 3].map(i => q[(i + o) % 4]), f = O.homo(K.rogi, r.map(p => [p.x, p.y])); if (!f) continue;
+      const z = zgodnosc(G, W, H, f); if (z == null) continue;
+      const d = doprecyzuj(G, W, H, f); if (d.blad < MAX_BLAD && (!naj || d.blad < naj.blad)) naj = { ...d, pole: pole / 2, rogi: r.map(p => [p.x, p.y]) };
+    }
+    return naj;
+  };
+  /* szuka karty na szarym obrazie; okno progowania musi być większe od znacznika, więc zależy od wielkości obrazu */
+  O.znajdz = (G, W, H) => {
+    const I = suma(G, W, H), m = Math.min(W, H); let ile = 0;
+    for (const [r, p] of [[Math.max(15, Math.round(m / 11)), 12], [15, 12], [Math.round(m / 6), 20]]) { const Z = kandydaci(progowanie(I, W, H, r, p), W, H); ile = Math.max(ile, Z.length); if (Z.length > 3) { const c = czworka(Z, G, W, H); if (c) return c; } }
+    return { f: null, kandydaci: ile };
+  };
+
+  /* próg Otsu na ciemnościach pól; prawie pusta albo prawie pełna karta dostaje próg stały */
+  O.prog = v => {
+    const s = v.slice().sort((a, b) => a - b), n = s.length; let suma = 0; s.forEach(x => { suma += x; }); let l = 0, best = 0, t = .35, roz = 0;
+    for (let i = 0; i < n - 1; i++) { l += s[i]; const a = i + 1, b = n - a, ma = l / a, mb = (suma - l) / b, w = a * b * (mb - ma) ** 2; if (w > best) { best = w; t = (ma + mb) / 2; roz = mb - ma; } }
+    return roz < .22 ? .35 : Math.min(.45, Math.max(.2, t));
+  };
+  /* biel liczona osobno dla każdego punktu z najbliższego papieru, więc krawędź cienia w środku pola nie udaje ołówka */
+  const wagi = (punkty, papier) => punkty.map(([a, b]) => { const w = papier.map(([c, d]) => 1 / ((a - c) ** 2 + (b - d) ** 2) ** 1.5), s = w.reduce((x, y) => x + y, 0); return w.map(x => x / s); });
+  const ciemnosc = (G, W, H, f, x, y, punkty, papier, wg) => {
+    const P = papier.map(([a, b]) => px(G, W, H, ...f(x + a, y + b))), m = med(P.slice()), Q = P.map(v => Math.max(v, m * .55)); let s = 0; /* zabrudzony punkt papieru nie zaniża bieli */
+    punkty.forEach(([a, b], i) => { let biel = 0; wg[i].forEach((w, j) => { biel += w * Q[j]; }); s += px(G, W, H, ...f(x + a, y + b)) / Math.max(12, biel); });
+    return Math.min(1, Math.max(0, 1 - s / punkty.length));
+  };
+  const PAPIER = [[-8.5, -6.5], [8.5, -6.5], [-8.5, 6.5], [8.5, 6.5], [-7.6, 0], [7.6, 0], [0, -6.5], [0, 6.5]], PAP_ID = [[-1.5, -4.6], [1.5, -4.6], [-1.5, 4.6], [1.5, 4.6]], WP = wagi(POLE, PAPIER), WI = wagi(KWADRAT, PAP_ID);
+  O.probkuj = (G, W, H, f, czulosc = 0) => {
+    const v = []; for (let w = 0; w < K.wier; w++) for (let k = 0; k < K.kol; k++) v.push(ciemnosc(G, W, H, f, ...PC.srodek(w, k), POLE, PAPIER, WP));
+    const t = Math.min(.6, Math.max(.12, O.prog(v) + czulosc)), rows = [], confidence = [];
+    for (let w = 0; w < K.wier; w++) { let b = 0; const c = []; for (let k = 0; k < K.kol; k++) { const d = v[w * K.kol + k]; if (d > t) b |= 128 >> k; c.push(Math.round(Math.min(1, Math.abs(d - t)) * 1000) / 1000); } rows.push(b); confidence.push(c); }
+    const id = PC.zId([0, 1, 2, 3, 4, 5].map(i => ciemnosc(G, W, H, f, ...PC.srodekId(i), KWADRAT, PAP_ID, WI) > .5 ? 1 : 0));
+    return { ...id, rows, confidence, prog: t };
+  };
+  O.NIEPEWNE = .15;
+
+  /* cała ścieżka dla jednego obrazu: karta albo wskazówka, co poprawić */
+  O.czytaj = (G, W, H, czulosc) => {
+    const z = O.znajdz(G, W, H);
+    if (z.f) { const maly = z.pole < W * H * .1; return { karta: O.probkuj(G, W, H, z.f, czulosc), f: z.f, rogi: z.rogi, wskazowka: maly ? 'blizej' : '' }; }
+    let s = 0; for (let i = 0; i < G.length; i += 37) s += G[i]; s /= G.length / 37;
+    return { karta: null, wskazowka: s < 45 ? 'ciemno' : z.kandydaci ? 'cala' : 'pokaz' };
+  };
+  /* trzy kolejne takie same odczyty */
+  O.stabilizator = (ile = 3) => { let k = '', n = 0; return c => { if (!c) { k = ''; n = 0; return 0; } const q = c.mode + c.taskNo + ':' + c.rows.join(); n = q === k ? n + 1 : 1; k = q; return Math.min(1, n / ile); }; };
+
+  /* wyprostowany obraz siatki, 5 px na mm: 680 × 1040 */
+  O.wyprostuj = (D, W, H, f, sk = 5) => { const w = K.kol * K.dx * sk, h = K.wier * K.dy * sk, o = new Uint8ClampedArray(w * h * 4); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const [u, v] = f(K.x0 + (x + .5) / sk, K.y0 + (y + .5) / sk), cx = Math.min(W - 1.01, Math.max(0, u)), cy = Math.min(H - 1.01, Math.max(0, v)), a = cx | 0, b = cy | 0, p = cx - a, q = cy - b, i = (b * W + a) * 4, j = (y * w + x) * 4; for (let c = 0; c < 3; c++) o[j + c] = (D[i + c] * (1 - p) + D[i + 4 + c] * p) * (1 - q) + (D[i + W * 4 + c] * (1 - p) + D[i + W * 4 + 4 + c] * p) * q; o[j + 3] = 255; } return { w, h, d: o }; };
+  if (typeof module !== 'undefined' && module.exports) module.exports = PC;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script><script>
+/* CappyPunchCode – Kapi w pikselach 32 × 32. Klatki powstają z kilku kształtów i automatycznego konturu, bez plików graficznych. */
+(function (g) {
+  'use strict';
+  const PC = g.PC = g.PC || {}, N = 32;
+  PC.PALETA = ['', '#2b1a14', '#b0763f', '#cf9a5f', '#8a5830', '#e3bd86', '#ffffff', '#1b1220', '#ff8f1f', '#ffc978', '#4f9e3c', '#e0806a', '#6fc3ee', '#7c2740'];
+  const pamiec = {};
+  /* kier: N, E, S, W; stan: stoi, idzie, zbiera, smutny, radosc; k: numer klatki 0–3 */
+  PC.klatka = (kier, stan = 'stoi', k = 0) => {
+    const kl = kier + stan + k; if (pamiec[kl]) return pamiec[kl];
+    const B = new Uint8Array(N * N), p = (x, y, c) => { x |= 0; y |= 0; if (x >= 0 && y >= 0 && x < N && y < N) B[y * N + x] = c; };
+    const el = (cx, cy, rx, ry, c) => { for (let y = Math.floor(cy - ry); y <= cy + ry; y++) for (let x = Math.floor(cx - rx); x <= cx + rx; x++) if (((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1.02) p(x, y, c); };
+    const pr = (x, y, w, h, c) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) p(x + i, y + j, c); };
+    const owoc = (x, y) => { el(x, y, 2.6, 2.4, 8); p(x - 1, y - 1, 9); p(x, y - 1, 9); p(x + 1, y - 3, 10); p(x + 2, y - 4, 10); p(x + 2, y - 3, 10); };
+    const chod = stan === 'idzie', skok = stan === 'radosc' ? [0, 2, 3, 1][k] : 0;
+    if ((kier === 'E' || kier === 'W') && stan !== 'smutny') {
+      const u = chod && k % 2 ? 1 : 0, y0 = u - skok, sch = stan === 'zbiera' ? [0, 3, 5, 3][k] : 0, F = chod ? [[2, -2, -1, 1], [0, 0, 0, 0], [-2, 2, 1, -1], [0, 0, 0, 0]][k] : [0, 0, 0, 0], G = chod && k % 2 ? [1, 0, 0, 1] : [0, 0, 0, 0];
+      const noga = (x, i, c) => pr(x + F[i], 23 - skok - G[i], 3, 6, c);
+      noga(7, 0, 4); noga(19, 1, 4);                         /* dalsze nogi */
+      el(12, 18 + y0, 9.5, 7, 2); el(12, 15 + y0, 7, 3, 3); el(12, 23 + y0, 7, 2, 4);
+      noga(4, 2, 2); noga(16, 3, 2);
+      const h = y0 + sch; pr(17, 9 + h, 9, 11, 2); pr(18, 8 + h, 7, 1, 2); pr(26, 11 + h, 3, 8, 5); pr(25, 10 + h, 3, 10, 5); pr(18, 9 + h, 7, 2, 3); pr(17, 19 + h, 7, 1, 4);
+      p(28, 12 + h, 1); p(28, 13 + h, 1); pr(26, 17 + h, 3, 1, 1);
+      if (stan === 'radosc') { p(22, 13 + h, 7); p(23, 12 + h, 7); p(24, 13 + h, 7); } else { pr(22, 12 + h, 2, 3, 7); p(23, 12 + h, 6); }
+      p(24, 16 + h, 11); p(23, 16 + h, 11); pr(16, 7 + h, 3, 3, 4); p(17, 8 + h, 5); owoc(22, 5 + h);
+    } else {
+      const tyl = kier === 'N' && stan !== 'smutny', sm = stan === 'smutny', u = chod && k % 2 ? 1 : 0, y0 = (sm ? 2 : u) - skok, z = chod ? [1, 0, -1, 0][k] : 0, s = stan === 'zbiera' ? [0, 2, 3, 2][k] : 0;
+      if (sm) { el(16, 22 + y0, 10, 6, 2); el(16, 23 + y0, 6, 4, 5); pr(5, 26 + y0, 6, 3, 4); pr(21, 26 + y0, 6, 3, 4); }
+      else { el(16, 21 + y0, 9, 6.5, 2); if (!tyl) el(16, 22 + y0, 5.5, 4.5, 5); else { el(16, 19 + y0, 6, 3, 3); pr(15, 25 + y0, 2, 2, 4); } pr(9, 25 - skok - (z > 0 ? 1 : 0), 4, 4, 4); pr(19, 25 - skok - (z < 0 ? 1 : 0), 4, 4, 4); }
+      const h = y0 + s + (sm ? 1 : 0); pr(7, 9 + h, 18, 10, 2); pr(8, 8 + h, 16, 12, 2); pr(9, 8 + h, 14, 2, 3); pr(6, 6 + h, 4, 4, 4); pr(22, 6 + h, 4, 4, 4); if (!tyl) { pr(7, 7 + h, 2, 2, 5); pr(23, 7 + h, 2, 2, 5); }
+      if (!tyl) {
+        pr(11, 13 + h, 10, 7, 5); pr(12, 12 + h, 8, 1, 5); pr(13, 13 + h, 2, 1, 1); pr(17, 13 + h, 2, 1, 1);
+        if (stan === 'radosc') { [[8, 0], [21, 0]].forEach(([x]) => { p(x, 13 + h, 7); p(x + 1, 12 + h, 7); p(x + 2, 13 + h, 7); }); pr(13, 16 + h, 6, 1, 1); pr(14, 17 + h, 4, 2, 13); }
+        else if (sm) { pr(8, 13 + h, 3, 1, 7); pr(21, 13 + h, 3, 1, 7); p(8, 12 + h, 4); p(10, 11 + h, 1); p(9, 11 + h, 1); p(21, 11 + h, 1); p(22, 11 + h, 1); pr(14, 17 + h, 4, 1, 1); p(13, 18 + h, 1); p(18, 18 + h, 1); if (k % 2) { p(26, 11 + h, 12); pr(25, 12 + h, 2, 2, 12); } else { p(26, 13 + h, 12); pr(25, 14 + h, 2, 2, 12); } }
+        else { if (stan === 'mruga') { pr(8, 13 + h, 2, 1, 7); pr(22, 13 + h, 2, 1, 7); } else { pr(9, 11 + h, 2, 3, 7); pr(21, 11 + h, 2, 3, 7); p(9, 11 + h, 6); p(21, 11 + h, 6); } p(13, 16 + h, 1); p(18, 16 + h, 1); pr(14, 17 + h, 4, 1, 1); }
+        p(9, 16 + h, 11); p(22, 16 + h, 11);
+      } else { pr(8, 20 + h, 16, 1, 4); pr(10, 11 + h, 12, 1, 3); }
+      owoc(16, 5 + h);
+    }
+    const O = B.slice(); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (!B[y * N + x] && ((x && B[y * N + x - 1]) || (x < N - 1 && B[y * N + x + 1]) || (y && B[y * N + x - N]) || (y < N - 1 && B[y * N + x + N]))) O[y * N + x] = 1;
+    if (kier === 'W' && stan !== 'smutny') for (let y = 0; y < N; y++) O.subarray(y * N, y * N + N).reverse();
+    return pamiec[kl] = O;
+  };
+  const plotna = {};
+  PC.duszek = (kier, stan, k) => { const kl = kier + stan + k; if (plotna[kl]) return plotna[kl]; const c = document.createElement('canvas'); c.width = c.height = N; const x = c.getContext('2d'); PC.klatka(kier, stan, k).forEach((v, i) => { if (v) { x.fillStyle = PC.PALETA[v]; x.fillRect(i % N, i / N | 0, 1, 1); } }); return plotna[kl] = c; };
+  /* ten sam rysunek jako SVG: na wydruk (szarości) i do ikon */
+  PC.duszekSvg = (x, y, bok, szary, kier = 'S', stan = 'stoi') => {
+    const B = PC.klatka(kier, stan, 0), q = bok / N, S = ['', '#111', '#bdbdbd', '#d8d8d8', '#8f8f8f', '#efefef', '#fff', '#111', '#9a9a9a', '#eee', '#555', '#aaa', '#ccc', '#444']; let o = '';
+    for (let j = 0; j < N; j++) for (let i = 0; i < N;) { const v = B[j * N + i]; let n = 1; while (i + n < N && B[j * N + i + n] === v) n++; if (v) o += `<rect x="${(x + i * q).toFixed(3)}" y="${(y + j * q).toFixed(3)}" width="${(n * q + .02).toFixed(3)}" height="${(q + .02).toFixed(3)}" fill="${(szary ? S : PC.PALETA)[v]}"/>`; i += n; }
+    return o;
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = PC;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script><script>
+/* CappyPunchCode – plansza 8 × 8 w pikselach: ogród na wyspie, animacje Kapi, ślady, para nad źródłem. */
+(function (g) {
+  'use strict';
+  const PC = g.PC, T = 32, B = 22, W = T * 8 + 2 * B, SK = 3, los = n => { const x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
+  const spokojnie = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const kw = (c, x, y, w, h, k) => { c.fillStyle = k; c.fillRect(Math.round(x), Math.round(y), w, h); };
+  const elp = (c, cx, cy, rx, ry, k) => { c.fillStyle = k; for (let y = -ry; y <= ry; y++) { const s = Math.round(rx * Math.sqrt(Math.max(0, 1 - y * y / (ry * ry + .5)))); c.fillRect(Math.round(cx - s), Math.round(cy + y), 2 * s, 1); } };
+
+  function zywoplot(c, x, y, n, dol) {
+    elp(c, x + 16, y + 29, 14, 3, 'rgba(20,40,30,.28)'); kw(c, x + 2, y + 4, 28, 25, '#14402f'); kw(c, x + 4, y + 2, 24, 28, '#14402f'); kw(c, x + 3, y + 5, 26, 21, '#24684a'); kw(c, x + 5, y + 3, 22, 24, '#24684a');
+    for (let i = 0; i < 16; i++) { const a = x + 4 + los(n * 31 + i) * 22, b = y + 4 + los(n * 17 + i * 3) * 19; kw(c, a, b, 3, 2, i % 3 ? '#358a5c' : '#4fa871'); }
+    if (los(n) > .45) for (let i = 0; i < 3; i++) { const a = x + 7 + los(n * 5 + i) * 16, b = y + 7 + los(n * 9 + i) * 14; kw(c, a, b, 3, 3, '#c8412b'); kw(c, a, b, 1, 1, '#ff9c80'); }
+  }
+  function zrodlo(c, x, y) {
+    elp(c, x + 16, y + 18, 15, 12, '#4d5470'); for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283; elp(c, x + 16 + Math.cos(a) * 13, y + 18 + Math.sin(a) * 10, 3, 2, i % 2 ? '#9aa2bd' : '#7b84a3'); }
+    elp(c, x + 16, y + 18, 11, 8, '#39a0b8'); elp(c, x + 16, y + 19, 9, 6, '#58c3d2'); kw(c, x + 10, y + 16, 5, 1, '#c9f3f4'); kw(c, x + 18, y + 21, 4, 1, '#c9f3f4');
+  }
+  function rzecz(c, x, y, kind, dy) {
+    elp(c, x + 16, y + 27, 8, 2, 'rgba(20,40,30,.25)'); y += dy;
+    if (kind === 'carrot') { kw(c, x + 15, y + 5, 2, 6, '#3f8f3a'); kw(c, x + 11, y + 6, 3, 2, '#58b04a'); kw(c, x + 12, y + 8, 3, 2, '#3f8f3a'); kw(c, x + 18, y + 6, 3, 2, '#58b04a'); kw(c, x + 17, y + 8, 3, 2, '#3f8f3a'); [[10, 11, 12], [10, 12, 12], [10, 13, 12], [11, 14, 10], [11, 15, 10], [11, 16, 10], [12, 17, 8], [12, 18, 8], [13, 19, 6], [13, 20, 6], [14, 21, 4], [15, 22, 2], [15, 23, 2]].forEach(([a, b, w]) => { kw(c, x + a - 1, y + b, w + 2, 1, '#8c3a10'); kw(c, x + a, y + b, w, 1, '#f47b20'); kw(c, x + a + 1, y + b, 2, 1, '#ffb066'); }); kw(c, x + 16, y + 14, 4, 1, '#c95a10'); kw(c, x + 14, y + 17, 3, 1, '#c95a10'); }
+    else { elp(c, x + 16, y + 16, 10, 9, '#173f22'); elp(c, x + 16, y + 16, 9, 8, '#4fa84f'); [-6, -2, 2, 6].forEach(d => { for (let j = -7; j < 8; j++) { const s = Math.sqrt(1 - j * j / 70); kw(c, x + 16 + d * s, y + 16 + j, 1 + (j & 1), 1, '#256b34'); } }); kw(c, x + 11, y + 11, 3, 2, '#b6e39b'); kw(c, x + 15, y + 5, 2, 3, '#6b4a22'); }
+  }
+  /* nieruchome tło: woda, brzeg, trawa, żywopłot, źródło */
+  function tlo(task) {
+    const k = document.createElement('canvas'); k.width = k.height = W; const c = k.getContext('2d'); kw(c, 0, 0, W, W, '#2b4c8c'); for (let i = 0; i < 90; i++) kw(c, los(i) * W, los(i + 300) * W, 4 + los(i * 2) * 6, 1, i % 2 ? '#3a62a8' : '#254278');
+    kw(c, B - 8, B - 6, W - 2 * B + 16, W - 2 * B + 15, '#173061'); kw(c, B - 6, B - 8, W - 2 * B + 12, W - 2 * B + 18, '#173061'); kw(c, B - 6, B - 6, W - 2 * B + 12, W - 2 * B + 13, '#b98a4a'); kw(c, B - 6, B - 6, W - 2 * B + 12, W - 2 * B + 9, '#ecd194'); kw(c, B - 2, B - 2, T * 8 + 4, T * 8 + 4, '#5c9a4a');
+    for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) { const X = B + x * T, Y = B + y * T, n = y * 8 + x; kw(c, X, Y, T, T, (x + y) % 2 ? '#9ccb68' : '#8cbf5b'); for (let i = 0; i < 5; i++) kw(c, X + 2 + los(n * 7 + i) * 27, Y + 2 + los(n * 13 + i) * 27, 1, 2, '#78ab4b'); if (los(n * 3 + 1) > .86) { const a = X + 6 + los(n) * 18, b = Y + 6 + los(n + 9) * 18, q = los(n + 5) > .5 ? '#fff3d0' : '#f7b8c4'; kw(c, a - 1, b, 3, 1, q); kw(c, a, b - 1, 1, 3, q); kw(c, a, b, 1, 1, '#f3b52f'); } }
+    if (task.goal.kind === 'reach') zrodlo(c, B + task.goal.x * T, B + task.goal.y * T);
+    task.board.walls.slice().sort((a, b) => a[1] - b[1]).forEach(([x, y]) => zywoplot(c, B + x * T, B + y * T, y * 8 + x + 1));
+    return k;
+  }
+  function rysuj(c, S, t) {
+    const { task } = S; c.imageSmoothingEnabled = false; c.drawImage(S.tlo, 0, 0);
+    /* fale przy brzegu */
+    for (let i = 0; i < 14; i++) { const f = (t / 2600 + los(i)) % 1, a = los(i + 40) * W, m = i % 4, q = 4 + los(i + 8) * 7, x = m < 2 ? a : m === 2 ? q : W - q - 6, y = m < 2 ? (m ? q : W - q) : a; if (f < .6) kw(c, x + f * 6, y, 5, 1, 'rgba(200,225,255,' + (.5 - Math.abs(f - .3)) + ')'); }
+    /* ślady łapek pokazują przebytą drogę */
+    S.slady.forEach(([x, y, d], i) => { const X = B + x * T + 16, Y = B + y * T + 18, pion = d === 'N' || d === 'S'; c.globalAlpha = .55; [-1, 1].forEach(z => { const a = X + (pion ? z * 4 : z * 5), b = Y + (pion ? z * 4 : z * 3); kw(c, a - 1, b - 1, 3, 3, '#6b5a2a'); }); c.globalAlpha = 1; });
+    if (task.goal.kind === 'reach') { const X = B + task.goal.x * T, Y = B + task.goal.y * T; for (let i = 0; i < 4; i++) { const f = (t / 2400 + i / 4) % 1; c.globalAlpha = .65 * (1 - f); elp(c, X + 9 + i * 5 + Math.sin(t / 400 + i * 2) * 2, Y + 14 - f * 22, 2 + Math.round(f * 3), 2 + Math.round(f * 2), '#ffffff'); c.globalAlpha = 1; } }
+    task.board.items.forEach((p, i) => { if (S.brak.has(i)) return; rzecz(c, B + p.x * T, B + p.y * T, p.kind, Math.round(Math.sin(t / 420 + p.x * 1.3 + p.y))); });
+    /* Kapi */
+    const { x, y } = S, px = B + x * T, py = B + y * T; let k = 0, stan = S.stan;
+    if (stan === 'idzie') k = Math.floor(t / S.takt) % 4; else if (stan === 'zbiera') k = Math.min(3, Math.floor(S.f * 4)); else if (stan === 'smutny') k = Math.floor(t / 500) % 2; else if (stan === 'radosc') k = Math.floor(t / 140) % 4; else if (stan === 'stoi' && S.dir === 'S' && t % 3200 < 140) stan = 'mruga';
+    elp(c, px + 16, py + 27, 11, 3, 'rgba(20,40,30,.32)'); c.drawImage(PC.duszek(stan === 'smutny' || stan === 'radosc' ? 'S' : S.dir, stan, k), Math.round((px + S.dx) * SK) / SK, Math.round((py - 2 + S.dy) * SK) / SK);
+    if (stan === 'smutny') { const a = px + 16 + Math.sin(t / 300) * 9, b = py - 5; kw(c, a, b, 3, 3, '#5b4a86'); kw(c, px + 16 - Math.sin(t / 300) * 9, b - 3, 2, 2, '#8d7cc0'); }
+    S.iskry = S.iskry.filter(q => t - q.t < q.zyc); S.iskry.forEach(q => { const f = (t - q.t) / q.zyc, a = q.x + q.vx * f, b = q.y + q.vy * f + 26 * f * f * q.g; c.globalAlpha = 1 - f * f; if (q.serce) { kw(c, a, b, 2, 2, q.k); kw(c, a + 3, b, 2, 2, q.k); kw(c, a, b + 1, 5, 2, q.k); kw(c, a + 1, b + 3, 3, 1, q.k); kw(c, a + 2, b + 4, 1, 1, q.k); } else kw(c, a, b, q.w, q.w, q.k); c.globalAlpha = 1; });
+  }
+  const nowy = task => ({ task, tlo: tlo(task), x: task.start.x, y: task.start.y, dir: task.start.dir, stan: 'stoi', dx: 0, dy: 0, f: 0, takt: 90, brak: new Set(), slady: [], iskry: [] });
+
+  PC.plansza = (el, task) => {
+    el.width = el.height = W * SK; const c = el.getContext('2d'); let S = nowy(task), akcja = null, zywa = true, t = 0;
+    const iskry = (x, y, n, o = {}) => { for (let i = 0; i < n; i++) S.iskry.push({ t, zyc: 500 + los(i + t) * 500, x, y, vx: (los(i * 3 + t) - .5) * 50, vy: -14 - los(i * 5 + t) * 26, g: o.g == null ? 1 : o.g, w: 2, k: (o.k || ['#f3b52f', '#fff3d0', '#f47b20'])[i % (o.k ? o.k.length : 3)], serce: o.serce }); };
+    const koniecAkcji = () => { const a = akcja; akcja = null; if (a) a.koniec(); };
+    const klatka = teraz => {
+      if (!zywa) return; t = teraz; if (!el.isConnected) { zywa = false; koniecAkcji(); return; }
+      if (akcja) { akcja.t0 = akcja.t0 || t; const f = Math.min(1, (t - akcja.t0) / akcja.ms); akcja.rob(f); if (f >= 1) koniecAkcji(); }
+      if (S.stan === 'radosc' && !spokojnie() && Math.random() < .07) iskry(B + S.x * T + 6 + Math.random() * 20, B + S.y * T + 2, 1, { serce: 1, g: 0, k: ['#c8412b', '#f3b52f', '#fff'] });
+      c.setTransform(SK, 0, 0, SK, 0, 0); rysuj(c, S, t); requestAnimationFrame(klatka);
+    };
+    requestAnimationFrame(klatka);
+    const graj = (ms, rob) => new Promise(z => { akcja = { ms: spokojnie() ? 1 : Math.max(1, ms), rob, koniec: z }; });
+    return {
+      reset: () => { koniecAkcji(); S = { ...nowy(task), tlo: S.tlo }; },
+      zamknij: () => { zywa = false; koniecAkcji(); },
+      nastroj: n => { S.stan = n; S.dx = S.dy = 0; if (n === 'radosc' && !spokojnie()) iskry(B + S.x * T + 16, B + S.y * T + 8, 16); },
+      stan: () => ({ x: S.x, y: S.y, dir: S.dir, stan: S.stan, brak: S.brak.size }),
+      zdarzenie: async (e, v) => {
+        if (e.t === 'move') { const x0 = S.x, y0 = S.y; S.slady.push([x0, y0, S.dir]); if (S.slady.length > 160) S.slady.shift(); S.stan = 'idzie'; S.takt = 100 / v; await graj(420 / v, f => { S.x = x0 + (e.x - x0) * f; S.y = y0 + (e.y - y0) * f; }); S.stan = 'stoi'; }
+        else if (e.t === 'turn') { await graj(130 / v, f => { S.dy = -Math.sin(f * Math.PI) * 5; }); S.dir = e.dir; await graj(130 / v, f => { S.dy = -Math.sin(f * Math.PI) * 2; }); S.dy = 0; }
+        else if (e.t === 'take') { S.stan = 'zbiera'; let wzial = false; await graj(560 / v, f => { S.f = f; if (f > .55 && !wzial) { wzial = true; if (e.i >= 0) { S.brak.add(e.i); iskry(B + S.x * T + 16, B + S.y * T + 18, 10); } } }); S.stan = 'stoi'; }
+        else if (e.t === 'bump') { const [a, b] = PC.RUCH[S.dir]; S.stan = 'idzie'; S.takt = 100 / v; let raz = false; await graj(420 / v, f => { const q = Math.sin(f * Math.PI) * 11; S.dx = a * q; S.dy = b * q; if (f > .5 && !raz) { raz = true; iskry(B + (S.x + a * .5) * T + 16, B + (S.y + b * .5) * T + 14, 8, { k: ['#fff', '#f3b52f'] }); } }); S.dx = S.dy = 0; }
+        else if (e.t === 'loop') await graj(200 / v, () => { });
+      }
+    };
+  };
+  PC.miniaturaPlanszy = (el, task) => { const k = document.createElement('canvas'); k.width = k.height = W; rysuj(k.getContext('2d'), nowy(task), 900); el.width = el.height = W; el.getContext('2d').drawImage(k, 0, 0); };
+  PC.los = los;
+})(window);
+</script><script>
+/* CappyPunchCode – krosno: nici, czółenko, tkanina rząd po rzędzie, rysunek splotu, zapis do PNG. */
+(function (g) {
+  'use strict';
+  const PC = g.PC, spokojnie = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mix = (a, b, t) => { const f = (s, i) => parseInt(s.slice(1 + i * 2, 3 + i * 2), 16); return '#' + [0, 1, 2].map(i => Math.round(f(a, i) + (f(b, i) - f(a, i)) * t).toString(16).padStart(2, '0')).join(''); };
+  /* jeden fragment splotu; pion = nić osnowy na wierzchu */
+  const kafel = (s, wierzch, spod, pion) => {
+    const k = document.createElement('canvas'); k.width = k.height = s; const c = k.getContext('2d'); if (!pion) { c.translate(s / 2, s / 2); c.rotate(-Math.PI / 2); c.translate(-s / 2, -s / 2); }
+    c.fillStyle = mix(spod, '#0d0a18', .72); c.fillRect(0, 0, s, s);
+    const nic = (kol, cien) => { const m = s * .07, w = s - 2 * m, q = c.createLinearGradient(m, 0, m + w, 0); q.addColorStop(0, mix(kol, '#0d0a18', .45 + cien)); q.addColorStop(.35, mix(kol, '#ffffff', cien ? 0 : .22)); q.addColorStop(.65, mix(kol, '#0d0a18', cien)); q.addColorStop(1, mix(kol, '#0d0a18', .5 + cien)); return [m, w, q]; };
+    /* nić pod spodem: widać ją tylko przy brzegach */
+    c.save(); c.translate(s / 2, s / 2); c.rotate(Math.PI / 2); c.translate(-s / 2, -s / 2); { const [m, w, q] = nic(spod, .3); c.fillStyle = q; c.fillRect(m, 0, w, s); } c.restore();
+    const [m, w, q] = nic(wierzch, 0); c.fillStyle = 'rgba(8,5,20,.35)'; c.fillRect(m - s * .05, 0, w + s * .13, s); c.fillStyle = q; c.fillRect(m, 0, w, s);
+    c.strokeStyle = mix(wierzch, '#0d0a18', .35); c.globalAlpha = .5; c.lineWidth = Math.max(1, s * .05); for (let y = -s; y < s * 2; y += s / 3) { c.beginPath(); c.moveTo(m, y + w * .5); c.lineTo(m + w, y); c.stroke(); } c.globalAlpha = 1;
+    const l = c.createLinearGradient(0, 0, 0, s); l.addColorStop(0, 'rgba(8,5,20,.42)'); l.addColorStop(.25, 'rgba(255,255,255,.1)'); l.addColorStop(.5, 'rgba(255,255,255,.2)'); l.addColorStop(.75, 'rgba(255,255,255,0)'); l.addColorStop(1, 'rgba(8,5,20,.42)'); c.fillStyle = l; c.fillRect(m, 0, w, s); return k;
+  };
+  const kafle = (s, l) => [kafel(s, l.weft, l.warp, false), kafel(s, l.warp, l.weft, true)];
+  const tkanina = (c, M, s, K, x0, y0, ile = M.length) => { for (let y = 0; y < ile; y++) for (let x = 0; x < M[0].length; x++) c.drawImage(K[M[y][x]], x0 + x * s, y0 + y * s); };
+
+  /* obraz samej tkaniny: miniatury, cel zadania, PNG */
+  PC.tkanina = (el, rows, l, s = 16) => { const M = PC.powiel(rows, l.repeatX, l.repeatY); el.width = M[0].length * s; el.height = M.length * s; tkanina(el.getContext('2d'), M, s, kafle(s, l), 0, 0); return el; };
+  /* klasyczny rysunek splotu: czarne = osnowa na wierzchu; „inne” to pola różne od wzoru */
+  PC.splot = (el, rows, inne = [], akt = -1) => { const s = 14, c = el.getContext('2d'); el.width = 8 * s + 2; el.height = 16 * s + 2; c.fillStyle = '#231a2e'; c.fillRect(0, 0, el.width, el.height); for (let y = 0; y < 16; y++) for (let x = 0; x < 8; x++) { c.fillStyle = PC.bit(rows[y], x) ? '#231a2e' : '#fff'; c.fillRect(1 + x * s + .5, 1 + y * s + .5, s - 1, s - 1); } inne.forEach(([y, x]) => { c.strokeStyle = '#fff'; c.lineWidth = 5; const r = () => c.strokeRect(1 + x * s + 1.5, 1 + y * s + 1.5, s - 3, s - 3); r(); c.strokeStyle = '#d0301b'; c.lineWidth = 3; r(); }); if (akt >= 0) { c.strokeStyle = '#f3b52f'; c.lineWidth = 3; c.strokeRect(1.5, 1 + akt * s, 8 * s - 1, s); } };
+
+  PC.krosno = (el, rows, l) => {
+    const s = 20, nx = 8 * l.repeatX, ny = 16 * l.repeatY, bok = 26, gora = 84, W = nx * s + 2 * bok, H = ny * s + gora + 26, M = PC.powiel(rows, l.repeatX, l.repeatY), K = kafle(s, l); el.width = W; el.height = H; const c = el.getContext('2d');
+    let gotowe = 0, akcja = null, zywe = true, nastroj = 'stoi', t = 0, kx = 0;
+    const got = document.createElement('canvas'); got.width = nx * s; got.height = ny * s; const gc = got.getContext('2d');
+    const rysuj = () => {
+      const p = akcja ? akcja.f : 0, wPrawo = gotowe % 2 === 0, y = gora + gotowe * s; c.fillStyle = '#141b3d'; c.fillRect(0, 0, W, H);
+      /* osnowa czeka na wątek; podniesione nici są jaśniejsze i przesunięte */
+      for (let x = 0; x < nx; x++) { const gX = bok + x * s, w = gotowe < ny && akcja && M[gotowe][x] ? Math.sin(Math.min(1, p * 1.15) * Math.PI) : 0; c.fillStyle = mix(l.warp, '#0d0a18', .45 - .45 * w); c.fillRect(gX + s * .32, gora - 30, s * .36, H - gora + 12); c.fillStyle = 'rgba(255,255,255,' + (.1 + .3 * w) + ')'; c.fillRect(gX + s * .38, gora - 30, s * .1, H - gora + 12); }
+      if (gotowe) c.drawImage(got, 0, 0, nx * s, gotowe * s, bok, gora, nx * s, gotowe * s);
+      if (akcja && gotowe < ny) {
+        const q = Math.min(1, p / .85), a = wPrawo ? 0 : 1 - q, n = q * nx; c.save(); c.beginPath(); c.rect(bok + a * nx * s, y, n * s, s); c.clip(); for (let x = 0; x < nx; x++) c.drawImage(K[M[gotowe][x]], bok + x * s, y); c.restore();
+        const cx = bok + (wPrawo ? q : 1 - q) * nx * s; kx = cx; c.save(); c.translate(cx, y + s / 2); if (!wPrawo) c.scale(-1, 1); c.fillStyle = 'rgba(8,5,20,.4)'; c.beginPath(); c.ellipse(0, 7, 34, 9, 0, 0, 7); c.fill(); c.fillStyle = '#8a5830'; c.beginPath(); c.moveTo(40, 0); c.quadraticCurveTo(18, -13, -14, -12); c.quadraticCurveTo(-34, -8, -38, 0); c.quadraticCurveTo(-34, 8, -14, 12); c.quadraticCurveTo(18, 13, 40, 0); c.fill(); c.strokeStyle = '#2b1a14'; c.lineWidth = 2.5; c.stroke(); c.fillStyle = '#2b1a14'; c.fillRect(-20, -6, 34, 12); c.fillStyle = l.weft; for (let i = 0; i < 7; i++) c.fillRect(-18 + i * 4.4, -5, 3.4, 10); c.restore();
+      }
+      /* górna belka z nicielnicami, a na niej Kapi biegnie za czółenkiem */
+      c.fillStyle = '#5f3a1e'; c.fillRect(6, gora - 38, W - 12, 18); c.fillStyle = '#a86e3c'; c.fillRect(6, gora - 38, W - 12, 5); c.fillStyle = '#3d2412'; for (let x = 0; x < nx; x++) c.fillRect(bok + x * s + s * .42, gora - 28, s * .16, 8);
+      c.fillStyle = '#5f3a1e'; c.fillRect(4, gora - 38, 12, H - gora + 32); c.fillRect(W - 16, gora - 38, 12, H - gora + 32); c.fillStyle = '#a86e3c'; c.fillRect(4, gora - 38, 4, H - gora + 32); c.fillRect(W - 16, gora - 38, 4, H - gora + 32);
+      c.imageSmoothingEnabled = false; const bieg = akcja && nastroj === 'stoi', kier = nastroj !== 'stoi' ? 'S' : bieg ? (wPrawo ? 'E' : 'W') : 'S', st = nastroj !== 'stoi' ? nastroj : bieg ? 'idzie' : t % 3200 < 140 ? 'mruga' : 'stoi', kl = st === 'radosc' ? Math.floor(t / 140) % 4 : st === 'idzie' ? Math.floor(t / 90) % 4 : st === 'smutny' ? Math.floor(t / 500) % 2 : 0; if (!kx) kx = bok; c.drawImage(PC.duszek(kier, st, kl), Math.max(4, Math.min(W - 60, kx - 28)), gora - 38 - 52, 56, 56); c.imageSmoothingEnabled = true;
+    };
+    const koniec = () => { const a = akcja; akcja = null; if (a) a.z(); };
+    const klatka = n => { if (!zywe) return; t = n; if (!el.isConnected) { zywe = false; return koniec(); } if (akcja) { akcja.t0 = akcja.t0 || t; akcja.f = Math.min(1, (t - akcja.t0) / akcja.ms); if (akcja.f >= 1) { tkanina1(gotowe); gotowe++; koniec(); } } rysuj(); requestAnimationFrame(klatka); };
+    const tkanina1 = y => { for (let x = 0; x < nx; x++) gc.drawImage(K[M[y][x]], x * s, y * s); };
+    requestAnimationFrame(klatka);
+    return { ny, gotowe: () => gotowe, rzad: v => gotowe >= ny ? Promise.resolve() : new Promise(z => { akcja = { ms: spokojnie() ? 1 : 520 / v, f: 0, z }; }), reset: () => { koniec(); gotowe = 0; kx = 0; nastroj = 'stoi'; }, zamknij: () => { zywe = false; koniec(); }, nastroj: n => { nastroj = n; } };
+  };
+})(window);
+</script><script>
+/* CappyPunchCode – arkusze A4 jako SVG w milimetrach. Ten sam rysunek jest podglądem i wydrukiem; czernie są kształtami, a nie tłem, więc drukarka ich nie pominie. */
+(function (g) {
+  'use strict';
+  const PC = g.PC = g.PC || {}, K = PC.KARTA, esc = PC.esc = s => String(s).replace(/[&<>"']/g, z => '&#' + z.charCodeAt(0) + ';');
+  const w = (s, en) => { const p = s.split('|'); return en && p[1] != null ? p[1] : p[0]; };
+  PC.NAZWY = ['NIC|NOTHING', 'NAPRZÓD|FORWARD', 'LEWO|LEFT', 'PRAWO|RIGHT', 'ZBIERZ|TAKE', 'POWTÓRZ|REPEAT', 'KONIEC|END', 'STOP|STOP'];
+  PC.OPISY = ['nic się nie dzieje|nothing happens', 'n kroków do przodu|n steps ahead', 'obrót w lewo n razy|turn left n times', 'obrót w prawo n razy|turn right n times', 'weź to, co leży na polu|take what lies here', 'powtarzaj n razy aż do KONIEC|repeat n times until END', 'koniec powtarzania|end of the repeat', 'koniec programu|end of the program'];
+  const tx = (x, y, r, s, o = '') => `<text x="${x}" y="${y}" font-size="${r}" ${o}>${esc(s)}</text>`;
+  const kol = (x, y, r, pelne) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${pelne ? '#000' : '#fff'}" stroke="#000" stroke-width="${r > 2 ? .3 : .2}"/>`;
+  const B = 'font-weight="700"', SR = 'text-anchor="middle"', PR = 'text-anchor="end"';
+  const arkusz = (en, tytul, s) => `<svg class="a4" xmlns="http://www.w3.org/2000/svg" lang="${en ? 'en' : 'pl'}" role="img" aria-label="${esc(tytul)}" width="210mm" height="297mm" viewBox="0 0 210 297" font-family="Arial,Helvetica,sans-serif" fill="#000"><rect width="210" height="297" fill="#fff"/>${s}</svg>`;
+
+  const plan = (t, x, y, b, kolor) => {
+    const q = b / 8; let o = `<rect x="${x}" y="${y}" width="${b}" height="${b}" fill="#fff" stroke="#000" stroke-width=".35"/>`;
+    for (let i = 1; i < 8; i++) o += `<path d="M${x + i * q} ${y}v${b}M${x} ${y + i * q}h${b}" stroke="#999" stroke-width=".12"/>`;
+    t.board.walls.forEach(([a, c]) => { o += `<rect x="${x + a * q}" y="${y + c * q}" width="${q}" height="${q}" fill="${kolor ? '#24684a' : '#555'}"/>`; });
+    t.board.items.forEach(p => { const a = x + (p.x + .5) * q, c = y + (p.y + .5) * q; o += p.kind === 'carrot' ? `<path d="M${a - q * .28} ${c - q * .25}h${q * .56}L${a} ${c + q * .38}z" fill="${kolor ? '#f47b20' : '#fff'}" stroke="#000" stroke-width=".25"/>` : `<circle cx="${a}" cy="${c}" r="${q * .3}" fill="${kolor ? '#6fc06a' : '#fff'}" stroke="#000" stroke-width=".3"/>`; });
+    if (t.goal.kind === 'reach') { const a = x + (t.goal.x + .5) * q, c = y + (t.goal.y + .5) * q; o += `<circle cx="${a}" cy="${c}" r="${q * .4}" fill="${kolor ? '#58c3d2' : '#fff'}" stroke="#000" stroke-width=".3"/><circle cx="${a}" cy="${c}" r="${q * .15}"/>`; }
+    const a = x + (t.start.x + .5) * q, c = y + (t.start.y + .5) * q; return o + `<path transform="translate(${a} ${c}) rotate(${PC.DIRS.indexOf(t.start.dir) * 90})" d="M0 ${-q * .42}L${q * .36} ${q * .36}L0 ${q * .16}L${-q * .36} ${q * .36}z"/>`;
+  };
+  PC.rysunekPlanszy = (t, kolor = true) => `<svg viewBox="-.4 -.4 24.8 24.8" xmlns="http://www.w3.org/2000/svg">${plan(t, 0, 0, 24, kolor)}</svg>`;
+
+  /* karta: mode, task (albo null), rows, nr, en, kolor, dopisek */
+  PC.arkuszKarty = ({ mode, task, rows, nr, en, kolor, dopisek }) => {
+    const kapi = mode === 'kapi', T = s => w(s, en), tytul = task ? (en ? task.title.en : task.title.pl) : T('Karta bez zadania|Card without a task'); rows = rows || Array(16).fill(0); let o = '';
+    if (kolor) o += '<rect x="12" y="12" width="186" height="42.500" rx="3" fill="#fdf1cf"/>';
+    o += PC.duszekSvg(13, 11.5, 20, !kolor);
+    o += tx(35, 18.5, tytul.length > 26 ? 4.6 : 6, tytul, B) + tx(35, 24, 3.7, dopisek ? T(dopisek) : task && task.opis ? T(task.opis) : T('Ułóż własny program.|Write your own program.'));
+    o += tx(35, 32, 3.7, T('Imiona:|Names:')) + '<path d="M50 32.400H128M141 32.400H160" stroke="#000" stroke-width=".25"/>' + tx(130.5, 32, 3.7, T('Klasa:|Class:'));
+    o += tx(task ? 171 : 196, 17.5, 4.4, T('Karta|Card') + ' ' + nr, B + ' ' + PR);
+    if (task) o += tx(171, 22.3, 3, (kapi ? 'Kapi ' : T('Krosno |Loom ')) + task.no, PR); else o += tx(196, 22.3, 3, kapi ? 'Kapi' : T('Krosno|Loom'), PR);
+    if (task) { if (kapi) o += plan(task, 174, 12.5, 22, kolor); else for (let y = 0; y < 16; y++) for (let k = 0; k < 8; k++) o += `<rect x="${(181 + k * 1.4).toFixed(2)}" y="${(12.5 + y * 1.4).toFixed(2)}" width="1.4" height="1.4" fill="${PC.bit(task.goal.rows[y], k) ? '#000' : '#fff'}" stroke="#777" stroke-width=".1"/>`; }
+    if (kapi) {
+      PC.NAZWY.forEach((n, i) => { const x = 14 + (i % 4) * 46, y = 38.6 + (i >> 2) * 4.9; [0, 1, 2].forEach(k => { o += kol(x + 1 + k * 3.3, y - 1.1, 1.35, i >> (2 - k) & 1); }); o += tx(x + 11, y, 3.3, T(n) + ([1, 2, 3, 5].includes(i) ? ' n' : ''), B); });
+      o += tx(13, 48.4, 3, T('n: dodaj liczby nad czarnymi polami (8, 4, 2, 1). P: zaczerń tak, aby liczba czarnych pól w wierszu była parzysta.|n: add the numbers above the black fields (8, 4, 2, 1). P: fill it so that the row has an even number of black fields.'));
+    } else { o += kol(16, 38.6, 1.8, 1) + tx(20, 39.7, 3.6, T('czarne pole: nić pionowa (osnowa) na wierzchu|black field: the vertical thread (warp) is on top'), B) + kol(16, 44.2, 1.8, 0) + tx(20, 45.3, 3.6, T('puste pole: nić pozioma (wątek) na wierzchu|empty field: the horizontal thread (weft) is on top'), B); }
+    o += tx(13, 52.7, 3, T('Zaczerniaj całe kółka ołówkiem 2B albo czarnym flamastrem. Karta z dziurkami: przyłóż ją do ciemnej okładki zeszytu.|Fill whole circles with a 2B pencil or a black marker. If you punch holes, hold the card against a dark cover.'));
+    /* część czytana przez kamerę: zawsze czarna */
+    K.rogi.forEach(([x, y], i) => { o += `<rect x="${x - 7}" y="${y - 7}" width="14" height="14"/>`; if (!i) o += `<rect x="${x - 2.5}" y="${y - 2.5}" width="5" height="5" fill="#fff"/>`; });
+    PC.bityId(mode, task ? task.no : 0).forEach((b, i) => { const [x, y] = PC.srodekId(i); o += b ? `<rect x="${x - 3}" y="${y - 3}" width="6" height="6"/>` : `<rect x="${x - 2.85}" y="${y - 2.85}" width="5.7" height="5.7" fill="#fff" stroke="#000" stroke-width=".3"/>`; });
+    (kapi ? '421 8421P'.replace(' ', '') : '12345678').split('').forEach((z, k) => { o += tx(PC.srodek(0, k)[0], 70, 3.8, z, B + ' ' + SR); });
+    if (kapi) o += tx(PC.srodek(0, 0)[0] - 7, 70, 2.8, T('kod|code'), SR) + tx(PC.srodek(0, 3)[0] - 7, 70, 2.8, 'n', SR + ' font-style="italic"');
+    for (let y = 0; y < 16; y++) { o += tx(33.5, PC.srodek(y, 0)[1] + 1.4, 4, y + 1, PR); for (let k = 0; k < 8; k++) { const [a, b] = PC.srodek(y, k); o += kol(a, b, K.r, PC.bit(rows[y], k)); } }
+    return arkusz(en, tytul + ', ' + T('karta|card') + ' ' + nr, o + tx(105, 284, 2.8, 'CappyPunchCode · © 2026 CappySoft.pl', SR));
+  };
+
+  /* ściąga z językiem: instrukcje, liczby, parzystość i przykład */
+  PC.arkuszJezyka = (en, kolor) => {
+    const T = s => w(s, en); let o = PC.duszekSvg(12, 11, 26, !kolor, 'E') + tx(42, 24, 9, T('Język karty Kapi|The Kapi card language'), B) + tx(42, 32, 4.4, T('Jeden wiersz karty to jedna instrukcja. Kapi czyta z góry na dół.|One row of the card is one instruction. Kapi reads from top to bottom.'));
+    const nag = (x, y, s) => tx(x, y, 5.4, s, B) + `<path d="M${x} ${y + 2}h${x > 100 ? 80 : x < 20 ? 186 : 80}" stroke="#000" stroke-width=".4"/>`;
+    o += nag(12, 46, T('Kolumny 1–3: co zrobić|Columns 1–3: what to do'));
+    PC.NAZWY.forEach((n, i) => { const y = 57 + i * 9.6; [0, 1, 2].forEach(k => { o += kol(17 + k * 9, y - 1.6, 3.4, i >> (2 - k) & 1); }); o += tx(46, y, 5, T(n), B) + tx(88, y, 4.4, T(PC.OPISY[i])); });
+    o += tx(12, 134, 4, T('Przy NAPRZÓD, LEWO i PRAWO puste n znaczy 1. POWTÓRZ 0 pomija cały blok.|For FORWARD, LEFT and RIGHT an empty n means 1. REPEAT 0 skips the whole block.'));
+    o += `<path d="M12 145.500h84M108 145.500h90" stroke="#000" stroke-width=".4"/>` + tx(12, 143.5, 5.4, T('Kolumny 4–7: liczba n|Columns 4–7: the number n'), B) + tx(108, 143.5, 5.4, T('Kolumna 8: parzystość|Column 8: parity'), B);
+    ['8', '4', '2', '1'].forEach((z, k) => { o += tx(26 + k * 6, 152, 3.6, z, SR + ' ' + B) + tx(70 + k * 6, 152, 3.6, z, SR + ' ' + B); });
+    for (let i = 0; i < 16; i++) { const x = i < 8 ? 12 : 56, y = 158 + (i % 8) * 6.6; o += tx(x + 7, y, 4.4, i, PR + ' ' + B); for (let k = 0; k < 4; k++) o += kol(x + 14 + k * 6, y - 1.5, 2.2, i >> (3 - k) & 1); }
+    [T('Policz czarne pola w kolumnach 1–7.|Count the black fields in columns 1–7.'), T('Wyszło nieparzyście? Zaczerń kolumnę 8.|Is the number odd? Fill column 8.'), T('Wyszło parzyście? Zostaw ją pustą.|Is it even? Leave it empty.'), T('Gdy jedno pole zostanie źle odczytane,|If one field is misread, the count')
+      , T('liczba przestanie być parzysta i błąd się wyda.|stops being even and the error shows.')].forEach((s, i) => { o += tx(108, 154 + i * 6.4, 4, s); });
+    [['FWD', 3], ['FWD', 5], ['TAKE', 0]].forEach(([a, n], i) => { const b = PC.koduj(a, n), y = 191 + i * 8.6; for (let k = 0; k < 8; k++) o += kol(111 + k * 7 + (k > 2 ? 2 : 0) + (k > 6 ? 2 : 0), y - 1.6, 2.7, PC.bit(b, k)); o += tx(175, y, 4, T(PC.NAZWY[PC.OPS.indexOf(a)]) + (n ? ' ' + n : ''), B); });
+    o += `<path d="M12 222h186" stroke="#000" stroke-width=".4"/>` + tx(12, 220, 5.4, T('Przykład: obejście kwadratu|Example: walking around a square'), B);
+    PC.zTekstu('LOOP 4; FWD 3; RIGHT; END').slice(0, 4).forEach((b, i) => { const y = 231 + i * 9, d = PC.dekoduj(b); o += tx(17, y, 4.4, i + 1, PR); for (let k = 0; k < 8; k++) o += kol(25 + k * 8.4 + (k > 2 ? 2 : 0) + (k > 6 ? 2 : 0), y - 1.6, 3.2, PC.bit(b, k)); o += tx(102 + (i === 1 || i === 2 ? 7 : 0), y, 4.8, T(PC.NAZWY[b >> 5]) + (d.arg ? ' ' + d.arg : ''), B); });
+    o += `<path d="M165 236h15v15h-15z" fill="none" stroke="#000" stroke-width=".6" stroke-dasharray="1.500 1.200"/><path d="M171 234l4 2-4 2z"/>` + PC.duszekSvg(155, 227, 13, !kolor, 'E');
+    return arkusz(en, T('Język karty Kapi|The Kapi card language'), o + tx(105, 284, 2.8, 'CappyPunchCode · © 2026 CappySoft.pl', SR));
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = PC;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script><script>
+/* CappyPunchCode – cztery plansze historyczne. Źródła faktów są wypisane w README. */
+(function (g) {
+  'use strict';
+  const PC = g.PC, C = '#f3e7c9', K = '#231a2e', R = '#c8412b', Z = '#f3b52f', D = '#8a5830';
+  const kartaJ = (x, y, z) => { let o = `<g transform="translate(${x} ${y})"><rect width="150" height="34" rx="3" fill="${C}" stroke="${K}" stroke-width="2.500"/>`; for (let j = 0; j < 2; j++) for (let i = 0; i < 12; i++) o += `<circle cx="${17 + i * 10.5}" cy="${11 + j * 12}" r="3.400" fill="${PC.los(z * 40 + j * 12 + i) > .5 ? K : 'none'}" stroke="${K}" stroke-width=".8" stroke-opacity=".35"/>`; return o + '</g>'; };
+  const zebatka = (x, y, r, n, k, kl) => { let d = ''; for (let i = 0; i < n * 2; i++) { const a = i / n * Math.PI, q = i % 2 ? r : r * 1.16, b = a + Math.PI / n * .8; d += `${i ? 'L' : 'M'}${(Math.cos(a) * q).toFixed(1)} ${(Math.sin(a) * q).toFixed(1)}L${(Math.cos(b) * q).toFixed(1)} ${(Math.sin(b) * q).toFixed(1)}`; } return `<g transform="translate(${x} ${y})"><g class="${kl}"><path d="${d}z" fill="${k}" stroke="${K}" stroke-width="3" stroke-linejoin="round"/><circle r="${r * .62}" fill="none" stroke="${K}" stroke-opacity=".35" stroke-width="2"/><circle r="${r * .2}" fill="${K}"/><path d="M0 ${-r * .62}V${r * .62}M${-r * .62} 0H${r * .62}" stroke="${K}" stroke-width="4"/></g></g>`; };
+  const svg = s => `<svg viewBox="0 0 400 300" aria-hidden="true">${s}</svg>`;
+  const obrazy = {
+    jacquard: () => { let o = '<g class="hi-karty">'; for (let i = 0; i < 9; i++) o += kartaJ(24, i * 42 - 42, i % 1 === 0 ? i % 3 + 1 : 1) + `<path d="M44 ${i * 42 - 50}v10M154 ${i * 42 - 50}v10" stroke="${R}" stroke-width="3"/>`; o += '</g>'; for (let y = 0; y < 15; y++) for (let x = 0; x < 10; x++) o += `<rect x="${212 + x * 17}" y="${22 + y * 17}" width="16" height="16" fill="${PC.bit(PC.ZADANIA[11].wzor[y % 16], x % 8) ? R : C}"/>`; return svg(o + `<path d="M204 12h186" stroke="${D}" stroke-width="12" stroke-linecap="round"/>`); },
+    ada: () => svg(zebatka(120, 110, 70, 16, Z, 'hi-a') + zebatka(238, 176, 52, 12, '#cfd6ee', 'hi-b') + zebatka(330, 96, 44, 10, R, 'hi-a') + kartaJ(30, 228, 2) + kartaJ(214, 250, 3)),
+    ibm: () => { let o = `<path d="M40 40H376V260H18V62z" fill="${C}" stroke="${K}" stroke-width="3"/>`; for (let y = 0; y < 10; y++) for (let x = 0; x < 40; x++) { const p = Math.floor(PC.los(x * 7 + 3) * 10) === y; o += `<rect x="${32 + x * 8.4}" y="${72 + y * 17.5}" width="3.600" height="10" fill="${p ? K : 'none'}" stroke="${K}" stroke-opacity="${p ? 1 : .22}" stroke-width=".7"/>`; } return svg(o); },
+    plik: () => { let o = `<path d="M34 40h132v190H18V56z" fill="${C}" stroke="${K}" stroke-width="3"/>`; const w = PC.ZADANIA[4].wzor.concat(PC.ZADANIA[5].wzor); for (let y = 0; y < 11; y++) for (let x = 0; x < 8; x++) o += `<circle cx="${36 + x * 16}" cy="${70 + y * 14}" r="5" fill="${PC.bit(w[y], x) ? K : 'none'}" stroke="${K}" stroke-width="1"/>`; o += `<path d="M184 135h36m-12-12l14 12-14 12" fill="none" stroke="${Z}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M240 40h96l40 40v150H240z" fill="#fff" stroke="${K}" stroke-width="3"/><path d="M336 40v40h40" fill="#cfd6ee" stroke="${K}" stroke-width="3"/>`; for (let y = 0; y < 8; y++) o += `<text x="256" y="${104 + y * 16}" font-family="Consolas,monospace" font-size="14" fill="${K}">${w[y].toString(2).padStart(8, '0')}</text>`; return svg(o); }
+  };
+  PC.HISTORIA = [
+    { r: '1804', o: obrazy.jacquard, t: 'Krosno, które czyta karty|The loom that reads cards', p: ['Joseph Marie Jacquard z Lyonu zbudował mechanizm, który unosił nici według dziurek w kartach. Jedna karta to jeden rząd wzoru.|Joseph Marie Jacquard of Lyon built a mechanism that lifted threads according to holes in cards. One card held one row of the pattern.', 'Karty zszyte w łańcuch tworzyły cały wzór. Nowy wzór oznaczał nowe karty, a krosno zostawało to samo.|Cards laced into a chain made the whole pattern. A new pattern meant new cards, while the loom stayed the same.', 'Jacquard nie był pierwszy: wcześniej dziurek w papierze używali tkacze Bouchon i Falcon, a potem Vaucanson.|Jacquard was not the first: Bouchon, Falcon and later Vaucanson had already used holes in paper to guide looms.'] },
+    { r: '1843', o: obrazy.ada, t: 'Karty dla maszyny liczącej|Cards for a computing machine', p: ['Charles Babbage chciał sterować kartami swoją maszyną analityczną. Zostały po niej szczegółowe rysunki. Samej maszyny nigdy nie zbudowano.|Charles Babbage planned to control his Analytical Engine with cards. Detailed drawings remain. The machine itself was never built.', 'Ada Lovelace opisała ją w 1843 roku. Zauważyła, że maszyna może tkać wzory algebraiczne tak, jak krosno tka kwiaty i liście.|Ada Lovelace described it in 1843. She noted that the engine could weave algebraic patterns the way the loom weaves flowers and leaves.', 'W swoich notatkach pokazała też, krok po kroku, jak maszyna mogłaby policzyć liczby Bernoulliego.|In her notes she also showed, step by step, how the engine could compute Bernoulli numbers.'] },
+    { r: '1890', o: obrazy.ibm, t: 'Spis ludności na kartach|A census on cards', p: ['Herman Hollerith użył kart do spisu ludności USA w 1890 roku. Dziurka oznaczała odpowiedź, a maszyna je zliczała.|Herman Hollerith used cards for the 1890 US census. A hole stood for an answer and a machine counted them.', 'Jego firma weszła w 1911 roku w skład spółki, która od 1924 roku nazywa się IBM.|In 1911 his company became part of a firm that has been called IBM since 1924.', 'W 1928 roku karta IBM dostała 80 kolumn. Przez dziesiątki lat programy pisano właśnie tak: jedna karta, jedna linia.|In 1928 the IBM card got 80 columns. For decades programs were written this way: one card, one line.'] },
+    { r: '?', o: obrazy.plik, t: 'Karta a plik|A card and a file', p: ['Nasza karta ma 16 wierszy po 8 pól, czyli 128 bitów albo 16 bajtów. Zdjęcie o wielkości 2 MB zajęłoby 125 tysięcy takich kart.|Our card has 16 rows of 8 fields: 128 bits, or 16 bytes. A 2 MB photo would need 125 thousand such cards.', 'Kartę widać i można ją poprawić gumką. Plik kopiuje się w chwilę, ale bez komputera nie da się go przeczytać.|You can see a card and fix it with an eraser. A file is copied in a moment, but you cannot read it without a computer.', 'Pytanie do klasy: co się stanie, gdy karty z programem upadną i się pomieszają? A co, gdy zgubi się jeden bit w pliku?|A question for the class: what happens when the program cards fall and get mixed up? And when one bit in a file is lost?'] }
+  ];
+})(window);
+</script><script>
+/* CappyPunchCode – ekrany, kamera, dźwięk, zapis ustawień. */
+(function () {
+  'use strict';
+  const PC = window.PC, O = PC.ODCZYT, esc = PC.esc, KLUCZ = 'cappypunchcode.v1', $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)], app = $('#app');
+
+  /* --- ustawienia: język, kamera, próg i ukończone zadania; żadnych obrazów ani kart --- */
+  const U = { lang: (navigator.language || 'pl').startsWith('pl') ? 'pl' : 'en', kamera: '', prog: 0, dzwiek: true, kontrast: false, lustro: false, predkosc: 1, ukonczone: [] };
+  try { const d = JSON.parse(localStorage.getItem(KLUCZ)) || {}; if (['pl', 'en'].includes(d.lang)) U.lang = d.lang; if (typeof d.kamera === 'string') U.kamera = d.kamera; if (typeof d.prog === 'number' && Math.abs(d.prog) <= .15) U.prog = d.prog; ['dzwiek', 'kontrast', 'lustro'].forEach(k => { if (typeof d[k] === 'boolean') U[k] = d[k]; }); if ([.5, 1, 2, 4].includes(d.predkosc)) U.predkosc = d.predkosc; if (Array.isArray(d.ukonczone)) U.ukonczone = d.ukonczone.filter(x => typeof x === 'string').slice(0, 100); } catch (e) { /* uszkodzony zapis = ustawienia domyślne */ }
+  const zJezyka = new URLSearchParams(location.search).get('lang'); if (['pl', 'en'].includes(zJezyka)) U.lang = zJezyka;
+  const zapisz = () => { try { localStorage.setItem(KLUCZ, JSON.stringify(U)); } catch (e) { /* tryb prywatny */ } };
+  const t = PC.t = s => { const p = s.split('|'); return U.lang === 'en' && p[1] != null ? p[1] : p[0]; }, nazwa = z => esc(z.title[U.lang]), opis = z => z.opis ? esc(t(z.opis)) : z.mode === 'loom' ? t('Utkaj taki sam wzór.|Weave the same pattern.') : z.goal.kind === 'reach' ? t('Doprowadź Kapi do źródła.|Take Kapi to the spring.') : t('Zbierz wszystko z planszy.|Collect everything on the board.');
+
+  const S = { ekran: 'start', zadania: PC.ZADANIA.slice(), zad: PC.ZADANIA[0], karta: null, foto: null, karty: [], druk: { co: 'pusta', ile: 1, kolor: false }, plansza: 0, sprz: [] };
+  const zadanie = (mode, no) => S.zadania.find(z => z.mode === mode && z.no === no), OPSN = b => { const d = PC.dekoduj(b), i = b >> 5; if (!b) return ''; let s = t(PC.NAZWY[i]); if (d.op === 'FWD') s += ' ' + (d.arg || 1); if ((d.op === 'LEFT' || d.op === 'RIGHT') && d.arg > 1) s += ' ×' + d.arg; if (d.op === 'LOOP') s += ' ×' + d.arg; return s; };
+
+  /* --- dźwięk --- */
+  let ac = null; const ton = (f, ms, o = {}) => { if (!U.dzwiek) return; try { ac = ac || new AudioContext(); if (ac.state === 'suspended') ac.resume(); const a = ac.createOscillator(), v = ac.createGain(), q = ac.currentTime + (o.za || 0); a.type = o.typ || 'triangle'; a.frequency.setValueAtTime(f, q); if (o.do) a.frequency.exponentialRampToValueAtTime(o.do, q + ms / 1000); v.gain.setValueAtTime(.0001, q); v.gain.exponentialRampToValueAtTime(o.g || .12, q + .012); v.gain.exponentialRampToValueAtTime(.0001, q + ms / 1000); a.connect(v).connect(ac.destination); a.start(q); a.stop(q + ms / 1000 + .02); } catch (e) { /* bez dźwięku */ } };
+  const DZ = { karta: () => { ton(660, 90); ton(990, 140, { za: .09 }); }, krok: () => ton(300, 60, { g: .06 }), obrot: () => ton(420, 70, { g: .06 }), wez: () => { ton(620, 80); ton(930, 120, { za: .07 }); }, bum: () => ton(150, 260, { do: 60, typ: 'square', g: .08 }), stuk: () => { ton(170, 45, { typ: 'square', g: .05 }); ton(110, 60, { za: .09, typ: 'square', g: .05 }); }, brawo: () => [523, 659, 784, 1047].forEach((f, i) => ton(f, 200, { za: i * .11 })), ojej: () => { ton(330, 200); ton(247, 320, { za: .2 }); }, klik: () => ton(U.kontrast ? 500 : 520, 35, { g: .05 }) };
+
+  /* --- rama --- */
+  const IK = { drukuj: '<path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/>', czytaj: '<path d="M3 8V4h4M17 4h4v4M21 16v4h-4M7 20H3v-4"/><circle cx="12" cy="12" r="4"/>', zadania: '<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>', historia: '<path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14"/>', glos: '<path d="M4 9v6h4l5 4V5L8 9zM16 9c2 2 2 4 0 6M18.500 6.500c4 4 4 7 0 11"/>', cisza: '<path d="M4 9v6h4l5 4V5L8 9zM16 9l5 6M21 9l-5 6"/>', kontrast: '<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 010 18z" fill="currentColor"/>', graj: '<path d="M7 4l13 8-13 8z" fill="currentColor"/>', pauza: '<path d="M7 4h3v16H7zM14 4h3v16h-3z" fill="currentColor"/>', krok: '<path d="M5 4l9 8-9 8z" fill="currentColor"/><path d="M18 4v16"/>', wroc: '<path d="M5 12a7 7 0 107-7H6M9 1L5 5l4 4"/>', blad: '<path d="M12 3l10 18H2zM12 10v5M12 17.500v.5"/>', ok: '<path d="M4 13l5 5L20 6"/>', foto: '<path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/>', reka: '<path d="M4 20l1-5L16 4l4 4L9 19z"/>', zapis: '<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>', otworz: '<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>', wolno: '<path d="M13 5l-8 7 8 7zM21 5l-8 7 8 7z" fill="currentColor"/>', szybko: '<path d="M11 5l8 7-8 7zM3 5l8 7-8 7z" fill="currentColor"/>', dalej: '<path d="M5 12h14M13 6l6 6-6 6"/>' };
+  const ik = n => `<svg class="ik" viewBox="0 0 24 24" aria-hidden="true">${IK[n]}</svg>`, dziurki = n => `<span class="dziurki" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<i${PC.los(i * 3 + n) > .55 ? ' class="d"' : ''}></i>`).join('')}</span>`;
+  let dymekT = 0; const dymek = (s, zle) => { let d = $('#dymek'); if (!d) { d = document.createElement('div'); d.id = 'dymek'; d.setAttribute('role', 'status'); document.body.append(d); } d.textContent = t(s); d.className = 'widac' + (zle ? ' zle' : ''); clearTimeout(dymekT); dymekT = setTimeout(() => { d.className = ''; }, 5200); };
+  let sprzataj = []; const po = f => sprzataj.push(f);
+  const idz = (e, bezHistorii) => { S.ekran = e; if ($('#dymek')) $('#dymek').className = ''; if (!bezHistorii && location.hash !== '#' + e) history.pushState({ e }, '', '#' + e); rysuj(); scrollTo(0, 0); const h = $('main h1'); if (h) h.focus({ preventScroll: true }); };
+  const rysuj = () => {
+    sprzataj.forEach(f => f()); sprzataj = []; document.documentElement.lang = U.lang; document.body.classList.toggle('kontrast', U.kontrast); if (!EKRANY[S.ekran] || (['sprawdz', 'wykonanie'].includes(S.ekran) && !S.karta)) S.ekran = 'start'; document.body.dataset.ekran = S.ekran;
+    const nav = [['zadania', 'Zadania|Tasks'], ['drukuj', 'Drukuj|Print'], ['czytaj', 'Czytaj kartę|Read a card'], ['historia', 'Historia|History']], tu = S.ekran === 'sprawdz' ? 'czytaj' : S.ekran;
+    app.innerHTML = `<a class="skok" href="#tresc">${t('Przejdź do treści|Skip to content')}</a><header><button class="logo" data-idz="start"><svg viewBox="0 0 32 32" aria-hidden="true">${PC.duszekSvg(0, 0, 32, false)}</svg><span>CappyPunchCode</span></button><nav aria-label="${t('Główne|Main')}">${nav.map(([e, n]) => `<button data-idz="${e}"${tu === e ? ' aria-current="page"' : ''}>${ik(e)}<span>${t(n)}</span></button>`).join('')}</nav><div class="narz"><button data-u="dzwiek" aria-pressed="${U.dzwiek}" aria-label="${t('Dźwięk|Sound')}" title="${t('Dźwięk|Sound')}">${ik(U.dzwiek ? 'glos' : 'cisza')}</button><button data-u="kontrast" aria-pressed="${U.kontrast}" aria-label="${t('Wysoki kontrast|High contrast')}" title="${t('Wysoki kontrast|High contrast')}">${ik('kontrast')}</button><button data-u="lang" lang="${U.lang === 'pl' ? 'en' : 'pl'}" aria-label="${U.lang === 'pl' ? 'Switch to English' : 'Przełącz na polski'}">${U.lang === 'pl' ? 'EN' : 'PL'}</button></div></header><main id="tresc" class="e-${S.ekran}"></main><footer>© 2026 <a href="https://cappysoft.pl/" target="_blank" rel="noopener">CappySoft.pl</a> <span>· ${t('licencja MIT|MIT licence')}</span></footer>`;
+    EKRANY[S.ekran]($('main'));
+  };
+  const h1 = s => `<h1 tabindex="-1">${t(s)}</h1>`;
+  app.addEventListener('click', e => {
+    const b = e.target.closest('button, a'); if (!b) return; if (b.classList.contains('skok')) { e.preventDefault(); $('main h1').focus(); return; }
+    if (e.detail) b.blur(); /* po kliknięciu myszą skróty (spacja, Enter) mają działać na planszę, a nie na przycisk */
+    if (b.dataset.idz) { DZ.klik(); if (b.dataset.zad) S.zad = S.zadania.find(z => z.id === b.dataset.zad) || S.zad; idz(b.dataset.idz); }
+    else if (b.dataset.u) { const k = b.dataset.u; U[k] = k === 'lang' ? (U.lang === 'pl' ? 'en' : 'pl') : !U[k]; zapisz(); const s = b.dataset.u; if (k === 'dzwiek') { b.innerHTML = ik(U.dzwiek ? 'glos' : 'cisza'); b.setAttribute('aria-pressed', U.dzwiek); DZ.klik(); } else if (k === 'kontrast') { document.body.classList.toggle('kontrast', U.kontrast); b.setAttribute('aria-pressed', U.kontrast); } else { rysuj(); $(`[data-u="${s}"]`).focus(); } }
+  });
+  addEventListener('popstate', () => { S.ekran = location.hash.slice(1) || 'start'; rysuj(); });
+
+  /* --- karta na ekranie: ta sama siatka na ekranie Sprawdź i Wykonanie --- */
+  const glebokosci = rows => { let g = 0; return rows.map(b => { const o = PC.dekoduj(b).op; if (o === 'END') g = Math.max(0, g - 1); const w = g; if (o === 'LOOP') g++; return Math.min(3, w); }); };
+  const BLEDY = { PARITY: 'Parzystość się nie zgadza. Sprawdź pola w tym wierszu.|Parity does not match. Check the fields in this row.', LOOP_UNCLOSED: 'POWTÓRZ nie ma swojego KONIEC.|REPEAT has no END.', END_WITHOUT_LOOP: 'KONIEC nie ma swojego POWTÓRZ.|END has no REPEAT.', LOOP_TOO_DEEP: 'Za dużo pętli w pętli (najwyżej 4).|Too many nested loops (4 at most).' };
+  const siatka = (karta, { edycja, foto, bledy = [] } = {}) => {
+    const kapi = karta.mode === 'kapi', gl = glebokosci(karta.rows), zle = new Set(bledy.map(b => b.row));
+    const pole = (y, k) => { const p = PC.bit(karta.rows[y], k), n = karta.confidence[y][k] < O.NIEPEWNE, kl = `pole${p ? ' p' : ''}${n ? ' niep' : ''}`; return edycja ? `<button role="gridcell" class="${kl}" data-p="${y},${k}" tabindex="${y || k ? -1 : 0}" aria-pressed="${!!p}" aria-label="${t('wiersz|row')} ${y + 1}, ${t('kolumna|column')} ${k + 1}${n ? ', ' + t('do sprawdzenia|please check') : ''}"><i></i></button>` : `<span class="${kl}"><i></i></span>`; };
+    return `<div class="karta ${karta.mode}${foto ? ' foto' : ''}" ${edycja ? `role="grid" aria-label="${t('Pola karty|Card fields')}"` : 'aria-hidden="true"'}><div class="kglowa"${edycja ? ' role="presentation"' : ''}><b></b>${(kapi ? '4218421P' : '12345678').split('').map((z, k) => `<b class="${kapi && (k === 3 || k === 7) ? 'gr' : ''}">${z}</b>`).join('')}</div>${foto ? '<canvas class="zdj" aria-hidden="true"></canvas>' : ''}${karta.rows.map((b, y) => `<div class="w${zle.has(y) ? ' zly' : ''}${b ? '' : ' pusty'}" data-w="${y}" ${edycja ? 'role="row"' : ''}><b class="nr"${edycja ? ' role="rowheader"' : ''}>${y + 1}</b>${[0, 1, 2, 3, 4, 5, 6, 7].map(k => pole(y, k)).join('')}<span class="opis g${gl[y]}">${zle.has(y) ? ik('blad') : ''}${kapi ? `<em>${OPSN(b)}</em>` : ''}</span></div>`).join('')}</div>`;
+  };
+
+  const EKRANY = {};
+  /* --- start --- */
+  EKRANY.start = m => {
+    m.innerHTML = `<section class="hero"><div>${h1('Program, który można wziąć do ręki|A program you can hold in your hand')}<p>${t('Zaczernij pola na karcie, pokaż ją kamerze i zobacz, co zrobi Kapi. Komputer wystarczy jeden na całą klasę.|Fill in the fields, show the card to the camera and see what Kapi does. One computer is enough for the whole class.')}</p></div><canvas id="tasma" role="img" aria-label="${t('Kapi idzie po taśmie z kart, a za nią powstaje tkanina|Kapi walks along a belt of cards while cloth is woven')}"></canvas></section>
+      <div class="kafle">${[['drukuj', 'Drukuj karty|Print cards', 'Puste, z przykładem albo z błędem do znalezienia.|Blank, with an example, or with a mistake to find.', 9], ['czytaj', 'Czytaj kartę|Read a card', 'Kamerą, ze zdjęcia albo klikając pola.|With a camera, from a photo, or by clicking.', 7], ['zadania', 'Zadania|Tasks', '8 dla Kapi i 4 na krosno, od łatwych do trudnych.|8 for Kapi and 4 for the loom, easy to hard.', 8]].map(([e, a, b, n]) => `<button class="kafel" data-idz="${e}">${dziurki(n)}${ik(e)}<strong>${t(a)}</strong><span>${t(b)}</span></button>`).join('')}</div>`;
+    tasma($('#tasma'));
+  };
+  const tasma = el => {
+    const W = 300, H = 112, sk = 3; el.width = W * sk; el.height = H * sk; const c = el.getContext('2d'), wz = PC.ZADANIA[11].wzor, rows = PC.ZADANIA.slice(0, 8).flatMap(z => z.wzor.filter(Boolean)); let zywe = true; po(() => { zywe = false; }); const stoi = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const f = (x, y, w, h, k) => { c.fillStyle = k; c.fillRect(Math.round(x * sk) / sk, y, w, h); };
+    const kl = n => {
+      if (!zywe || !el.isConnected) return; const T = stoi ? 4000 : n; c.setTransform(sk, 0, 0, sk, 0, 0); c.clearRect(0, 0, W, H); const p = T / 55, CW = 46, i0 = Math.floor(p / CW);
+      /* taśma z kart: każda ma jeden wiersz pól */
+      for (let i = -1; i < 8; i++) { const x = i * CW - p % CW, r = rows[((i0 + i) % rows.length + rows.length) % rows.length]; if (x > 208) continue; f(x + 1, 64, CW - 4, 30, '#0f1737'); f(x, 62, CW - 4, 30, '#f3e7c9'); f(x, 62, CW - 4, 2, '#fff8e4'); f(x, 90, CW - 4, 2, '#cdb98a'); for (let k = 0; k < 8; k++) for (let j = 0; j < 3; j++) { const b = j === 1 ? PC.bit(r, k) : PC.los(((i0 + i) % 40) * 24 + k * 3 + j) > .6; f(x + 4 + k * 4.4, 67 + j * 8, 3, 4, b ? '#231a2e' : '#dccba0'); } f(x + CW - 6, 66, 4, 2, '#c8412b'); f(x + CW - 6, 86, 4, 2, '#c8412b'); }
+      c.clearRect(208, 0, W, H);
+      /* wałek i tkanina */
+      f(204, 48, 88, 50, '#5f3a1e'); f(204, 48, 88, 4, '#a86e3c'); const kr = Math.floor(p / 5.75); for (let y = 0; y < 14; y++) for (let x = 0; x < 24; x++) { const b = PC.bit(wz[((kr + y) % 16 + 16) % 16], x % 8); f(212 + x * 3, 55 + y * 3, 3, 3, b ? '#cf3f2c' : '#f6ecd6'); if ((x + y) % 2) f(212 + x * 3, 55 + y * 3, 3, 1, 'rgba(20,10,40,.12)'); }
+      f(200, 46, 6, 58, '#8a5830'); f(290, 46, 6, 58, '#8a5830'); f(0, 96, 206, 4, '#5f3a1e'); f(0, 96, 206, 1, '#a86e3c'); [20, 90, 160].forEach(x => { f(x, 100, 6, 12, '#5f3a1e'); });
+      c.imageSmoothingEnabled = false; const k = stoi ? 0 : Math.floor(T / 95) % 4; c.drawImage(PC.duszek('E', 'idzie', k), 92, 6, 60, 60); if (!stoi) requestAnimationFrame(kl);
+    }; requestAnimationFrame(kl);
+  };
+
+  /* --- zadania --- */
+  EKRANY.zadania = m => {
+    const lista = mode => S.zadania.filter(z => z.mode === mode).map(z => { const ok = U.ukonczone.includes(z.id); return `<li class="zad${ok ? ' ok' : ''}"><canvas data-m="${z.id}" aria-hidden="true"></canvas><div><h3><span>${z.no}.</span> ${nazwa(z)}</h3><p>${opis(z)}</p>${ok ? `<p class="zrobione">${ik('ok')} ${t('Zrobione|Done')}</p>` : ''}<div class="rzad"><button class="gl" data-idz="czytaj" data-zad="${z.id}">${ik('czytaj')} ${t('Uruchom|Run')}<span class="sr">: ${nazwa(z)}</span></button><button data-idz="drukuj" data-zad="${z.id}">${ik('drukuj')} ${t('Drukuj|Print')}<span class="sr">: ${nazwa(z)}</span></button></div></div></li>`; }).join('');
+    m.innerHTML = `${h1('Zadania|Tasks')}<h2>${t('Kapi na planszy|Kapi on the board')}</h2><ul class="zadania">${lista('kapi')}</ul><h2>${t('Krosno|The loom')}</h2><ul class="zadania">${lista('loom')}</ul>
+      <section class="pliki"><h2>${t('Karty z tej lekcji|Cards from this lesson')} (${S.karty.length})</h2><p>${S.karty.length ? t('Znikną po zamknięciu strony. Zapisz je do pliku, jeśli mają zostać.|They disappear when you close the page. Save them to a file to keep them.') : t('Tu pojawią się karty, które uruchomisz.|Cards you run will appear here.')}</p>${S.karty.length ? `<ol class="kartoteka">${S.karty.map((k, i) => { const z = zadanie(k.mode, k.taskNo); return `<li><button data-karta="${i}">${t('Karta|Card')} ${i + 1}: ${z ? nazwa(z) : k.mode === 'kapi' ? 'Kapi' : t('Krosno|Loom')}</button></li>`; }).join('')}</ol>` : ''}<div class="rzad"><button id="eksport">${ik('zapis')} ${t('Zapisz plik z kartami i zadaniami|Save a file with cards and tasks')}</button><button id="import">${ik('otworz')} ${t('Otwórz plik|Open a file')}</button><input type="file" id="plik" accept=".json,application/json" hidden></div></section>`;
+    $$('[data-m]', m).forEach(c => { const z = S.zadania.find(q => q.id === c.dataset.m); if (z.mode === 'kapi') PC.miniaturaPlanszy(c, z); else PC.tkanina(c, z.goal.rows, { ...z.loom, repeatX: 2, repeatY: 1 }, 14); });
+    $$('[data-karta]', m).forEach(b => { b.onclick = () => { S.karta = PC.czytajKarte(S.karty[+b.dataset.karta]); S.foto = null; S.zad = zadanie(S.karta.mode, S.karta.taskNo) || S.zadania.find(z => z.mode === S.karta.mode); idz('sprawdz'); }; });
+    $('#eksport').onclick = () => { const czyste = S.zadania.map(({ opis: _o, wzor: _w, blad: _b, ...z }) => z), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ version: 1, cards: S.karty, tasks: czyste }, null, 1)], { type: 'application/json' })); a.download = t('karty|cards') + '.cappypunch.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
+    const pl = $('#plik'); $('#import').onclick = () => pl.click(); pl.onchange = async () => { const f = pl.files[0]; if (!f) return; if (f.size > 3e6) return dymek('Ten plik jest za duży.|This file is too big.', 1); const d = PC.czytajPlik(await f.text()); if (d.blad) return dymek('To nie jest plik CappyPunchCode.|This is not a CappyPunchCode file.', 1); let n = 0; d.tasks.forEach(z => { if (S.zadania.some(q => q.id === z.id)) return; if (!z.no || zadanie(z.mode, z.no)) { z.no = 0; for (let i = 1; i < 32 && !z.no; i++) if (!zadanie(z.mode, i)) z.no = i; } if (z.no) { S.zadania.push(z); n++; } }); S.karty.push(...d.cards); rysuj(); dymek(`Wczytane karty: ${d.cards.length}, nowe zadania: ${n}${d.pominiete ? ', pominięte wpisy: ' + d.pominiete : ''}.|Cards loaded: ${d.cards.length}, new tasks: ${n}${d.pominiete ? ', entries skipped: ' + d.pominiete : ''}.`); };
+  };
+
+  const wyborZadania = (id, mode) => `<select id="${id}">${['kapi', 'loom'].filter(q => !mode || q === mode).map(q => `<optgroup label="${q === 'kapi' ? 'Kapi' : t('Krosno|Loom')}">${S.zadania.filter(z => z.mode === q).map(z => `<option value="${z.id}"${z === S.zad ? ' selected' : ''}>${z.no}. ${nazwa(z)}</option>`).join('')}${mode ? '' : `<option value="wolna-${q}"${S.druk.wolna === q ? ' selected' : ''}>${t('Karta bez zadania|Card without a task')}</option>`}</optgroup>`).join('')}</select>`;
+
+  /* --- druk --- */
+  EKRANY.drukuj = m => {
+    const D = S.druk; m.innerHTML = `${h1('Drukuj karty|Print cards')}<div class="dwa druk"><form class="panel"><label for="dz">${t('Zadanie|Task')}</label>${wyborZadania('dz')}<fieldset><legend>${t('Co wydrukować|What to print')}</legend><div id="rodz"></div></fieldset><div class="para"><label for="ile">${t('Liczba kart|Number of cards')}</label><input id="ile" type="number" min="1" max="40" value="${D.ile}"></div><label class="ptak"><input type="checkbox" id="kolor"${D.kolor ? ' checked' : ''}> ${t('Kolorowy nagłówek|Colour header')}</label><button class="gl duzy" id="drukuj" type="button">${ik('drukuj')} ${t('Drukuj|Print')}</button><p class="uwaga">${t('W oknie druku wybierz A4 i skalę 100% (ujdzie też 95%).|In the print window choose A4 and 100% scale (95% is fine too).')}</p></form><div class="podglad" tabindex="0" role="region" aria-label="${t('Podgląd strony|Page preview')}"></div></div>`;
+    const stan = () => ({ mode: D.wolna || S.zad.mode, task: D.wolna ? null : S.zad });
+    const strona = nr => { const { mode, task } = stan(), W = task && task.wzor, en = U.lang === 'en', rows = !W ? null : D.co === 'przyklad' ? W : D.co === 'blad' ? task.blad : D.co === 'przeklamana' ? PC.przeklam(W) : null, dop = { blad: 'W tym programie jest pomyłka. Znajdź ją i popraw.|There is a mistake in this program. Find it and fix it.', przeklamana: 'Jedno pole jest złe. Pomoże kolumna P.|One field is wrong. Column P will help.' }[D.co]; return D.co === 'jezyk' ? PC.arkuszJezyka(en, D.kolor) : PC.arkuszKarty({ mode, task, rows, nr, en, kolor: D.kolor, dopisek: rows && (mode === 'kapi' ? dop : D.co === 'blad' ? 'Jedno pole wzoru jest złe. Znajdź je.|One field of the pattern is wrong. Find it.' : '') }); };
+    const odswiez = () => { const { mode, task } = stan(), op = [['pusta', 'Pusta karta|Blank card']]; if (task && task.wzor) { op.push(['przyklad', 'Gotowy program (przykład)|Finished program (example)'], ['blad', 'Karta z pomyłką w programie|Card with a mistake in the program']); if (mode === 'kapi') op.push(['przeklamana', 'Karta z przekłamanym polem (parzystość)|Card with a flipped field (parity)']); } op.push(['jezyk', 'Ściąga z językiem Kapi|Kapi language sheet']); if (!op.some(o => o[0] === D.co)) D.co = 'pusta'; $('#rodz').innerHTML = op.map(([k, n]) => `<label class="ptak"><input type="radio" name="co" value="${k}"${D.co === k ? ' checked' : ''}> ${t(n)}</label>`).join(''); podglad(); };
+    const podglad = () => { $('.podglad').innerHTML = strona(1); };
+    $('#dz').onchange = e => { const v = e.target.value; if (v.startsWith('wolna-')) D.wolna = v.slice(6); else { D.wolna = null; S.zad = S.zadania.find(z => z.id === v); } odswiez(); };
+    $('#rodz').onchange = e => { D.co = e.target.value; podglad(); }; $('#kolor').onchange = e => { D.kolor = e.target.checked; podglad(); };
+    const ile = () => { D.ile = Math.min(40, Math.max(1, Math.round(+$('#ile').value) || 1)); return D.ile; }; $('#ile').onchange = e => { e.target.value = ile(); };
+    const przygotuj = () => { $('#druk').innerHTML = Array.from({ length: ile() }, (_, i) => `<div class="kartka">${strona(i + 1)}</div>`).join(''); }, czysc = () => { $('#druk').innerHTML = ''; };
+    $('form', m).onsubmit = e => { e.preventDefault(); $('#drukuj').click(); }; $('#drukuj').onclick = () => window.print(); addEventListener('beforeprint', przygotuj); addEventListener('afterprint', czysc); po(() => { removeEventListener('beforeprint', przygotuj); removeEventListener('afterprint', czysc); czysc(); }); odswiez();
+  };
+
+  /* --- odczyt --- */
+  const przyjmij = (q, zrodlo, D, w, h, sk) => { /* D: kolorowy obraz w × h, sk: ile razy większy od obrazu, na którym znaleziono kartę */
+    const f = (x, y) => { const [a, b] = q.f(x, y); return [a * sk, b * sk]; }, znane = zadanie(q.karta.mode, q.karta.taskNo); S.karta = { mode: q.karta.mode, taskNo: q.karta.taskNo, rows: q.karta.rows, confidence: q.karta.confidence, source: zrodlo };
+    S.nieznane = !znane && q.karta.taskNo > 0; S.zad = znane || (S.zad.mode === S.karta.mode ? S.zad : S.zadania.find(z => z.mode === S.karta.mode)); S.foto = { obraz: O.wyprostuj(D, w, h, f), szary: O.szary(D), w, h, f };
+  };
+  const zeZdjecia = async plik => {
+    let b; try { b = await createImageBitmap(plik, { imageOrientation: 'from-image' }); } catch (e) { return dymek('Nie da się otworzyć tego pliku. Wczytaj zdjęcie JPG albo PNG.|This file cannot be opened. Load a JPG or PNG photo.', 1); }
+    const c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true }), obraz = bok => { const s = Math.min(1, bok / Math.min(b.width, b.height)); c.width = Math.round(b.width * s); c.height = Math.round(b.height * s); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingQuality = 'high'; x.drawImage(b, 0, 0, c.width, c.height); return x.getImageData(0, 0, c.width, c.height); };
+    let wsk = ''; for (const bok of [640, 1000, 1500]) { const d = obraz(bok), q = O.czytaj(O.szary(d.data), d.width, d.height, U.prog); if (q.karta) { przyjmij(q, 'photo', d.data, d.width, d.height, 1); b.close(); DZ.karta(); idz('sprawdz'); return true; } wsk = wsk || q.wskazowka; }
+    b.close(); dymek(wsk === 'ciemno' ? 'Zdjęcie jest za ciemne. Zrób je przy lepszym świetle.|The photo is too dark. Take it in better light.' : 'Nie widać całej karty. Na zdjęciu muszą być wszystkie cztery czarne kwadraty z rogów.|The whole card is not visible. All four black corner squares must be in the photo.', 1); return false;
+  };
+  const WSK = { pokaz: 'Pokaż kartę kamerze|Show the card to the camera', cala: 'Pokaż całą kartę, z czterema czarnymi rogami|Show the whole card with its four black corners', blizej: 'Bliżej|Closer', ciemno: 'Zbyt ciemno|Too dark', trzymaj: 'Trzymaj nieruchomo|Hold still', mam: 'Mam!|Got it!' };
+  EKRANY.czytaj = m => {
+    m.innerHTML = `${h1('Czytaj kartę|Read a card')}<div class="dwa czyt"><div class="kadr"><video playsinline muted aria-label="${t('Obraz z kamery|Camera picture')}"></video><canvas></canvas><div class="brak"><svg viewBox="0 0 32 32" aria-hidden="true">${PC.duszekSvg(0, 0, 32, false)}</svg><p>${t('Włączam kamerę…|Starting the camera…')}</p></div><p class="wsk" role="status"></p></div><div class="panel"><label for="cz">${t('Zadanie|Task')}</label>${wyborZadania('cz', null).replace(/<option value="wolna[^/]*\/option>/g, '')}<p class="uwaga">${t('Numer zadania z karty ma pierwszeństwo.|The task number on the card takes priority.')}</p><button class="gl" id="zdj">${ik('foto')} ${t('Wczytaj zdjęcie|Load a photo')}</button><input type="file" id="zdjp" accept="image/*" hidden><button id="recz">${ik('reka')} ${t('Wpisz ręcznie|Enter by hand')}</button><div id="kamery" hidden><label for="kam">${t('Kamera|Camera')}</label><select id="kam"></select></div><label class="ptak"><input type="checkbox" id="lustro"${U.lustro ? ' checked' : ''}> ${t('Podgląd jak w lustrze|Mirror the preview')}</label><p class="uwaga">${t('Obraz z kamery zostaje w pamięci tego komputera. Nie jest zapisywany ani wysyłany.|The camera picture stays in this computer’s memory. It is not saved or sent.')}</p></div></div>`;
+    const v = $('video', m), nad = $('.kadr canvas', m), wsk = $('.wsk', m), kadr = $('.kadr', m), brak = $('.brak', m); let st = null, zywe = true, timer = 0; const lustro = () => kadr.classList.toggle('lustro', U.lustro); lustro();
+    const stop = () => { clearTimeout(timer); if (st) st.getTracks().forEach(x => x.stop()); st = null; }; po(() => { zywe = false; stop(); });
+    $('#cz').onchange = e => { S.zad = S.zadania.find(z => z.id === e.target.value); }; $('#lustro').onchange = e => { U.lustro = e.target.checked; zapisz(); lustro(); };
+    $('#recz').onclick = () => { S.karta = PC.pustaKarta(S.zad.mode, S.zad.no); S.foto = null; S.nieznane = false; idz('sprawdz'); };
+    const p = $('#zdjp'); $('#zdj').onclick = () => p.click(); p.onchange = () => { if (p.files[0]) zeZdjecia(p.files[0]); p.value = ''; };
+    kadr.ondragover = e => e.preventDefault(); kadr.ondrop = e => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) zeZdjecia(f); };
+    const niema = s => { brak.hidden = false; $('p', brak).textContent = t(s); wsk.textContent = ''; };
+    const duzy = document.createElement('canvas'), dx = duzy.getContext('2d', { willReadFrequently: true }), maly = document.createElement('canvas'), mx = maly.getContext('2d', { willReadFrequently: true });
+    const start = async () => {
+      stop(); if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return niema('Tu kamera nie działa: potrzebuje strony z https. Wczytaj zdjęcie karty albo wpisz ją ręcznie.|The camera needs an https page. Load a photo of the card or enter it by hand.');
+      try { st = await navigator.mediaDevices.getUserMedia({ audio: false, video: { width: { ideal: 1280 }, height: { ideal: 960 }, ...(U.kamera ? { deviceId: { ideal: U.kamera } } : { facingMode: { ideal: 'environment' } }) } }); } catch (e) { if (zywe) niema(e.name === 'NotAllowedError' ? 'Kamera jest zablokowana. Zezwól na nią w pasku adresu albo wczytaj zdjęcie.|The camera is blocked. Allow it in the address bar or load a photo.' : 'Nie znaleziono kamery. Wczytaj zdjęcie karty albo wpisz ją ręcznie.|No camera found. Load a photo of the card or enter it by hand.'); return; }
+      if (!zywe) return stop(); v.srcObject = st; try { await v.play(); } catch (e) { /* przerwane przejściem dalej */ } brak.hidden = true; const L = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'videoinput'), akt = st && st.getVideoTracks()[0] && st.getVideoTracks()[0].getSettings().deviceId; if (!zywe) return; $('#kamery').hidden = L.length < 2; $('#kam').innerHTML = L.map((d, i) => `<option value="${esc(d.deviceId)}"${d.deviceId === akt ? ' selected' : ''}>${esc(d.label || t('Kamera|Camera') + ' ' + (i + 1))}</option>`).join('');
+      const stab = O.stabilizator(3); let ost = '';
+      const petla = () => {
+        if (!zywe || !st) return; const t0 = performance.now(), W = v.videoWidth, H = v.videoHeight; if (W && H) {
+          duzy.width = W; duzy.height = H; dx.drawImage(v, 0, 0); const sk = Math.max(1, Math.min(W / 640, H / 480)); maly.width = Math.round(W / sk); maly.height = Math.round(H / sk); mx.drawImage(duzy, 0, 0, maly.width, maly.height);
+          const q = O.czytaj(O.szary(mx.getImageData(0, 0, maly.width, maly.height).data), maly.width, maly.height, U.prog), f = stab(q.karta), w = q.karta ? (f >= 1 ? 'mam' : q.wskazowka || 'trzymaj') : q.wskazowka; ramka(nad, W, H, q.rogi && q.rogi.map(([a, b]) => [a * sk, b * sk]), f); if (w !== ost) { ost = w; wsk.textContent = t(WSK[w]); wsk.dataset.w = w; }
+          if (f >= 1) { przyjmij(q, 'camera', dx.getImageData(0, 0, W, H).data, W, H, sk); v.pause(); DZ.karta(); kadr.classList.add('mam'); stop(); timer = setTimeout(() => { if (zywe) idz('sprawdz'); }, 550); return; }
+        } timer = setTimeout(petla, Math.max(20, 100 - (performance.now() - t0)));
+      }; petla();
+    }; $('#kam').onchange = e => { U.kamera = e.target.value; zapisz(); start(); }; start();
+  };
+  /* celownik w proporcjach karty, a po znalezieniu karty ramka na jej rogach */
+  const ramka = (el, W, H, r, f) => { if (el.width !== W || el.height !== H) { el.width = W; el.height = H; } const c = el.getContext('2d'), g = Math.max(3, W / 220); c.clearRect(0, 0, W, H); c.lineJoin = c.lineCap = 'round'; if (!r) { const h = H * .86, w = Math.min(W * .9, h * 186 / 228), x = (W - w) / 2, y = (H - h) / 2, d = w * .14; c.strokeStyle = '#fff'; c.lineWidth = g; c.beginPath(); [[x, y, 1, 1], [x + w, y, -1, 1], [x + w, y + h, -1, -1], [x, y + h, 1, -1]].forEach(([a, b, i, j]) => { c.moveTo(a + i * d, b); c.lineTo(a, b); c.lineTo(a, b + j * d); }); c.stroke(); return; } c.fillStyle = 'rgba(243,181,47,.16)'; c.strokeStyle = '#f3b52f'; c.lineWidth = g * 1.6; c.beginPath(); r.forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.closePath(); c.fill(); c.stroke(); r.forEach((p, i) => { c.beginPath(); c.arc(p[0], p[1], g * 3, 0, 7); c.fillStyle = i < Math.round(f * 4) ? '#f3b52f' : '#fff'; c.fill(); }); };
+
+  /* --- sprawdź --- */
+  EKRANY.sprawdz = m => {
+    const K = S.karta; m.innerHTML = `${h1('Sprawdź kartę|Check the card')}<div class="dwa spr"><div id="mk"></div><div class="panel"><div id="wynik" aria-live="polite"></div><button class="gl duzy" id="uruchom">${ik('graj')} ${t('Uruchom|Run')}</button><button data-idz="czytaj">${ik('czytaj')} ${t('Czytaj ponownie|Read again')}</button><label for="sz">${t('Zadanie|Task')}</label>${wyborZadania('sz').replace(/<option value="wolna[^/]*\/option>/g, '')}${S.foto ? `<label class="ptak"><input type="checkbox" id="zf" checked> ${t('Pokaż zdjęcie|Show the photo')}</label><label for="prog">${t('Czułość na jasny ołówek|Sensitivity to light pencil')}</label><input type="range" id="prog" min="-3" max="3" value="${Math.round(-U.prog / .05)}">` : ''}<p class="uwaga">${t('Kliknij pole, żeby je zmienić. Z klawiatury: strzałki i spacja.|Click a field to change it. On the keyboard: arrows and space.')}</p></div></div>`;
+    let foto = !!S.foto; const bledy = () => K.mode === 'kapi' ? PC.parser(K.rows).errors : [];
+    const rysujKarte = fokus => { const B = bledy(); $('#mk').innerHTML = siatka(K, { edycja: true, foto, bledy: B }); if (foto) { const c = $('.zdj'), o = S.foto.obraz; c.width = o.w; c.height = o.h; c.getContext('2d').putImageData(new ImageData(o.d, o.w, o.h), 0, 0); } if (fokus) { $$('[data-p]').forEach(b => { b.tabIndex = -1; }); const b = $(`[data-p="${fokus}"]`); b.tabIndex = 0; b.focus({ preventScroll: true }); } stan(B); };
+    const stan = B => { const n = K.confidence.flat().filter(x => x < O.NIEPEWNE).length, u = PC.uzyte(K.rows); let s = ''; if (S.nieznane) s += `<p class="info">${t('Na karcie jest numer zadania, którego tu nie ma. Wybierz zadanie z listy.|The card has a task number that is not here. Choose a task from the list.')}</p>`; if (B.length) s += `<h2 class="zle">${ik('blad')} ${t('Program jeszcze nie ruszy|The program cannot start yet')}</h2><ul class="bledy">${B.map(b => `<li><b>${t('Wiersz|Row')} ${b.row + 1}.</b> ${t(BLEDY[b.code])}</li>`).join('')}</ul>`; else if (!u) s += `<h2>${t('Karta jest pusta|The card is empty')}</h2><p>${t('Zaznacz pola, które mają być czarne.|Mark the fields that should be black.')}</p>`; else s += `<h2 class="dobrze">${ik('ok')} ${K.mode === 'kapi' ? t('Parzystość się zgadza|Parity matches') : t('Wzór odczytany|Pattern read')}</h2>`; if (n) s += `<p class="info">${t('Pulsujące pola są niepewne. Porównaj je z kartą.|The pulsing fields are uncertain. Compare them with the card.')} (${n})</p>`; $('#wynik').innerHTML = s; $('#uruchom').disabled = B.length > 0 || !u; };
+    $('#mk').onclick = e => { const b = e.target.closest('[data-p]'); if (!b) return; const [y, k] = b.dataset.p.split(',').map(Number); K.rows[y] ^= 128 >> k; K.confidence[y][k] = 1; DZ.klik(); rysujKarte(e.detail ? null : b.dataset.p); };
+    $('#mk').onkeydown = e => { const b = e.target.closest('[data-p]'), d = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key]; if (!b || !d) return; e.preventDefault(); const [y, k] = b.dataset.p.split(',').map(Number), n = $(`[data-p="${Math.min(15, Math.max(0, y + d[0]))},${Math.min(7, Math.max(0, k + d[1]))}"]`); b.tabIndex = -1; n.tabIndex = 0; n.focus(); };
+    $('#sz').onchange = e => { S.zad = S.zadania.find(z => z.id === e.target.value); S.nieznane = false; K.taskNo = S.zad.no; if (K.mode !== S.zad.mode) { K.mode = S.zad.mode; rysujKarte(); } else stan(bledy()); };
+    if (S.foto) { $('#zf').onchange = e => { foto = e.target.checked; rysujKarte(); }; $('#prog').oninput = e => { U.prog = -e.target.value * .05; zapisz(); const q = O.probkuj(S.foto.szary, S.foto.w, S.foto.h, S.foto.f, U.prog); K.rows = q.rows; K.confidence = q.confidence; rysujKarte(); }; }
+    $('#uruchom').onclick = () => { K.taskNo = S.zad.no; const k = JSON.stringify(PC.czytajKarte(K)); if (!S.karty.some(x => JSON.stringify(x) === k)) S.karty.push(JSON.parse(k)); if (S.karty.length > 200) S.karty.shift(); idz('wykonanie'); }; rysujKarte();
+  };
+
+  /* --- wykonanie i wynik --- */
+  const PREDK = [.5, 1, 2, 4];
+  EKRANY.wykonanie = m => {
+    const K = S.karta, z = S.zad, kapi = K.mode === 'kapi', program = kapi && PC.parser(K.rows); if (kapi && program.errors.length) { S.ekran = 'sprawdz'; document.body.dataset.ekran = 'sprawdz'; m.className = 'e-sprawdz'; return EKRANY.sprawdz(m); }
+    m.innerHTML = `<h1 tabindex="-1">${z.no}. ${nazwa(z)} <small>${opis(z)}</small></h1><div class="wyk ${K.mode}"><div class="lewa">${siatka(K)}</div><div class="prawa"><div class="scena"><canvas id="pl" role="img" aria-label="${kapi ? t('Plansza z Kapi|The board with Kapi') : t('Krosno z tkaniną|The loom with the cloth')}"></canvas>${kapi ? '' : `<div class="sploty"><figure><canvas id="moj"></canvas><figcaption>${t('Twoja karta|Your card')}</figcaption></figure><figure><canvas id="cel"></canvas><figcaption>${t('Cel|Goal')}</figcaption></figure></div>`}</div>
+      <div class="ster" role="toolbar" aria-label="${t('Sterowanie|Controls')}"><button id="b-krok" title="${t('Spacja|Space')}">${ik('krok')}<span>${t('Krok|Step')}</span></button><button id="b-graj" class="gl" title="Enter"></button><button id="b-od" title="R">${ik('wroc')}<span>${t('Od nowa|Restart')}</span></button><span class="tempo"><button id="b-wol" aria-label="${t('Wolniej|Slower')}" title="←">${ik('wolno')}</button><output id="tempo"></output><button id="b-szy" aria-label="${t('Szybciej|Faster')}" title="→">${ik('szybko')}</button></span></div><div id="kom" role="status" aria-live="polite"></div></div></div>`;
+    const el = $('#pl'), P = kapi ? PC.plansza(el, z) : PC.krosno(el, K.rows, z.loom); po(() => P.zamknij()); let M = kapi ? PC.maszyna(program, z) : null, gra = false, zajete = false, koniec = false, bieg = 0; po(() => { bieg++; });
+    const kom = s => { $('#kom').innerHTML = s; }, zazn = (y, kl) => { $$('.w.akt').forEach(w => w.classList.remove('akt', 'upadek')); const w = $(`.w[data-w="${y}"]`); if (w) { w.classList.add('akt'); if (kl) w.classList.add(kl); } };
+    const przyc = () => { $('#b-graj').innerHTML = gra ? ik('pauza') + `<span>${t('Pauza|Pause')}</span>` : ik('graj') + `<span>${t('Start|Start')}</span>`; $('#b-graj').disabled = $('#b-krok').disabled = koniec; $('#tempo').textContent = '×' + (U.lang === 'pl' ? String(U.predkosc).replace('.', ',') : U.predkosc); };
+    const pasek = () => { if (kapi) { const s = M.stan(), n = z.board.items.length; kom(`<p class="licz">${n ? `<b>${s.collected}/${n}</b> ${t('zebrane|collected')} · ` : ''}<b>${s.steps}</b> ${t('kroków|steps')}${s.loopStack.length ? ` · ${t('zostało powtórzeń|repeats left')}: <b>${s.loopStack.map(p => p.left).join(' / ')}</b>` : ''}</p>`); } else { const g = P.gotowe(); kom(`<p class="licz"><b>${Math.min(16, g)}/16</b> ${t('rzędów z karty|rows from the card')}</p>`); PC.splot($('#moj'), K.rows, [], g < P.ny ? g % 16 : -1); } };
+    const wynik = (ok, tytul, tresc) => {
+      koniec = true; gra = false; przyc(); $('.wyk').classList.add('koniec'); P.nastroj(ok ? 'radosc' : 'smutny'); if (ok) { DZ.brawo(); if (!U.ukonczone.includes(z.id)) { U.ukonczone.push(z.id); zapisz(); } } else DZ.ojej(); const i = S.zadania.indexOf(z), nast = S.zadania[i + 1];
+      kom(`<div class="wynik ${ok ? 'ok' : 'nie'}"><h2>${ik(ok ? 'ok' : 'blad')} ${tytul}</h2><p>${tresc}</p><div class="rzad"><button class="gl" data-idz="czytaj">${t('Następna para|Next pair')}</button>${ok && nast ? `<button data-idz="czytaj" data-zad="${nast.id}">${t('Następne zadanie|Next task')}</button>` : ''}<button data-idz="sprawdz">${t('Popraw kartę|Edit the card')}</button><button id="jeszcze">${t('Od nowa|Restart')}</button>${kapi ? '' : `<button id="png">${t('Zapisz PNG|Save PNG')}</button>`}</div></div>`); $('#jeszcze').onclick = odNowa; const w = $('.wynik'); if (w.scrollIntoView && innerWidth < 1000) w.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      if (!kapi) $('#png').onclick = () => { const c = PC.tkanina(document.createElement('canvas'), K.rows, z.loom, 24); c.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = t('tkanina|cloth') + '.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }); };
+    };
+    const wiersze = PC.uzyte(K.rows), ileW = () => `${t('Wiersze karty|Card rows')}: ${wiersze}, ${t('kroki|steps')}: ${M.stan().steps}.`;
+    const ocen = row => { const s = M.stan(), w = `${t('Wiersz|Row')} ${row + 1}`; if (s.status === 'hitWall') { zazn(row, 'upadek'); return wynik(false, t('Kapi nie może tam wejść|Kapi cannot go there'), `${w}: ${esc(OPSN(K.rows[row]))}. ${t('Popraw ten wiersz albo któryś przed nim.|Fix this row or one before it.')}`); } if (s.status === 'tooManySteps') { zazn(row, 'upadek'); return wynik(false, t('Stop po 500 krokach|Stopped after 500 steps'), t('Program jest za długi. Sprawdź liczby przy POWTÓRZ.|The program is too long. Check the REPEAT numbers.')); } if (PC.cel(z, s)) return wynik(true, t('Udało się!|Well done!'), ileW() + (z.maxRows && wiersze > z.maxRows ? ' ' + t(`Da się krócej: wystarczy ${z.maxRows} (z pętlą albo większym n).|It can be shorter: ${z.maxRows} is enough (use a loop or a bigger n).`) : '')); return wynik(false, t('Jeszcze nie|Not yet'), (z.goal.kind === 'reach' ? t('Program się skończył, a Kapi nie stoi w źródle.|The program ended, but Kapi is not in the spring.') : t(`Zebrane: ${s.collected} z ${z.board.items.length}.|Collected: ${s.collected} of ${z.board.items.length}.`)) + ' ' + ileW()); };
+    const krok = async () => {
+      if (zajete || koniec) return; const ten = bieg; zajete = true;
+      if (kapi) { const { row, ev, stan } = M.krok(); if (row >= 0) { zazn(row); pasek(); } for (const e of ev) { const v = U.predkosc; if (e.t === 'move') DZ.krok(); if (e.t === 'turn') DZ.obrot(); if (e.t === 'bump') DZ.bum(); if (e.t === 'take' && e.i >= 0) setTimeout(() => ten === bieg && DZ.wez(), 280 / v); await P.zdarzenie(e, v); if (ten !== bieg) return; if (e.t === 'take' && e.i < 0) kom(`<p class="licz">${t('Tu nie ma nic do zebrania.|There is nothing to take here.')}</p>`); } if (!ev.length) await new Promise(r => setTimeout(r, 200 / U.predkosc)); if (ten !== bieg) return; zajete = false; if (stan.status !== 'running') return ocen(row); }
+      else { const g = P.gotowe(); zazn(g % 16); DZ.stuk(); await P.rzad(g < 16 ? U.predkosc : Math.max(6, U.predkosc * 3)); if (ten !== bieg) return; zajete = false; pasek(); if (P.gotowe() >= P.ny) { const R = PC.roznice(K.rows, z.goal.rows); zazn(-1); PC.splot($('#moj'), K.rows, R); return R.length ? wynik(false, t('Wzór trochę inny|A slightly different pattern'), t(`Pola do poprawy: ${R.length}, zaznaczone czerwoną ramką. Wiersze: ${[...new Set(R.map(r => r[0] + 1))].join(', ')}.|Fields to fix: ${R.length}, marked with a red frame. Rows: ${[...new Set(R.map(r => r[0] + 1))].join(', ')}.`)) : wynik(true, t('Udało się!|Well done!'), t('Tkanina jest taka sama jak wzór.|The cloth matches the pattern.')); } }
+      if (gra) krok();
+    };
+    const graj = () => { if (koniec) return; gra = !gra; przyc(); if (gra) krok(); }, odNowa = () => { bieg++; gra = zajete = koniec = false; $('.wyk').classList.remove('koniec'); P.reset(); if (kapi) M = PC.maszyna(program, z); zazn(-1); przyc(); pasek(); }, tempo = d => { U.predkosc = PREDK[Math.min(3, Math.max(0, PREDK.indexOf(U.predkosc) + d))]; zapisz(); przyc(); };
+    $('#b-krok').onclick = () => { gra = false; przyc(); krok(); }; $('#b-graj').onclick = graj; $('#b-od').onclick = odNowa; $('#b-wol').onclick = () => tempo(-1); $('#b-szy').onclick = () => tempo(1);
+    const klaw = e => { if (e.ctrlKey || e.altKey || e.metaKey || e.target.closest('select, input')) return; const naB = e.target.closest('button, a'); if (e.key === ' ' && !naB) { e.preventDefault(); if (!e.repeat) $('#b-krok').click(); } else if (e.key === 'Enter' && !naB) { e.preventDefault(); if (!e.repeat) graj(); } else if (e.key === 'ArrowLeft') tempo(-1); else if (e.key === 'ArrowRight') tempo(1); else if (e.key.toLowerCase() === 'r') odNowa(); }; addEventListener('keydown', klaw); po(() => removeEventListener('keydown', klaw));
+    if (!kapi) PC.splot($('#cel'), z.goal.rows); przyc(); pasek(); if (!wiersze) idz('sprawdz');
+  };
+
+  /* --- historia --- */
+  EKRANY.historia = m => {
+    const n = PC.HISTORIA.length, i = S.plansza = Math.min(n - 1, Math.max(0, S.plansza)), H = PC.HISTORIA[i];
+    m.innerHTML = `<article class="hist"><div class="hobraz">${H.o()}</div><div><p class="rok">${H.r}</p>${h1(H.t)}${H.p.map(p => `<p>${t(p)}</p>`).join('')}</div></article><div class="hnav"><button id="hw"${i ? '' : ' disabled'}>${t('Wstecz|Back')}</button><span aria-label="${t('Plansza|Slide')} ${i + 1} ${t('z|of')} ${n}">${i + 1} / ${n}</span>${i < n - 1 ? `<button class="gl" id="hd">${t('Dalej|Next')} ${ik('dalej')}</button>` : `<button class="gl" data-idz="zadania">${t('Do zadań|To the tasks')} ${ik('dalej')}</button>`}</div>`;
+    const id = d => { const q = S.plansza + d; if (q < 0 || q >= n) return; S.plansza = q; rysuj(); $('main h1').focus({ preventScroll: true }); }; $('#hw').onclick = () => id(-1); if ($('#hd')) $('#hd').onclick = () => id(1);
+    const k = e => { if (e.key === 'ArrowRight') id(1); if (e.key === 'ArrowLeft') id(-1); }; addEventListener('keydown', k); po(() => removeEventListener('keydown', k));
+  };
+
+  addEventListener('keydown', e => { if (e.key === 'Escape' && S.ekran !== 'start') idz('start'); });
+  PC.S = S; PC.U = U; PC.idz = idz; const h = location.hash.slice(1); if (EKRANY[h]) S.ekran = h; rysuj();
+})();
+</script></body></html>
