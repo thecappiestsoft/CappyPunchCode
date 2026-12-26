@@ -71,4 +71,4 @@ Homografia i próbkowanie obrazu pochodzą z [CappyScanCheck](https://github.com
 
 Print the cards, let pupils fill in the fields, show a card to the camera and watch the program run: Kapi the capybara walks on a board, or a loom weaves the pattern. It works offline, with no account, in Polish and English. Camera pictures never leave the computer.
 
-© 2026 [CappySoft.pl](https://cappysoft.pl/) · Licencja MIT
+© 2026 [CappySoft.pl](https://cappysoft.pl/) · Licencja MIT. Czcionka Roboto (`fonts/`): Copyright 2011 Google Inc., licencja Apache 2.0, wybrane znaki.

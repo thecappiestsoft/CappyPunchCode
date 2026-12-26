@@ -8,7 +8,7 @@
   const tx = (x, y, r, s, o = '') => `<text x="${x}" y="${y}" font-size="${r}" ${o}>${esc(s)}</text>`;
   const kol = (x, y, r, pelne) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${pelne ? '#000' : '#fff'}" stroke="#000" stroke-width="${r > 2 ? .3 : .2}"/>`;
   const B = 'font-weight="700"', SR = 'text-anchor="middle"', PR = 'text-anchor="end"';
-  const arkusz = (en, tytul, s) => `<svg class="a4" xmlns="http://www.w3.org/2000/svg" lang="${en ? 'en' : 'pl'}" role="img" aria-label="${esc(tytul)}" width="210mm" height="297mm" viewBox="0 0 210 297" font-family="Arial,Helvetica,sans-serif" fill="#000"><rect width="210" height="297" fill="#fff"/>${s}</svg>`;
+  const arkusz = (en, tytul, s) => `<svg class="a4" xmlns="http://www.w3.org/2000/svg" lang="${en ? 'en' : 'pl'}" role="img" aria-label="${esc(tytul)}" width="210mm" height="297mm" viewBox="0 0 210 297" font-family="Roboto,Arial,Helvetica,sans-serif" fill="#000"><rect width="210" height="297" fill="#fff"/>${s}</svg>`;
 
   const plan = (t, x, y, b, kolor) => {
     const q = b / 8; let o = `<rect x="${x}" y="${y}" width="${b}" height="${b}" fill="#fff" stroke="#000" stroke-width=".35"/>`;
