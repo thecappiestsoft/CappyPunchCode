@@ -1,5 +1,7 @@
 # CappyPunchCode – program na karcie z papieru
 
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [CappyPunchCode na CappySoft.pl](https://cappysoft.pl/2026/12/26/cappypunchcode/)
+
 Drukujesz karty, uczniowie zaczerniają na nich pola, a komputer czyta je kamerą i wykonuje zapisany program. W trybie **Kapi** kapibara chodzi po planszy, w trybie **Krosno** powstaje tkanina. Na całą klasę wystarczy jeden laptop z kamerą i drukarka.
 
 **Aplikacja:** https://app.cappysoft.pl/CappyPunchCode/
