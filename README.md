@@ -2,6 +2,8 @@
 
 Drukujesz karty, uczniowie zaczerniają na nich pola, a komputer czyta je kamerą i wykonuje zapisany program. W trybie **Kapi** kapibara chodzi po planszy, w trybie **Krosno** powstaje tkanina. Na całą klasę wystarczy jeden laptop z kamerą i drukarka.
 
+**Aplikacja:** https://app.cappysoft.pl/CappyPunchCode/
+
 Otwórz `index.html` albo jeden plik `dist/CappyPunchCode.html`. Nie trzeba niczego instalować ani zakładać konta. Aplikacja działa bez internetu, po polsku i po angielsku.
 
 ## Jak wygląda lekcja
