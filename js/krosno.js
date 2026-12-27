@@ -1,7 +1,7 @@
 /* CappyPunchCode – krosno: nici, czółenko, tkanina rząd po rzędzie, rysunek splotu, zapis do PNG. */
 (function (g) {
   'use strict';
-  const PC = g.PC, spokojnie = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const PC = g.PC, spokojnie = () => PC.spokojnie();
   const mix = (a, b, t) => { const f = (s, i) => parseInt(s.slice(1 + i * 2, 3 + i * 2), 16); return '#' + [0, 1, 2].map(i => Math.round(f(a, i) + (f(b, i) - f(a, i)) * t).toString(16).padStart(2, '0')).join(''); };
   /* jeden fragment splotu; pion = nić osnowy na wierzchu */
   const kafel = (s, wierzch, spod, pion) => {
@@ -38,7 +38,7 @@
       /* górna belka z nicielnicami, a na niej Kapi biegnie za czółenkiem */
       c.fillStyle = '#5f3a1e'; c.fillRect(6, gora - 38, W - 12, 18); c.fillStyle = '#a86e3c'; c.fillRect(6, gora - 38, W - 12, 5); c.fillStyle = '#3d2412'; for (let x = 0; x < nx; x++) c.fillRect(bok + x * s + s * .42, gora - 28, s * .16, 8);
       c.fillStyle = '#5f3a1e'; c.fillRect(4, gora - 38, 12, H - gora + 32); c.fillRect(W - 16, gora - 38, 12, H - gora + 32); c.fillStyle = '#a86e3c'; c.fillRect(4, gora - 38, 4, H - gora + 32); c.fillRect(W - 16, gora - 38, 4, H - gora + 32);
-      c.imageSmoothingEnabled = false; const bieg = akcja && nastroj === 'stoi', kier = nastroj !== 'stoi' ? 'S' : bieg ? (wPrawo ? 'E' : 'W') : 'S', st = nastroj !== 'stoi' ? nastroj : bieg && p < .85 ? 'idzie' : 'stoi'; if (!kx) kx = bok; PC.rysujKapi(c, Math.max(4, Math.min(W - 60, kx - 28)), gora - 38 - 52, 56, { kier, stan: st, t, faza: t / 260 }); c.imageSmoothingEnabled = true;
+      c.imageSmoothingEnabled = false; const bieg = akcja && nastroj === 'stoi', kier = nastroj !== 'stoi' ? 'S' : bieg ? (wPrawo ? 'E' : 'W') : 'S', st = nastroj !== 'stoi' ? nastroj : bieg && p < .85 ? 'idzie' : 'stoi'; if (!kx) kx = bok; PC.rysujKapi(c, Math.max(4, Math.min(W - 60, kx - 28)), gora - 38 - 52, 56, { kier, stan: st, t: spokojnie() ? 0 : t, faza: spokojnie() ? 0 : t / 260 }); c.imageSmoothingEnabled = true;
     };
     const koniec = () => { const a = akcja; akcja = null; if (a) a.z(); };
     const klatka = n => { if (!zywe) return; t = n; if (!el.isConnected) { zywe = false; return koniec(); } if (akcja) { akcja.t0 = akcja.t0 || t; akcja.f = Math.min(1, (t - akcja.t0) / akcja.ms); if (akcja.f >= 1) { tkanina1(gotowe); gotowe++; koniec(); } } rysuj(); requestAnimationFrame(klatka); };

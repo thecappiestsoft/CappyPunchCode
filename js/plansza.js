@@ -2,7 +2,7 @@
 (function (g) {
   'use strict';
   const PC = g.PC, T = 32, B = 22, W = T * 8 + 2 * B, SK = 3, los = n => { const x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
-  const spokojnie = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const spokojnie = () => PC.spokojnie();
   const kw = (c, x, y, w, h, k) => { c.fillStyle = k; c.fillRect(Math.round(x), Math.round(y), w, h); };
   const elp = (c, cx, cy, rx, ry, k) => { c.fillStyle = k; for (let y = -ry; y <= ry; y++) { const s = Math.round(rx * Math.sqrt(Math.max(0, 1 - y * y / (ry * ry + .5)))); c.fillRect(Math.round(cx - s), Math.round(cy + y), 2 * s, 1); } };
 
@@ -47,13 +47,13 @@
 
   PC.plansza = (el, task) => {
     el.width = el.height = W * SK; const c = el.getContext('2d'); let S = nowy(task), akcja = null, zywa = true, t = 0;
-    const iskry = (x, y, n, o = {}) => { for (let i = 0; i < n; i++) S.iskry.push({ t, zyc: 500 + los(i + t) * 500, x, y, vx: (los(i * 3 + t) - .5) * 50, vy: -14 - los(i * 5 + t) * 26, g: o.g == null ? 1 : o.g, w: 2, k: (o.k || ['#f3b52f', '#fff3d0', '#f47b20'])[i % (o.k ? o.k.length : 3)], serce: o.serce }); };
+    const iskry = (x, y, n, o = {}) => { if (spokojnie()) return; for (let i = 0; i < n; i++) S.iskry.push({ t, zyc: 500 + los(i + t) * 500, x, y, vx: (los(i * 3 + t) - .5) * 50, vy: -14 - los(i * 5 + t) * 26, g: o.g == null ? 1 : o.g, w: 2, k: (o.k || ['#f3b52f', '#fff3d0', '#f47b20'])[i % (o.k ? o.k.length : 3)], serce: o.serce }); };
     const koniecAkcji = () => { const a = akcja; akcja = null; if (a) a.koniec(); };
     const klatka = teraz => {
       if (!zywa) return; t = teraz; if (!el.isConnected) { zywa = false; koniecAkcji(); return; }
       if (akcja) { akcja.t0 = akcja.t0 || t; const f = Math.min(1, (t - akcja.t0) / akcja.ms); akcja.rob(f); if (f >= 1) koniecAkcji(); }
       if (S.stan === 'radosc' && !spokojnie() && Math.random() < .07) iskry(B + S.x * T + 6 + Math.random() * 20, B + S.y * T + 2, 1, { serce: 1, g: 0, k: ['#c8412b', '#f3b52f', '#fff'] });
-      c.setTransform(SK, 0, 0, SK, 0, 0); rysuj(c, S, t); requestAnimationFrame(klatka);
+      c.setTransform(SK, 0, 0, SK, 0, 0); rysuj(c, S, spokojnie() ? 900 : t); requestAnimationFrame(klatka);
     };
     requestAnimationFrame(klatka);
     const graj = (ms, rob) => new Promise(z => { akcja = { ms: spokojnie() ? 1 : Math.max(1, ms), rob, koniec: z }; });
