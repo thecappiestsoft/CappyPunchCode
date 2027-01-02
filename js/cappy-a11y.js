@@ -26,4 +26,5 @@ const shortcuts = {
 };
 
 // cappy-a11y v1 – tytuł strony z nazwą ekranu
-const pageTitle = (app, screen) => { document.title = screen ? screen + ' – ' + app : app; };
+const TYTUL = document.title;
+const pageTitle = (app, screen) => { document.title = screen ? screen + ' – ' + app : document.documentElement.lang === 'en' ? app : TYTUL; };
